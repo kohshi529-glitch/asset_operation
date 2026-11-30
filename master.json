@@ -1440,34 +1440,34 @@
   },
   "market": {
     "latest": {
-      "date": "2026-11-30",
-      "market_mode": "堅調",
+      "date": "2026-12-01",
+      "market_mode": "レンジ様子見",
       "method_guidance": {
-        "kenmo_momentum": "金曜日経+2.1%・米SOX+4.7%/NAS+2.3%の追い風で続伸含み。ただ先物は週末据え置きで+0.44%のみ、寄り後VWAP上維持の銘柄に限定して追随",
-        "kenmo_newhigh": "新高値候補は1M相対優位の⑧空運・高配当と④医薬・小売。電機・非鉄は反発中だが新高値圏から遠く監視のみ",
-        "choruko_reversal": "①AI半導体は1M相対-14pt・SOX 9,187は25日線10,048下で戻り局面。金曜大幅反発後の追撃は避け、押し目の打診・分割のみ",
-        "stf_kakuhen": "確変初動はグロース250(+4.1%)の出来高持続銘柄を観察。VIX23.8警戒圏のため建玉は通常の半分〜7割",
-        "tenbagger_x": "ジャパンホームシールド(667A)本日上場は初値観察のみ。グロース250は1M相対-8ptで地合い回復途上、セカンダリーは初値後の値固め確認まで見送り",
-        "daytrade": "月初前の月曜・先物据え置きで寄りの窓は読みにくい。前場30分は様子見、方向確認後に逆指値必須で",
+        "kenmo_momentum": "日経60,070(+2.3%)で6万円台乗せ・米SOX+2.7%の追い風はあるが、先物NIY=F 59,950は現物比-0.20%と上値追い一服。寄り後VWAP上を維持する銘柄に限定",
+        "kenmo_newhigh": "1M相対優位は⑧テーマ(空運・高配当)と④内需ディフェンシブ(医薬・小売)。①電機は週+10%の急反発だが新高値圏から遠く監視のみ",
+        "choruko_reversal": "①AI半導体は1M相対-14pt台・SOX 9,439は25日線9,994の下で戻り局面。2日続伸後の追撃は避け、押し目の分割打診のみ",
+        "stf_kakuhen": "グロース250は-1.2%と大型主導の裏で逆行。確変初動は出来高持続銘柄に絞り、VIX22警戒圏のため建玉は通常の半分〜7割",
+        "tenbagger_x": "グロース250は1M相対-10pt超で地合い回復途上。セカンダリーは値固め確認まで見送り、新規上場は初値観察のみ",
+        "daytrade": "現物が6万円の節目に乗せた翌日で先物は小幅下。寄り直後の利確売りに注意し、前場30分は方向確認後・逆指値必須",
         "semicon_miniswing": "見送り寄り（SOX 25日線下）。強気モードではないためVWAP±0.5%積極帯は適用しない"
       },
-      "pattern": "半導体主導リスクオン（米短縮取引で SOX+4.7%）×AIトレード疲労の戻り局面（SOX 25日線下・内需ディフェンシブ相対優位継続）",
-      "note": "先物NIY=F 58,970は11/28 03:14の週末据え置き値（現物比+0.44%）。金曜日経+2.1%で米株高の多くは織り込み済みの可能性、寄り高後の伸び悩みに注意",
+      "pattern": "先物乖離（現物6万円乗せ後に先物が現物比-0.2%）×半導体主導リスクオン（米SOX+2.7%）の戻り局面",
+      "note": "日経は月曜+2.3%で60,070円と節目突破、米株高(SOX+2.7%)はほぼ織り込み済み。先物NIY=F 59,950(現物比-0.20%)で寄りは小幅安〜横ばい想定、6万円攻防の利確売りに注意",
       "indicators": {
-        "nikkei": 58711.11,
-        "night_futures": 58970.0,
-        "night_futures_asof": "2026-11-28 03:14 JST（CME週末据え置き・取得06:37）",
-        "night_gap_pct": 0.44,
-        "dow_pct": 1.18,
-        "nasdaq_pct": 2.31,
-        "sp500_pct": 1.6,
-        "sox": 9186.71,
-        "sox_pct": 4.69,
-        "vix": 23.81,
+        "nikkei": 60070.53,
+        "night_futures": 59950.0,
+        "night_futures_asof": "2026-12-01 06:36 JST（yfinance 取得時刻・CME NIY=F 現在値）",
+        "night_gap_pct": -0.2,
+        "dow_pct": 0.1,
+        "nasdaq_pct": 1.45,
+        "sp500_pct": 0.65,
+        "sox": 9438.71,
+        "sox_pct": 2.74,
+        "vix": 21.96,
         "fear_greed": null,
-        "usdjpy": 159.461,
-        "wti": 83.08,
-        "wti_pct": -0.72
+        "usdjpy": 159.609,
+        "wti": 82.65,
+        "wti_pct": -0.52
       },
       "data_health": {
         "sox": "api",
@@ -1476,94 +1476,95 @@
         "night_futures": "api_niy",
         "night_source": "NIY=F",
         "wti": "api",
+        "nikkei": "tv_scanner",
         "rate_limited": false,
         "tv_scanner": {
           "used": true,
-          "asof": "06:40 JST",
-          "update_mode": "delayed_streaming_1200(TSE)/streaming(TVC)",
+          "asof": "06:37 JST",
+          "update_mode": "streaming(TVC:NI225)/delayed_streaming_600(CME:NIY1!)/delayed_streaming_1200(TSE)",
           "empty": []
         },
         "sources": {
-          "night_futures_crosscheck": "OSE:NK2251! 58970（TV scanner・乖離0）",
-          "yahoo_note": "yfinance crumb 429 警告あるが全9本取得成功"
+          "nikkei": "Yahoo ^N225 最新足11/27(11/30未反映=鮮度不合格)→TV scanner TVC:NI225 60070.53(+2.32%)",
+          "night_futures_crosscheck": "CME:NIY1! 59950(乖離0)・OSE:NK2251! 60010(ナイト引け・API比+60=0.10%・乖離小)",
+          "yahoo_crumb": "yfinance crumb 429 警告あり・データ取得は成功"
         }
       },
       "settlement": {
         "us_settled": true,
         "us_close_jst": "06:00",
         "night_settled": true,
-        "run_at_jst": "06:39",
-        "excluded": [],
-        "note": "11/27は米短縮取引(13:00ET=03:00JST引け)"
+        "run_at_jst": "06:38",
+        "excluded": []
       },
       "sr": {
-        "d": "2026-11-30",
+        "d": "2026-12-01",
         "regime": "R-A",
         "status": "暫定",
         "g": {
           "g1": {
-            "w": 0.4,
-            "m1": -14.4,
-            "m3": -19.6,
-            "m6": -24.8
+            "w": 5.3,
+            "m1": -8.7,
+            "m3": -16.1,
+            "m6": -22.1
           },
           "g2": {
-            "w": -4.1,
-            "m1": -0.5,
-            "m3": 4.2,
-            "m6": 10.1
+            "w": -5.2,
+            "m1": -0.8,
+            "m3": 0.8,
+            "m6": 4.4
           },
           "g3": {
-            "w": 1.3,
-            "m1": 3.1,
-            "m3": 3.1,
-            "m6": 12.9
+            "w": 1.7,
+            "m1": 1.7,
+            "m3": 1.7,
+            "m6": 12.6
           },
           "g4": {
-            "w": 0.4,
-            "m1": 7.5,
-            "m3": 11.1,
-            "m6": 13.4
+            "w": -1.1,
+            "m1": 6.8,
+            "m3": 9.3,
+            "m6": 14.3
           },
           "g5": {
-            "w": -0.2,
-            "m1": 4.3,
-            "m3": 4.4,
-            "m6": -2.6
+            "w": -1.7,
+            "m1": 3.0,
+            "m3": 3.0,
+            "m6": -1.8
           },
           "g6": {
-            "w": -0.3,
-            "m1": 1.0,
-            "m3": 2.7,
-            "m6": -0.3
+            "w": -0.6,
+            "m1": 1.9,
+            "m3": 1.6,
+            "m6": 3.4
           },
           "g7": {
-            "w": 0.4,
-            "m1": -4.0,
-            "m3": 0.0,
-            "m6": -2.8
+            "w": -1.0,
+            "m1": -5.9,
+            "m3": -2.3,
+            "m6": -3.6
           },
           "g8": {
-            "w": -1.2,
-            "m1": 8.7,
-            "m3": 6.9,
-            "m6": 10.6
+            "w": -2.5,
+            "m1": 7.4,
+            "m3": 6.5,
+            "m6": 12.5
           }
         },
         "bench": {
-          "topix_1d": 1.72,
-          "nk_1d": 2.11,
-          "growth_1d": 4.1,
-          "nt_approx": 14.63
+          "topix_1d": 1.62,
+          "nk_1d": 2.32,
+          "growth_1d": -1.18,
+          "nt_approx": 14.73
         },
         "macro": {
-          "jp10y": 2.637,
-          "us10y": 4.936,
-          "usdjpy": 159.461,
-          "usdjpy_1m": 1.14,
-          "sox_1d": 4.69,
+          "jp10y": 2.644,
+          "us10y": 4.956,
+          "usdjpy": 159.613,
+          "usdjpy_1m": 1.23,
+          "sox_1d": 2.74,
           "sox_above_25d": false,
-          "wti": 83.08
+          "wti": 82.65
         },
         "signal": "なし",
         "events": [],
@@ -1578,7 +1579,7 @@
             "experts(前営業日以降の日付確認できるスニペットなし)",
             "内需株50/外需株50(ETF不在)"
           ],
-          "sox_ma25": "yfinance ^SOX 3mo 直近25本平均 10048.05",
+          "sox_ma25": "yfinance ^SOX 3mo 直近25本平均 9994.42",
           "top2_1m": [
             "g8",
             "g4"
@@ -1592,15 +1593,177 @@
             "R-B": false,
             "R-C": false
           },
-          "us_note": "米国11/27は感謝祭翌日の短縮取引(13:00ET引け)。前日比は11/25終値比",
           "extra_1d": {
-            "hd50": 1.25,
-            "reit": -0.95
-          }
+            "hd50": 1.23,
+            "reit": -1.29
+          },
+          "nikkei_note": "Yahoo ^N225 最新足が11/27のまま(11/30未反映)のため TV scanner TVC:NI225 を採用"
         }
       }
     },
     "history": [
+      {
+        "date": "2026-12-01",
+        "market_mode": "レンジ様子見",
+        "method_guidance": {
+          "kenmo_momentum": "日経60,070(+2.3%)で6万円台乗せ・米SOX+2.7%の追い風はあるが、先物NIY=F 59,950は現物比-0.20%と上値追い一服。寄り後VWAP上を維持する銘柄に限定",
+          "kenmo_newhigh": "1M相対優位は⑧テーマ(空運・高配当)と④内需ディフェンシブ(医薬・小売)。①電機は週+10%の急反発だが新高値圏から遠く監視のみ",
+          "choruko_reversal": "①AI半導体は1M相対-14pt台・SOX 9,439は25日線9,994の下で戻り局面。2日続伸後の追撃は避け、押し目の分割打診のみ",
+          "stf_kakuhen": "グロース250は-1.2%と大型主導の裏で逆行。確変初動は出来高持続銘柄に絞り、VIX22警戒圏のため建玉は通常の半分〜7割",
+          "tenbagger_x": "グロース250は1M相対-10pt超で地合い回復途上。セカンダリーは値固め確認まで見送り、新規上場は初値観察のみ",
+          "daytrade": "現物が6万円の節目に乗せた翌日で先物は小幅下。寄り直後の利確売りに注意し、前場30分は方向確認後・逆指値必須",
+          "semicon_miniswing": "見送り寄り（SOX 25日線下）。強気モードではないためVWAP±0.5%積極帯は適用しない"
+        },
+        "pattern": "先物乖離（現物6万円乗せ後に先物が現物比-0.2%）×半導体主導リスクオン（米SOX+2.7%）の戻り局面",
+        "note": "日経は月曜+2.3%で60,070円と節目突破、米株高(SOX+2.7%)はほぼ織り込み済み。先物NIY=F 59,950(現物比-0.20%)で寄りは小幅安〜横ばい想定、6万円攻防の利確売りに注意",
+        "indicators": {
+          "nikkei": 60070.53,
+          "night_futures": 59950.0,
+          "night_futures_asof": "2026-12-01 06:36 JST（yfinance 取得時刻・CME NIY=F 現在値）",
+          "night_gap_pct": -0.2,
+          "dow_pct": 0.1,
+          "nasdaq_pct": 1.45,
+          "sp500_pct": 0.65,
+          "sox": 9438.71,
+          "sox_pct": 2.74,
+          "vix": 21.96,
+          "fear_greed": null,
+          "usdjpy": 159.609,
+          "wti": 82.65,
+          "wti_pct": -0.52
+        },
+        "data_health": {
+          "sox": "api",
+          "vix": "api",
+          "fear_greed": null,
+          "night_futures": "api_niy",
+          "night_source": "NIY=F",
+          "wti": "api",
+          "nikkei": "tv_scanner",
+          "rate_limited": false,
+          "tv_scanner": {
+            "used": true,
+            "asof": "06:37 JST",
+            "update_mode": "streaming(TVC:NI225)/delayed_streaming_600(CME:NIY1!)/delayed_streaming_1200(TSE)",
+            "empty": []
+          },
+          "sources": {
+            "nikkei": "Yahoo ^N225 最新足11/27(11/30未反映=鮮度不合格)→TV scanner TVC:NI225 60070.53(+2.32%)",
+            "night_futures_crosscheck": "CME:NIY1! 59950(乖離0)・OSE:NK2251! 60010(ナイト引け・API比+60=0.10%・乖離小)",
+            "yahoo_crumb": "yfinance crumb 429 警告あり・データ取得は成功"
+          }
+        },
+        "settlement": {
+          "us_settled": true,
+          "us_close_jst": "06:00",
+          "night_settled": true,
+          "run_at_jst": "06:38",
+          "excluded": []
+        },
+        "sr": {
+          "d": "2026-12-01",
+          "regime": "R-A",
+          "status": "暫定",
+          "g": {
+            "g1": {
+              "w": 5.3,
+              "m1": -8.7,
+              "m3": -16.1,
+              "m6": -22.1
+            },
+            "g2": {
+              "w": -5.2,
+              "m1": -0.8,
+              "m3": 0.8,
+              "m6": 4.4
+            },
+            "g3": {
+              "w": 1.7,
+              "m1": 1.7,
+              "m3": 1.7,
+              "m6": 12.6
+            },
+            "g4": {
+              "w": -1.1,
+              "m1": 6.8,
+              "m3": 9.3,
+              "m6": 14.3
+            },
+            "g5": {
+              "w": -1.7,
+              "m1": 3.0,
+              "m3": 3.0,
+              "m6": -1.8
+            },
+            "g6": {
+              "w": -0.6,
+              "m1": 1.9,
+              "m3": 1.6,
+              "m6": 3.4
+            },
+            "g7": {
+              "w": -1.0,
+              "m1": -5.9,
+              "m3": -2.3,
+              "m6": -3.6
+            },
+            "g8": {
+              "w": -2.5,
+              "m1": 7.4,
+              "m3": 6.5,
+              "m6": 12.5
+            }
+          },
+          "bench": {
+            "topix_1d": 1.62,
+            "nk_1d": 2.32,
+            "growth_1d": -1.18,
+            "nt_approx": 14.73
+          },
+          "macro": {
+            "jp10y": 2.644,
+            "us10y": 4.956,
+            "usdjpy": 159.613,
+            "usdjpy_1m": 1.23,
+            "sox_1d": 2.74,
+            "sox_above_25d": false,
+            "wti": 82.65
+          },
+          "signal": "なし",
+          "events": [],
+          "experts": {
+            "bull": null,
+            "bear": null
+          },
+          "sources": {
+            "groups": "TOPIX-17 ETF 代替（TV scanner・⑧=1489/1343/空運9201・9202平均の単純平均）",
+            "fallback_yf": [],
+            "missing": [
+              "experts(前営業日以降の日付確認できるスニペットなし)",
+              "内需株50/外需株50(ETF不在)"
+            ],
+            "sox_ma25": "yfinance ^SOX 3mo 直近25本平均 9994.42",
+            "top2_1m": [
+              "g8",
+              "g4"
+            ],
+            "bottom2_1m": [
+              "g7",
+              "g1"
+            ],
+            "conds": {
+              "R-A": true,
+              "R-B": false,
+              "R-C": false
+            },
+            "extra_1d": {
+              "hd50": 1.23,
+              "reit": -1.29
+            },
+            "nikkei_note": "Yahoo ^N225 最新足が11/27のまま(11/30未反映)のため TV scanner TVC:NI225 を採用"
+          }
+        }
+      },
       {
         "date": "2026-11-30",
         "market_mode": "堅調",
@@ -4080,60 +4243,6 @@
           "us_close_jst": "05:00",
           "night_settled": true,
           "run_at_jst": "06:38",
-          "excluded": []
-        }
-      },
-      {
-        "date": "2026-10-30",
-        "market_mode": "レンジ様子見",
-        "method_guidance": {
-          "kenmo_momentum": "先物+0.37%（CME）とOSE夜間-0.9%で乖離。寄り直後は様子見し、寄り後に日経が前日終値を維持するかを確認してから参入。",
-          "kenmo_newhigh": "ナスダック-1.38%・SOX-1.42%で高値圏の利確売りに注意。新高値ブレイクは出来高を伴う銘柄のみ、飛び付き回避。",
-          "choruko_reversal": "ハイテク主導の下押しで押し目・反発候補が増える局面。売られ過ぎ条件は通常どおり厳格に適用。",
-          "stf_kakuhen": "確変初動は寄り後の出来高と強さ確認が前提。WTI約102ドルの高止まりでコスト負担銘柄は選別。",
-          "tenbagger_x": "IPOは通常方針。地合いが割れる場合は初値後の過熱銘柄を追わない。",
-          "daytrade": "完全不関与デイトレは通常運用。先物ソース乖離で寄り値幅が読みにくく、ロットを抑制。",
-          "semicon_miniswing": "SOX-1.42%で積極帯は見送り寄り。VWAP±0.5%は寄り後の下げ止まり確認後のみ、基本は押し目待ち。"
-        },
-        "pattern": "AIトレード疲労（ハイテク下落・先物ソース乖離）",
-        "note": "CME先物+0.37%に対しOSE夜間は前日比-0.97%（現物比-0.86%・約800円乖離）。ナスダック-1.38%・SOX-1.42%と合わせ寄り方向は不透明、寄り高値掴み・寄り天ともに警戒。",
-        "indicators": {
-          "nikkei": 64659.25,
-          "night_futures": 64900,
-          "night_futures_asof": "2026-10-30 06:39 JST（TV遅延600秒）",
-          "night_gap_pct": 0.37,
-          "dow_pct": -0.25,
-          "nasdaq_pct": -1.38,
-          "sp500_pct": -0.3,
-          "sox": 11518.199,
-          "sox_pct": -1.42,
-          "vix": 17.2,
-          "fear_greed": null,
-          "usdjpy": 157.669,
-          "wti": 102,
-          "wti_pct": -0.76
-        },
-        "data_health": {
-          "sox": "tv_scanner",
-          "vix": "tv_scanner",
-          "fear_greed": null,
-          "night_futures": "tv_scanner",
-          "night_source": "TV:CME:NIY1!",
-          "wti": "tv_scanner",
-          "rate_limited": true,
-          "tv_scanner": {
-            "used": true,
-            "asof": "06:39 JST",
-            "update_mode": "delayed_streaming_600/900・streaming",
-            "empty": []
-          },
-          "sources": {}
-        },
-        "settlement": {
-          "us_settled": true,
-          "us_close_jst": "05:00",
-          "night_settled": true,
-          "run_at_jst": "06:39",
           "excluded": []
         }
       }
@@ -8205,14 +8314,14 @@
         "source": "①-9 v5.7.2"
       },
       "morning_compass": {
-        "generated_at": "2026-11-30T06:39:33+09:00",
-        "trading_day": "2026-11-30",
+        "generated_at": "2026-12-01T06:38:27+09:00",
+        "trading_day": "2026-12-01",
         "status": "done",
         "source": "morning_compass_v11",
-        "memo": "run_at=2026-11-30T06:39:33+09:00",
+        "memo": "run_at=2026-12-01T06:38:27+09:00",
         "missing": [
           "fear_greed",
-          "experts"
+          "sr.experts"
         ]
       },
       "watch_tracker": {

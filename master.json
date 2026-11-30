@@ -4264,90 +4264,92 @@
     ],
     "choruko_reversal": [
       {
-        "code": "7821",
-        "name": "Maeda Kosen Co., Ltd.",
-        "close": 1865.0,
+        "code": "8919",
+        "name": "KATITAS CO. LTD.",
+        "close": 2840.0,
+        "score": 13,
+        "verdict": "⚡ 注目",
+        "action": "WATCH",
+        "precision": {
+          "rsi": {
+            "value": 12.81,
+            "grade": "◎",
+            "points": 3
+          },
+          "dev25": {
+            "value": -12.29,
+            "grade": "○",
+            "points": 2
+          },
+          "mcap_oku": {
+            "value": 2305.26,
+            "grade": "○",
+            "points": 2,
+            "note": "前回値継承(値洗い)"
+          },
+          "value_traded_oku": {
+            "value": 16.36,
+            "grade": "△",
+            "points": 1,
+            "note": "query1 終値×出来高"
+          },
+          "theme": {
+            "grade": "△",
+            "points": 1,
+            "note": "Consumer Durables/Homebuilding(その他プライム一般:sector機械分類)"
+          },
+          "margin": {
+            "value": 1.4,
+            "grade": "○",
+            "points": 2,
+            "note": "信用倍率1.4倍(株探)"
+          },
+          "profit_growth": {
+            "value": 14.89,
+            "label": null,
+            "grade": "○",
+            "points": 2,
+            "note": "営業利益成長(2027/03予)",
+            "source": "IRBANK"
+          }
+        },
+        "margin_trend": {
+          "buy_13w_chg_pct": -36.8,
+          "sell_13w_chg_pct": -11.6,
+          "ratio_now": 0.82,
+          "irb_week": "2026-07-17",
+          "stale": true
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "source": "nightly_s2",
+        "summary": "[値洗い] 10→13点(RSI低下で売られすぎ深化) 乖離25日-12.3% RSI12.8 20日騰落-15.9% 前日比-3.6% 信用1.4倍(継承) 買残減-36.8%/13週(継承・IRBANK週次が古い) ±3%変動: 当日材料は検索で特定できず(11/7中間で通期経常上方修正済み・11月は下降トレンド継続)"
+      },
+      {
+        "code": "3498",
+        "name": "Kasumigaseki Capital Co., Ltd.",
+        "close": 6110.0,
         "score": 12,
         "verdict": "⚡ 注目",
         "action": "WATCH",
         "precision": {
           "rsi": {
-            "value": 23.42,
+            "value": 19.9,
             "grade": "◎",
             "points": 3
           },
           "dev25": {
-            "value": -10.74,
+            "value": -12.7,
             "grade": "○",
             "points": 2
           },
           "mcap_oku": {
-            "value": 1265.17,
-            "grade": "△",
-            "points": 1
-          },
-          "value_traded_oku": {
-            "value": 2.25,
-            "grade": "✗",
-            "points": 0,
-            "note": "query1 終値×出来高"
-          },
-          "theme": {
-            "grade": "○",
-            "points": 2,
-            "note": "Non-Energy Minerals/Construction Materials(金融・インフラ・素材・鉄鋼:sector機械分類)"
-          },
-          "margin": {
-            "value": 0.53,
-            "grade": "◎",
-            "points": 3,
-            "note": "信用倍率0.53倍(株探)"
-          },
-          "profit_growth": {
-            "value": 3.88,
-            "label": null,
-            "grade": "△",
-            "points": 1,
-            "note": "営業利益成長(2027/06予)",
-            "source": "IRBANK"
-          }
-        },
-        "margin_trend": {
-          "buy_13w_chg_pct": 195.9,
-          "sell_13w_chg_pct": -63.8,
-          "ratio_now": 5.03,
-          "irb_week": "2026-07-17",
-          "stale": true
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-10.7% RSI23.4 20日騰落-9.1% 前日比+1.0% 信用0.53倍 買残増+195.9%/13週(IRBANK週次が古い)"
-      },
-      {
-        "code": "3498",
-        "name": "Kasumigaseki Capital Co., Ltd.",
-        "close": 6350.0,
-        "score": 11,
-        "verdict": "⚡ 注目",
-        "action": "WATCH",
-        "precision": {
-          "rsi": {
-            "value": 20.97,
-            "grade": "◎",
-            "points": 3
-          },
-          "dev25": {
-            "value": -9.58,
-            "grade": "△",
-            "points": 1
-          },
-          "mcap_oku": {
             "value": 1550.14,
             "grade": "△",
-            "points": 1
+            "points": 1,
+            "note": "前回値継承(値洗い)"
           },
           "value_traded_oku": {
-            "value": 13.39,
+            "value": 17.13,
             "grade": "△",
             "points": 1,
             "note": "query1 終値×出来高"
@@ -4379,37 +4381,99 @@
           "irb_week": "2026-07-17",
           "stale": true
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
+        "scored_at": "2026-11-30T09:40:00+00:00",
         "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-9.6% RSI21.0 20日騰落-11.6% 前日比+0.8% 信用6.35倍 買残減-24.1%/13週(IRBANK週次が古い)"
+        "summary": "[値洗い] 11→12点(RSI低下で売られすぎ深化) 乖離25日-12.7% RSI19.9 20日騰落-16.4% 前日比-3.8% 信用6.35倍(継承) 買残減-24.1%/13週(継承・IRBANK週次が古い) ±3%変動: 当日材料は検索で特定できず(11月に野村證券の保有5.01→3.69%減の変更報告あり・因果不明)"
+      },
+      {
+        "code": "7821",
+        "name": "Maeda Kosen Co., Ltd.",
+        "close": 1877.0,
+        "score": 11,
+        "verdict": "⚡ 注目",
+        "action": "WATCH",
+        "precision": {
+          "rsi": {
+            "value": 12.35,
+            "grade": "◎",
+            "points": 3
+          },
+          "dev25": {
+            "value": -9.88,
+            "grade": "△",
+            "points": 1
+          },
+          "mcap_oku": {
+            "value": 1265.17,
+            "grade": "△",
+            "points": 1,
+            "note": "前回値継承(値洗い)"
+          },
+          "value_traded_oku": {
+            "value": 3.45,
+            "grade": "✗",
+            "points": 0,
+            "note": "query1 終値×出来高"
+          },
+          "theme": {
+            "grade": "○",
+            "points": 2,
+            "note": "Non-Energy Minerals/Construction Materials(金融・インフラ・素材・鉄鋼:sector機械分類)"
+          },
+          "margin": {
+            "value": 0.53,
+            "grade": "◎",
+            "points": 3,
+            "note": "信用倍率0.53倍(株探)"
+          },
+          "profit_growth": {
+            "value": 3.88,
+            "label": null,
+            "grade": "△",
+            "points": 1,
+            "note": "営業利益成長(2027/06予)",
+            "source": "IRBANK"
+          }
+        },
+        "margin_trend": {
+          "buy_13w_chg_pct": 195.9,
+          "sell_13w_chg_pct": -63.8,
+          "ratio_now": 5.03,
+          "irb_week": "2026-07-17",
+          "stale": true
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "source": "nightly_s2",
+        "summary": "[値洗い] 12→11点(RSI低下で売られすぎ深化) 乖離25日-9.9% RSI12.3 20日騰落-9.3% 前日比+0.6% 信用0.53倍(継承) 買残増+195.9%/13週(継承・IRBANK週次が古い)"
       },
       {
         "code": "8698",
         "name": "Monex Group, Inc.",
-        "close": 553.0,
+        "close": 556.0,
         "score": 10,
         "verdict": "⚡ 注目",
         "action": "WATCH",
         "precision": {
           "rsi": {
-            "value": 23.33,
-            "grade": "◎",
-            "points": 3
+            "value": 25.2,
+            "grade": "○",
+            "points": 2
           },
           "dev25": {
-            "value": -7.77,
+            "value": -6.7,
             "grade": "△",
             "points": 1
           },
           "mcap_oku": {
             "value": 1365.12,
             "grade": "△",
-            "points": 1
+            "points": 1,
+            "note": "前回値継承(値洗い)"
           },
           "value_traded_oku": {
-            "value": 8.9,
-            "grade": "✗",
-            "points": 0,
+            "value": 15.27,
+            "grade": "△",
+            "points": 1,
             "note": "query1 終値×出来高"
           },
           "theme": {
@@ -4431,95 +4495,36 @@
           }
         },
         "margin_trend": null,
-        "scored_at": "2026-11-27T09:51:02+00:00",
+        "scored_at": "2026-11-30T09:40:00+00:00",
         "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-7.8% RSI23.3 20日騰落-12.1% 前日比+1.5% 信用2.78倍 買残推移不明"
+        "summary": "[値洗い] 10→10点(RSI回復) 乖離25日-6.7% RSI25.2 20日騰落-11.9% 前日比+0.5% 信用2.78倍(継承)"
       },
       {
-        "code": "8919",
-        "name": "KATITAS CO. LTD.",
-        "close": 2946.0,
+        "code": "8966",
+        "name": "HEIWA REAL ESTATE REIT Inc.",
+        "close": 115100.0,
         "score": 10,
         "verdict": "⚡ 注目",
         "action": "WATCH",
         "precision": {
           "rsi": {
-            "value": 25.38,
-            "grade": "○",
-            "points": 2
+            "value": 24.58,
+            "grade": "◎",
+            "points": 3
           },
           "dev25": {
-            "value": -9.58,
-            "grade": "△",
-            "points": 1
-          },
-          "mcap_oku": {
-            "value": 2305.26,
-            "grade": "○",
-            "points": 2
-          },
-          "value_traded_oku": {
-            "value": 9.04,
-            "grade": "✗",
-            "points": 0,
-            "note": "query1 終値×出来高"
-          },
-          "theme": {
-            "grade": "△",
-            "points": 1,
-            "note": "Consumer Durables/Homebuilding(その他プライム一般:sector機械分類)"
-          },
-          "margin": {
-            "value": 1.4,
-            "grade": "○",
-            "points": 2,
-            "note": "信用倍率1.4倍(株探)"
-          },
-          "profit_growth": {
-            "value": 14.89,
-            "label": null,
-            "grade": "○",
-            "points": 2,
-            "note": "営業利益成長(2027/03予)",
-            "source": "IRBANK"
-          }
-        },
-        "margin_trend": {
-          "buy_13w_chg_pct": -36.8,
-          "sell_13w_chg_pct": -11.6,
-          "ratio_now": 0.82,
-          "irb_week": "2026-07-17",
-          "stale": true
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-9.6% RSI25.4 20日騰落-11.5% 前日比+0.6% 信用1.4倍 買残減-36.8%/13週(IRBANK週次が古い)"
-      },
-      {
-        "code": "8966",
-        "name": "HEIWA REAL ESTATE REIT Inc.",
-        "close": 115500.0,
-        "score": 9,
-        "verdict": "👀 監視",
-        "action": "WATCH",
-        "precision": {
-          "rsi": {
-            "value": 25.14,
-            "grade": "○",
-            "points": 2
-          },
-          "dev25": {
-            "value": -6.63,
+            "value": -6.68,
             "grade": "△",
             "points": 1
           },
           "mcap_oku": {
             "value": 1631.05,
             "grade": "△",
-            "points": 1
+            "points": 1,
+            "note": "前回値継承(値洗い)"
           },
           "value_traded_oku": {
-            "value": 28.81,
+            "value": 21.66,
             "grade": "○",
             "points": 2,
             "note": "query1 終値×出来高"
@@ -4551,35 +4556,36 @@
           "irb_week": "2026-07-10",
           "stale": true
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
+        "scored_at": "2026-11-30T09:40:00+00:00",
         "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-6.6% RSI25.1 20日騰落-7.5% 前日比-4.9% 信用9.5倍 買残増+22.1%/13週(IRBANK週次が古い)"
+        "summary": "[値洗い] 9→10点(RSI低下で売られすぎ深化) 乖離25日-6.7% RSI24.6 20日騰落-6.8% 前日比-0.3% 信用9.5倍(継承) 買残増+22.1%/13週(継承・IRBANK週次が古い)"
       },
       {
         "code": "7157",
         "name": "Lifenet Insurance Company",
-        "close": 1228.0,
-        "score": 7,
+        "close": 1188.0,
+        "score": 9,
         "verdict": "👀 監視",
         "action": "WATCH",
         "precision": {
           "rsi": {
-            "value": 25.23,
-            "grade": "○",
-            "points": 2
+            "value": 14.24,
+            "grade": "◎",
+            "points": 3
           },
           "dev25": {
-            "value": -9.34,
-            "grade": "△",
-            "points": 1
+            "value": -11.93,
+            "grade": "○",
+            "points": 2
           },
           "mcap_oku": {
             "value": 977.31,
             "grade": "✗",
-            "points": 0
+            "points": 0,
+            "note": "前回値継承(値洗い)"
           },
           "value_traded_oku": {
-            "value": 2.35,
+            "value": 2.65,
             "grade": "✗",
             "points": 0,
             "note": "query1 終値×出来高"
@@ -4609,9 +4615,9 @@
           "irb_week": "2026-07-17",
           "stale": true
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
+        "scored_at": "2026-11-30T09:40:00+00:00",
         "source": "nightly_s2",
-        "summary": "[フル] 乖離25日-9.3% RSI25.2 20日騰落-10.6% 前日比+1.0% 信用4.53倍 買残増+23.5%/13週(IRBANK週次が古い)"
+        "summary": "[値洗い] 7→9点(RSI低下で売られすぎ深化) 乖離25日-11.9% RSI14.2 20日騰落-16.7% 前日比-3.3% 信用4.53倍(継承) 買残増+23.5%/13週(継承・IRBANK週次が古い) ±3%変動: 当日材料は検索で特定できず(11/12中間決算後から下降トレンド・エフィッシモ保有増21.1→22.1%)"
       }
     ],
     "stf_kakuhen": [
@@ -4876,50 +4882,50 @@
     "watch_bottoming": [],
     "granville_tenkan": [
       {
-        "code": "3252",
-        "name": "JINUSHI Co.,Ltd.",
-        "close": 2880.0,
+        "code": "3391",
+        "name": "TSURUHA Holdings, Inc.",
+        "close": 2407.5,
         "branch": "tenkan",
         "granville_rule": "法則①",
-        "dev25": 2.8806584362139898,
-        "dev75": 2.1281424498460932,
-        "dev200": -4.861322163347815,
-        "rsi_cutler": 44.68599033816425,
-        "vol_ratio_prev": 1.0685579196217494,
-        "cloud_gap": 1.4620398097586755,
-        "mcap_oku": 616.03,
-        "value_traded_oku": 3.9053,
-        "pre5_pct": 1.7667844522968101,
-        "hi20_pct": -4.477611940298509,
+        "dev25": 0.3819308354945443,
+        "dev75": 4.470120605311957,
+        "dev200": 5.592684170417592,
+        "rsi_cutler": 42.9059829059829,
+        "vol_ratio_prev": 1.4254298642533936,
+        "cloud_gap": 7.2383073496659245,
+        "mcap_oku": 10969.7,
+        "value_traded_oku": 37.9205,
+        "pre5_pct": -2.8646358684688344,
+        "hi20_pct": -7.934990439770551,
         "classified_method": null,
         "classified_all": [],
-        "granville_fit": 3,
+        "granville_fit": 4,
         "fit_detail": {
-          "gx10": false,
-          "cloud_break10": true,
+          "gx10": true,
+          "cloud_break10": false,
           "ma25_up": true,
           "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
+          "vol_1_2x_5d": true
         },
-        "trailing_growth": 87.04802098779514,
-        "fund_score": 5,
+        "trailing_growth": 114.09579405108437,
+        "fund_score": 6,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
             "grade": "◎",
             "points": 3,
-            "value": 38.88,
-            "period": "2026/12予",
-            "source": "IRBANK"
+            "value": 76.1,
+            "period": "2027/02予",
+            "source": "株探"
           },
           "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 47.62,
+            "grade": "◎",
+            "points": 3,
+            "value": 57.7,
             "label": null,
             "kind": "営業利益",
-            "period": "2026/12予",
-            "source": "IRBANK"
+            "period": "2027/02予",
+            "source": "株探"
           }
         },
         "mom": 1,
@@ -4927,8 +4933,8 @@
           "pct20_ge_8": true,
           "w52_ge_90": false
         },
-        "total_raw": 8,
-        "total": 8,
+        "total_raw": 10,
+        "total": 10,
         "overlap_flag": [],
         "score": null,
         "verdict": null,
@@ -4936,25 +4942,25 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit3/5(cloud_break10,ma25_up,ma75_flat_or_up) fund5/6 営業利益47.62%(2026/12予) mom1 RSI45 乖離25日+2.9% 5日+1.8% 20日高値比-4.5% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund6/6 営業利益57.7%(2027/02予) mom1 RSI43 乖離25日+0.4% 5日-2.9% 20日高値比-7.9% 分類:なし"
       },
       {
         "code": "2730",
         "name": "Edion Corporation",
-        "close": 2578.0,
+        "close": 2521.0,
         "branch": "tenkan",
         "granville_rule": "法則①",
-        "dev25": 3.3233403337768808,
-        "dev75": 3.8739866443894044,
-        "dev200": 9.783180348044196,
-        "rsi_cutler": 62.11340206185567,
-        "vol_ratio_prev": 1.0300884955752212,
-        "cloud_gap": 5.074383533727328,
-        "mcap_oku": 2705.24,
-        "value_traded_oku": 6.0016,
-        "pre5_pct": -2.8269883151149644,
-        "hi20_pct": -3.985102420856612,
+        "dev25": 0.7320152796202537,
+        "dev75": 1.5784073021484113,
+        "dev200": 7.261761671258239,
+        "rsi_cutler": 48.091603053435115,
+        "vol_ratio_prev": 1.227233676975945,
+        "cloud_gap": 2.7511717953943347,
+        "mcap_oku": 2687.52,
+        "value_traded_oku": 7.2025,
+        "pre5_pct": -3.9253048780487854,
+        "hi20_pct": -6.108007448789577,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 3,
@@ -4972,18 +4978,18 @@
           "revenue_growth": {
             "grade": "✗",
             "points": 0,
-            "value": 4.86,
+            "value": 4.9,
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "○",
             "points": 2,
-            "value": 39.63,
+            "value": 39.6,
             "label": null,
             "kind": "営業利益",
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 2,
@@ -5000,25 +5006,217 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit3/5(gx10,ma25_up,ma75_flat_or_up) fund2/6 営業利益39.63%(2027/03予) mom2 RSI62 乖離25日+3.3% 5日-2.8% 20日高値比-4.0% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit3/5(gx10,ma25_up,ma75_flat_or_up) fund2/6 営業利益39.6%(2027/03予) mom2 RSI48 乖離25日+0.7% 5日-3.9% 20日高値比-6.1% 分類:なし"
       },
       {
-        "code": "7419",
-        "name": "Nojima Co.,Ltd.",
-        "close": 1307.0,
+        "code": "8803",
+        "name": "Heiwa Real Estate Co., Ltd.",
+        "close": 2312.0,
         "branch": "tenkan",
         "granville_rule": "法則①",
-        "dev25": -0.5266682903068753,
-        "dev75": 1.7141730567690194,
-        "dev200": 2.842125141634133,
-        "rsi_cutler": 46.5,
-        "vol_ratio_prev": 2.2324827865532604,
-        "cloud_gap": 2.832415420928403,
-        "mcap_oku": 4047.36,
-        "value_traded_oku": 7.2042,
-        "pre5_pct": -3.54243542435424,
-        "hi20_pct": -6.03882099209202,
+        "dev25": -0.5129264346449135,
+        "dev75": -0.6167037300259121,
+        "dev200": -2.76256106254613,
+        "rsi_cutler": 47.183098591549296,
+        "vol_ratio_prev": 1.893961708394698,
+        "cloud_gap": 0.17331022530329288,
+        "mcap_oku": 1548.39,
+        "value_traded_oku": 8.9197,
+        "pre5_pct": -1.6588685665674174,
+        "hi20_pct": -3.4655532359081365,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 3,
+        "fit_detail": {
+          "gx10": false,
+          "cloud_break10": false,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 23.157708157929722,
+        "fund_score": 3,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "◎",
+            "points": 3,
+            "value": 45.3,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": 5.2,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 1,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": true
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit3/5(ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund3/6 営業利益5.2%(2027/03予) mom1 RSI47 乖離25日-0.5% 5日-1.7% 20日高値比-3.5% 分類:なし"
+      },
+      {
+        "code": "4204",
+        "name": "Sekisui Chemical Co., Ltd.",
+        "close": 2644.5,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": 0.44515683042258747,
+        "dev75": 2.0246757355267326,
+        "dev200": 1.5966560888841057,
+        "rsi_cutler": 45.38690476190476,
+        "vol_ratio_prev": 1.3100165562913908,
+        "cloud_gap": 2.8788173507099786,
+        "mcap_oku": 10644.2,
+        "value_traded_oku": 41.8492,
+        "pre5_pct": 2.938886726352674,
+        "hi20_pct": -4.461705202312139,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 4,
+        "fit_detail": {
+          "gx10": false,
+          "cloud_break10": true,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 6.36844472374193,
+        "fund_score": 2,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 13.9,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 15.5,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit4/5(cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund2/6 営業利益15.5%(2027/03予) mom0 RSI45 乖離25日+0.4% 5日+2.9% 20日高値比-4.5% 分類:なし"
+      },
+      {
+        "code": "8804",
+        "name": "Tokyo Tatemono Co., Ltd.",
+        "close": 3300.0,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": -1.1845871911269732,
+        "dev75": -0.5540845149651066,
+        "dev200": -5.253003192686681,
+        "rsi_cutler": 45.61688311688312,
+        "vol_ratio_prev": 1.7001034126163392,
+        "cloud_gap": -0.16638935108153077,
+        "mcap_oku": 6926.91,
+        "value_traded_oku": 37.9764,
+        "pre5_pct": 1.0101010101010166,
+        "hi20_pct": -7.718120805369133,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 4,
+        "fit_detail": {
+          "gx10": true,
+          "cloud_break10": false,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 21.502206570787834,
+        "fund_score": 2,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 10.4,
+            "period": "2026/12予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 10.2,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2026/12予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund2/6 営業利益10.2%(2026/12予) mom0 RSI46 乖離25日-1.2% 5日+1.0% 20日高値比-7.7% 分類:なし"
+      },
+      {
+        "code": "1878",
+        "name": "Daito Trust Construction Co., Ltd.",
+        "close": 3294.0,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": -0.05340194674370155,
+        "dev75": 0.8375578576151682,
+        "dev200": -1.2972342100669936,
+        "rsi_cutler": 46.95201037613489,
+        "vol_ratio_prev": 9.382491759065028,
+        "cloud_gap": 2.1395348837209305,
+        "mcap_oku": 11259.4,
+        "value_traded_oku": 825.0647,
+        "pre5_pct": 2.2663769015833557,
+        "hi20_pct": -7.4198988195615545,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 5,
@@ -5029,423 +5227,6 @@
           "ma75_flat_or_up": true,
           "vol_1_2x_5d": true
         },
-        "trailing_growth": 10.909348936018088,
-        "fund_score": 1,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 7.85,
-            "period": "2027/03予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 11.93,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/03予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 1,
-        "mom_detail": {
-          "pct20_ge_8": true,
-          "w52_ge_90": false
-        },
-        "total_raw": 7,
-        "total": 7,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit5/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund1/6 営業利益11.93%(2027/03予) mom1 RSI46 乖離25日-0.5% 5日-3.5% 20日高値比-6.0% 分類:なし"
-      },
-      {
-        "code": "4204",
-        "name": "Sekisui Chemical Co., Ltd.",
-        "close": 2636.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": 0.23118573949016952,
-        "dev75": 1.6881152979662417,
-        "dev200": 1.2506529822081447,
-        "rsi_cutler": 56.6193853427896,
-        "vol_ratio_prev": 1.5235212511035439,
-        "cloud_gap": 2.5481423847500486,
-        "mcap_oku": 10579.59,
-        "value_traded_oku": 31.8429,
-        "pre5_pct": -0.8276899924755443,
-        "hi20_pct": -4.768786127167635,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 4,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": true,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 6.36844472374193,
-        "fund_score": 2,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 13.88,
-            "period": "2027/03予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 15.52,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/03予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 6,
-        "total": 6,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up) fund2/6 営業利益15.52%(2027/03予) mom0 RSI57 乖離25日+0.2% 5日-0.8% 20日高値比-4.8% 分類:なし"
-      },
-      {
-        "code": "8804",
-        "name": "Tokyo Tatemono Co., Ltd.",
-        "close": 3335.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": -0.0659235287066906,
-        "dev75": 0.49741448930640253,
-        "dev200": -4.290703714439048,
-        "rsi_cutler": 51.53473344103393,
-        "vol_ratio_prev": 1.0279422930903568,
-        "cloud_gap": 0.8924519739827561,
-        "mcap_oku": 6906.14,
-        "value_traded_oku": 22.5746,
-        "pre5_pct": -2.113296154975053,
-        "hi20_pct": -6.739373601789711,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 4,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": true,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 21.502206570787834,
-        "fund_score": 1,
-        "fund_score_max": 3,
-        "fund_precision": {
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 10.17,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2026/12予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 6,
-        "total": 6,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up) fund1/3 営業利益10.17%(2026/12予) mom0 RSI52 乖離25日-0.1% 5日-2.1% 20日高値比-6.7% 分類:なし"
-      },
-      {
-        "code": "4091",
-        "name": "Nippon Sanso Holdings Corporation",
-        "close": 5951.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": 3.161945706063851,
-        "dev75": 4.999858847442318,
-        "dev200": 3.367117410524312,
-        "rsi_cutler": 63.271162123385935,
-        "vol_ratio_prev": 1.1010666666666666,
-        "cloud_gap": 3.585726718885988,
-        "mcap_oku": 25259.56,
-        "value_traded_oku": 24.5717,
-        "pre5_pct": 1.328111697599188,
-        "hi20_pct": -3.8455323961867793,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 4,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": true,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 9.88905676208079,
-        "fund_score": 0,
-        "fund_score_max": 3,
-        "fund_precision": {
-          "op_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 8.65,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/03予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 2,
-        "mom_detail": {
-          "pct20_ge_8": true,
-          "w52_ge_90": true
-        },
-        "total_raw": 6,
-        "total": 6,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up) fund0/3 営業利益8.65%(2027/03予) mom2 RSI63 乖離25日+3.2% 5日+1.3% 20日高値比-3.8% 分類:なし"
-      },
-      {
-        "code": "3765",
-        "name": "Gungho Online Entertainment, Inc.",
-        "close": 2574.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": 3.6048365023908735,
-        "dev75": 4.295539143917582,
-        "dev200": 5.428934795030016,
-        "rsi_cutler": 63.76811594202898,
-        "vol_ratio_prev": 0.8993103448275862,
-        "cloud_gap": 2.713487629688747,
-        "mcap_oku": 1366.63,
-        "value_traded_oku": 5.0347,
-        "pre5_pct": -2.500000000000002,
-        "hi20_pct": -3.269447576099216,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 4,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": true,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 2.01765447667087,
-        "fund_score": null,
-        "fund_score_max": null,
-        "fund_precision": {},
-        "mom": 2,
-        "mom_detail": {
-          "pct20_ge_8": true,
-          "w52_ge_90": true
-        },
-        "total_raw": 6,
-        "total": 6,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up) ファンダ取得不可 mom2 RSI64 乖離25日+3.6% 5日-2.5% 20日高値比-3.3% 分類:なし"
-      },
-      {
-        "code": "9279",
-        "name": "GIFT HOLDINGS INC.",
-        "close": 2406.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": -2.358651364381603,
-        "dev75": 1.9059720457433205,
-        "dev200": 7.499497352724349,
-        "rsi_cutler": 42.64943457189014,
-        "vol_ratio_prev": 0.9020516214427532,
-        "cloud_gap": 2.2090059473237043,
-        "mcap_oku": 989.49,
-        "value_traded_oku": 3.2794,
-        "pre5_pct": -5.757931844888365,
-        "hi20_pct": -10.45775958317826,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 2,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": false,
-          "ma25_up": true,
-          "ma75_flat_or_up": false,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 23.65642675368172,
-        "fund_score": 4,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 22.36,
-            "period": "2026/10予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 48.46,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2026/10予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 5,
-        "total": 5,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit2/5(gx10,ma25_up) fund4/6 営業利益48.46%(2026/10予) mom0 RSI43 乖離25日-2.4% 5日-5.8% 20日高値比-10.5% 分類:なし"
-      },
-      {
-        "code": "8803",
-        "name": "Heiwa Real Estate Co., Ltd.",
-        "close": 2337.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": 0.6355932203389925,
-        "dev75": 0.4544881420432967,
-        "dev200": -1.7117382344282173,
-        "rsi_cutler": 57.48299319727891,
-        "vol_ratio_prev": 1.3313725490196078,
-        "cloud_gap": 1.2564991334488735,
-        "mcap_oku": 1579.53,
-        "value_traded_oku": 4.7605,
-        "pre5_pct": -1.971476510067116,
-        "hi20_pct": -2.4217118997912346,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 2,
-        "fit_detail": {
-          "gx10": false,
-          "cloud_break10": false,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
-        "trailing_growth": 23.157708157929722,
-        "fund_score": 3,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "◎",
-            "points": 3,
-            "value": 45.32,
-            "period": "2027/03予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 5.24,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/03予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 1,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": true
-        },
-        "total_raw": 5,
-        "total": 5,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit2/5(ma25_up,ma75_flat_or_up) fund3/6 営業利益5.24%(2027/03予) mom1 RSI57 乖離25日+0.6% 5日-2.0% 20日高値比-2.4% 分類:なし"
-      },
-      {
-        "code": "1878",
-        "name": "Daito Trust Construction Co., Ltd.",
-        "close": 3275.0,
-        "branch": "tenkan",
-        "granville_rule": "法則①",
-        "dev25": -0.5429897232817504,
-        "dev75": 0.2821168151420306,
-        "dev200": -1.8453817502841696,
-        "rsi_cutler": 51.07655502392344,
-        "vol_ratio_prev": 0.8253516772298655,
-        "cloud_gap": 1.550387596899225,
-        "mcap_oku": 11304.09,
-        "value_traded_oku": 87.4294,
-        "pre5_pct": -1.8285371702637887,
-        "hi20_pct": -7.953906689151213,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 4,
-        "fit_detail": {
-          "gx10": true,
-          "cloud_break10": true,
-          "ma25_up": true,
-          "ma75_flat_or_up": true,
-          "vol_1_2x_5d": false
-        },
         "trailing_growth": 6.294959756910521,
         "fund_score": 1,
         "fund_score_max": 6,
@@ -5455,7 +5236,7 @@
             "points": 0,
             "value": 4.8,
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
@@ -5464,7 +5245,7 @@
             "label": null,
             "kind": "営業利益",
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -5472,8 +5253,8 @@
           "pct20_ge_8": false,
           "w52_ge_90": false
         },
-        "total_raw": 5,
-        "total": 5,
+        "total_raw": 6,
+        "total": 6,
         "overlap_flag": [],
         "score": null,
         "verdict": null,
@@ -5481,65 +5262,255 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルtenkan局面(転換初動)。fit4/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up) fund1/6 営業利益10.9%(2027/03予) mom0 RSI51 乖離25日-0.5% 5日-1.8% 20日高値比-8.0% 分類:なし"
-      }
-    ],
-    "granville_oshime": [
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit5/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund1/6 営業利益10.9%(2027/03予) mom0 RSI47 乖離25日-0.1% 5日+2.3% 20日高値比-7.4% 分類:なし"
+      },
       {
-        "code": "4443",
-        "name": "Sansan, Inc.",
-        "close": 2127.0,
-        "branch": "oshime",
-        "granville_rule": "法則②③",
-        "dev25": -0.14084507042253502,
-        "dev75": 1.4248111696040233,
-        "dev200": 27.498493935279676,
-        "rsi_cutler": 53.153153153153156,
-        "vol_ratio_prev": 1.131383675250982,
-        "cloud_gap": 0.9731782577735582,
-        "mcap_oku": 2693.12,
-        "value_traded_oku": 22.0527,
-        "pre5_pct": 6.723532363271456,
-        "hi20_pct": -11.411911703456889,
+        "code": "1925",
+        "name": "Daiwa House Industry Co., Ltd.",
+        "close": 2317.0,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": -0.2007184514528335,
+        "dev75": 1.1133965431466613,
+        "dev200": -2.133361773933141,
+        "rsi_cutler": 50.73446327683616,
+        "vol_ratio_prev": 3.507332540626239,
+        "cloud_gap": 2.3975251353441607,
+        "mcap_oku": 30314.05,
+        "value_traded_oku": 225.5345,
+        "pre5_pct": 0.19459459459458817,
+        "hi20_pct": -4.335260115606932,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 5,
+        "fit_detail": {
+          "gx10": true,
+          "cloud_break10": true,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 8.22871600795176,
+        "fund_score": 1,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 10.3,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": -18.7,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit5/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund1/6 営業利益-18.7%(2027/03予) mom0 RSI51 乖離25日-0.2% 5日+0.2% 20日高値比-4.3% 分類:なし"
+      },
+      {
+        "code": "3231",
+        "name": "Nomura Real Estate Holdings, Inc.",
+        "close": 898.5,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": -0.218109125229308,
+        "dev75": -0.0870320777898549,
+        "dev200": -6.503593227900844,
+        "rsi_cutler": 49.50645874241638,
+        "vol_ratio_prev": 2.0490924594956756,
+        "cloud_gap": 0.734348163575317,
+        "mcap_oku": 8225.05,
+        "value_traded_oku": 45.341,
+        "pre5_pct": 0.6497129734130302,
+        "hi20_pct": -4.85015232288768,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 5,
+        "fit_detail": {
+          "gx10": true,
+          "cloud_break10": true,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 19.273064580308098,
+        "fund_score": 1,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 15.1,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": 5.6,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit5/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund1/6 営業利益5.6%(2027/03予) mom0 RSI50 乖離25日-0.2% 5日+0.6% 20日高値比-4.9% 分類:なし"
+      },
+      {
+        "code": "7730",
+        "name": "Mani, Inc.",
+        "close": 1582.0,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": 3.471731679878602,
+        "dev75": 4.002314084358901,
+        "dev200": -0.8548294101426448,
+        "rsi_cutler": 67.68707482993197,
+        "vol_ratio_prev": 1.9953271028037383,
+        "cloud_gap": 4.456916474083856,
+        "mcap_oku": 1588.12,
+        "value_traded_oku": 8.1062,
+        "pre5_pct": 2.4611398963730657,
+        "hi20_pct": -3.2415902140672803,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 5,
+        "fit_detail": {
+          "gx10": true,
+          "cloud_break10": true,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
+        },
+        "trailing_growth": 10.17752269087026,
+        "fund_score": 1,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 10.5,
+            "period": "2027/08予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": 8.6,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/08予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit5/5(gx10,cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund1/6 営業利益8.6%(2027/08予) mom0 RSI68 乖離25日+3.5% 5日+2.5% 20日高値比-3.2% 分類:なし"
+      },
+      {
+        "code": "8273",
+        "name": "Izumi Co., Ltd.",
+        "close": 1007.0,
+        "branch": "tenkan",
+        "granville_rule": "法則①",
+        "dev25": 3.413572132763721,
+        "dev75": 2.499898212613487,
+        "dev200": 1.9531743622710855,
+        "rsi_cutler": 59.11949685534591,
+        "vol_ratio_prev": 1.2836995736306986,
+        "cloud_gap": 0.6496751624187905,
+        "mcap_oku": 2169.56,
+        "value_traded_oku": 7.8828,
+        "pre5_pct": 1.5120967741935498,
+        "hi20_pct": -2.516940948693125,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 4,
         "fit_detail": {
-          "perfect_order": true,
-          "depth_-8_-1": false,
-          "up_day": true,
-          "vol_contract": true,
-          "ma200_up": true
+          "gx10": false,
+          "cloud_break10": true,
+          "ma25_up": true,
+          "ma75_flat_or_up": true,
+          "vol_1_2x_5d": true
         },
-        "trailing_growth": 22.504956319034445,
-        "fund_score": 5,
+        "trailing_growth": 0.918077350796985,
+        "fund_score": 0,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 20.0,
-            "period": "2027/05予",
+            "grade": "✗",
+            "points": 0,
+            "value": 3.1,
+            "period": "2027/02予",
             "source": "株探"
           },
           "op_growth": {
-            "grade": "◎",
-            "points": 3,
-            "value": 64.8,
+            "grade": "✗",
+            "points": 0,
+            "value": 6.5,
             "label": null,
             "kind": "営業利益",
-            "period": "2027/05予",
+            "period": "2027/02予",
             "source": "株探"
           }
         },
-        "mom": 0,
+        "mom": 2,
         "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
+          "pct20_ge_8": true,
+          "w52_ge_90": true
         },
-        "total_raw": 8,
-        "total": 8,
+        "total_raw": 6,
+        "total": 6,
         "overlap_flag": [],
         "score": null,
         "verdict": null,
@@ -5547,131 +5518,27 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,up_day,vol_contract,ma200_up) fund5/6 営業利益64.8%(2027/05予) mom0 RSI53 乖離25日-0.1% 5日+6.7% 20日高値比-11.4% 分類:なし"
-      },
-      {
-        "code": "456A",
-        "name": "Human Made Inc.",
-        "close": 1899.0,
-        "branch": "oshime",
-        "granville_rule": "法則②③",
-        "dev25": -3.126084028812204,
-        "dev75": 7.230784288629044,
-        "dev200": 29.16093850827277,
-        "rsi_cutler": 50.50403225806451,
-        "vol_ratio_prev": 1.6230631704410012,
-        "cloud_gap": 2.3995686168778647,
-        "mcap_oku": 1722.41,
-        "value_traded_oku": 10.3439,
-        "pre5_pct": 4.51293340671437,
-        "hi20_pct": -13.9555958314454,
-        "classified_method": "tenbagger_x",
-        "classified_all": [
-          "tenbagger_x"
-        ],
-        "granville_fit": 5,
-        "fit_detail": {
-          "perfect_order": true,
-          "depth_-8_-1": true,
-          "up_day": true,
-          "vol_contract": true,
-          "ma200_up": true
-        },
-        "trailing_growth": null,
-        "fund_score": 4,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "◎",
-            "points": 3,
-            "value": 34.52,
-            "period": "2027/01予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 16.97,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/01予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 8,
-        "total": 8,
-        "overlap_flag": [],
-        "score": 7,
-        "verdict": "👀 監視継続",
-        "action": "WATCH",
-        "precision": {
-          "method": "tenbagger_x",
-          "items": {
-            "revenue_growth": {
-              "value": 34.52,
-              "grade": "○",
-              "points": 2
-            },
-            "eps_growth": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "roe": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "psr": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "op_margin": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "ath_pos": {
-              "value": -14.69,
-              "grade": "○",
-              "points": 2
-            },
-            "liquidity": {
-              "value": 10.34,
-              "grade": "◎",
-              "points": 3
-            }
-          },
-          "missing": [
-            "eps_growth",
-            "roe",
-            "psr",
-            "op_margin"
-          ],
-          "note": "分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。市場モードはレンジ様子見。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund4/6 営業利益16.97%(2027/01予) mom0 RSI51 乖離25日-3.1% 5日+4.5% 20日高値比-14.0% 分類:tenbagger_x"
-      },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルtenkan局面(転換初動)。fit4/5(cloud_break10,ma25_up,ma75_flat_or_up,vol_1_2x_5d) fund0/6 営業利益6.5%(2027/02予) mom2 RSI59 乖離25日+3.4% 5日+1.5% 20日高値比-2.5% 分類:なし"
+      }
+    ],
+    "granville_oshime": [
       {
         "code": "2384",
         "name": "SBS Holdings Inc",
-        "close": 5540.0,
+        "close": 5560.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -2.272085802991819,
-        "dev75": 4.428470895747472,
-        "dev200": 18.250995208059862,
-        "rsi_cutler": 52.67175572519084,
-        "vol_ratio_prev": 0.5196017423771002,
-        "cloud_gap": 3.7453183520599254,
-        "mcap_oku": 2156.66,
-        "value_traded_oku": 4.6259,
-        "pre5_pct": -0.18018018018017834,
-        "hi20_pct": -8.126036484245436,
+        "dev25": -1.7390074932843145,
+        "dev75": 4.46676854473032,
+        "dev200": 18.45791654682391,
+        "rsi_cutler": 45.6140350877193,
+        "vol_ratio_prev": 1.1197604790419162,
+        "cloud_gap": 3.7797480167988797,
+        "mcap_oku": 2200.35,
+        "value_traded_oku": 5.1986,
+        "pre5_pct": 4.315196998123838,
+        "hi20_pct": -7.794361525704807,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 5,
@@ -5689,18 +5556,18 @@
           "revenue_growth": {
             "grade": "△",
             "points": 1,
-            "value": 18.28,
+            "value": 18.3,
             "period": "2026/12予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
             "points": 1,
-            "value": 24.44,
+            "value": 24.4,
             "label": null,
             "kind": "営業利益",
             "period": "2026/12予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 1,
@@ -5717,25 +5584,197 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund2/6 営業利益24.44%(2026/12予) mom1 RSI53 乖離25日-2.3% 5日-0.2% 20日高値比-8.1% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund2/6 営業利益24.4%(2026/12予) mom1 RSI46 乖離25日-1.7% 5日+4.3% 20日高値比-7.8% 分類:なし"
       },
       {
-        "code": "9279",
-        "name": "GIFT HOLDINGS INC.",
-        "close": 2406.0,
+        "code": "4180",
+        "name": "Appier Group, Inc.",
+        "close": 1400.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -2.358651364381603,
-        "dev75": 1.9059720457433205,
-        "dev200": 7.499497352724349,
-        "rsi_cutler": 42.64943457189014,
-        "vol_ratio_prev": 0.9020516214427532,
-        "cloud_gap": 2.2090059473237043,
-        "mcap_oku": 989.49,
-        "value_traded_oku": 3.2794,
-        "pre5_pct": -5.757931844888365,
-        "hi20_pct": -10.45775958317826,
+        "dev25": -3.044405662206712,
+        "dev75": 0.9935845027749175,
+        "dev200": 31.473299181578714,
+        "rsi_cutler": 46.7866323907455,
+        "vol_ratio_prev": 2.195739684669574,
+        "cloud_gap": -0.4798293939932468,
+        "mcap_oku": 1516.35,
+        "value_traded_oku": 18.3274,
+        "pre5_pct": 2.115244347191836,
+        "hi20_pct": -17.598587404355502,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 3,
+        "fit_detail": {
+          "perfect_order": true,
+          "depth_-8_-1": true,
+          "up_day": false,
+          "vol_contract": false,
+          "ma200_up": true
+        },
+        "trailing_growth": 27.11567412818678,
+        "fund_score": 5,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "○",
+            "points": 2,
+            "value": 24.3,
+            "period": "2026/12予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "◎",
+            "points": 3,
+            "value": 96.7,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2026/12予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 7,
+        "total": 7,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit3/5(perfect_order,depth_-8_-1,ma200_up) fund5/6 営業利益96.7%(2026/12予) mom0 RSI47 乖離25日-3.0% 5日+2.1% 20日高値比-17.6% 分類:なし"
+      },
+      {
+        "code": "456A",
+        "name": "Human Made Inc.",
+        "close": 1850.0,
+        "branch": "oshime",
+        "granville_rule": "法則②③",
+        "dev25": -5.567919635747389,
+        "dev75": 4.10570386710485,
+        "dev200": 25.44052508725744,
+        "rsi_cutler": 42.245989304812845,
+        "vol_ratio_prev": 1.231136405360749,
+        "cloud_gap": 0.09468416069254701,
+        "mcap_oku": 1740.74,
+        "value_traded_oku": 12.4061,
+        "pre5_pct": 6.199770378874847,
+        "hi20_pct": -16.17580425917535,
+        "classified_method": "tenbagger_x",
+        "classified_all": [
+          "tenbagger_x"
+        ],
+        "granville_fit": 4,
+        "fit_detail": {
+          "perfect_order": true,
+          "depth_-8_-1": true,
+          "up_day": false,
+          "vol_contract": true,
+          "ma200_up": true
+        },
+        "trailing_growth": null,
+        "fund_score": 4,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "◎",
+            "points": 3,
+            "value": 34.5,
+            "period": "2027/01予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 17.0,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/01予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 7,
+        "total": 7,
+        "overlap_flag": [],
+        "score": 12,
+        "verdict": "⚡ 注目",
+        "action": "WATCH",
+        "precision": {
+          "method": "tenbagger_x",
+          "items": {
+            "revenue_growth": {
+              "grade": "○",
+              "points": 2,
+              "value": 34.5
+            },
+            "eps_growth": {
+              "grade": "△",
+              "points": 1,
+              "value": 21.6
+            },
+            "roe": {
+              "grade": "取得不可",
+              "points": null
+            },
+            "psr": {
+              "grade": "△",
+              "points": 1,
+              "value": 12.2,
+              "note": "時価総額÷直近通期売上(単 2026.01)"
+            },
+            "op_margin": {
+              "grade": "◎",
+              "points": 3,
+              "value": 31.75,
+              "note": "直近通期(単 2026.01)"
+            },
+            "ath_pos": {
+              "grade": "○",
+              "points": 2,
+              "value": -16.89
+            },
+            "liquidity": {
+              "grade": "◎",
+              "points": 3,
+              "value": 12.41
+            }
+          },
+          "missing": [
+            "roe"
+          ],
+          "note": "分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。市場モードは堅調。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,depth_-8_-1,vol_contract,ma200_up) fund4/6 営業利益17.0%(2027/01予) mom0 RSI42 乖離25日-5.6% 5日+6.2% 20日高値比-16.2% 分類:tenbagger_x"
+      },
+      {
+        "code": "3968",
+        "name": "Segue Group Co., Ltd.",
+        "close": 789.0,
+        "branch": "oshime",
+        "granville_rule": "法則②③",
+        "dev25": -2.611829762022313,
+        "dev75": 9.026088879062577,
+        "dev200": 28.748011259331776,
+        "rsi_cutler": 53.10734463276836,
+        "vol_ratio_prev": 0.9609147609147609,
+        "cloud_gap": 2.53411306042885,
+        "mcap_oku": 294.39,
+        "value_traded_oku": 3.6468,
+        "pre5_pct": 0.5095541401273884,
+        "hi20_pct": -15.974440894568687,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 4,
@@ -5746,25 +5785,25 @@
           "vol_contract": true,
           "ma200_up": true
         },
-        "trailing_growth": 23.65642675368172,
+        "trailing_growth": 30.023161823975876,
         "fund_score": 4,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 22.36,
-            "period": "2026/10予",
-            "source": "IRBANK"
+            "grade": "△",
+            "points": 1,
+            "value": 19.6,
+            "period": "2026/12予",
+            "source": "株探"
           },
           "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 48.46,
+            "grade": "◎",
+            "points": 3,
+            "value": 64.5,
             "label": null,
             "kind": "営業利益",
-            "period": "2026/10予",
-            "source": "IRBANK"
+            "period": "2026/12予",
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -5781,25 +5820,133 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,depth_-8_-1,vol_contract,ma200_up) fund4/6 営業利益48.46%(2026/10予) mom0 RSI43 乖離25日-2.4% 5日-5.8% 20日高値比-10.5% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,depth_-8_-1,vol_contract,ma200_up) fund4/6 営業利益64.5%(2026/12予) mom0 RSI53 乖離25日-2.6% 5日+0.5% 20日高値比-16.0% 分類:なし"
       },
       {
-        "code": "3040",
-        "name": "Soliton Systems K.K.",
-        "close": 2723.0,
+        "code": "6445",
+        "name": "JANOME Corporation",
+        "close": 1499.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -3.502679102996631,
-        "dev75": 2.381250783306177,
-        "dev200": 23.314781017765828,
-        "rsi_cutler": 51.12490302560124,
-        "vol_ratio_prev": 1.1490963855421688,
-        "cloud_gap": -9.85682363651411,
-        "mcap_oku": 482.35,
-        "value_traded_oku": 4.1553,
-        "pre5_pct": 6.700626959247646,
-        "hi20_pct": -13.555555555555554,
+        "dev25": 2.499931621126333,
+        "dev75": 6.758270976563992,
+        "dev200": 12.347339901293223,
+        "rsi_cutler": 54.980079681274894,
+        "vol_ratio_prev": 0.7299813780260708,
+        "cloud_gap": 9.256559766763848,
+        "mcap_oku": 252.68,
+        "value_traded_oku": 0.5876,
+        "pre5_pct": 1.2153950033761074,
+        "hi20_pct": -5.126582278481018,
+        "classified_method": "kenmo_momentum",
+        "classified_all": [
+          "kenmo_momentum"
+        ],
+        "granville_fit": 3,
+        "fit_detail": {
+          "perfect_order": true,
+          "depth_-8_-1": false,
+          "up_day": false,
+          "vol_contract": true,
+          "ma200_up": true
+        },
+        "trailing_growth": 20.989789655749597,
+        "fund_score": 3,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": 7.8,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "◎",
+            "points": 3,
+            "value": 57.1,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 2,
+        "mom_detail": {
+          "pct20_ge_8": true,
+          "w52_ge_90": true
+        },
+        "total_raw": 7,
+        "total": 7,
+        "overlap_flag": [],
+        "score": 5,
+        "verdict": "⚪ 対象外",
+        "action": "AVOID",
+        "precision": {
+          "method": "kenmo_momentum",
+          "items": {
+            "revenue_growth": {
+              "grade": "✗",
+              "points": 0,
+              "value": 7.8
+            },
+            "op_growth": {
+              "grade": "◎",
+              "points": 3,
+              "value": 57.1,
+              "label": null
+            },
+            "guidance": {
+              "grade": "取得不可",
+              "points": null
+            },
+            "new_high": {
+              "grade": "△",
+              "points": 1,
+              "value": 94.87
+            },
+            "volume": {
+              "grade": "△",
+              "points": 1,
+              "value": 0.88,
+              "note": "5日平均比(標準=0.8〜1.3倍を△とする機械判定)"
+            },
+            "institutional": {
+              "grade": "取得不可",
+              "points": null
+            },
+            "theme": {
+              "grade": "取得不可",
+              "points": null
+            }
+          },
+          "missing": [
+            "guidance",
+            "institutional",
+            "theme"
+          ],
+          "note": "分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。市場モードは堅調。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit3/5(perfect_order,vol_contract,ma200_up) fund3/6 営業利益57.1%(2027/03予) mom2 RSI55 乖離25日+2.5% 5日+1.2% 20日高値比-5.1% 分類:kenmo_momentum"
+      },
+      {
+        "code": "7970",
+        "name": "Shin-Etsu Polymer Co., Ltd.",
+        "close": 2338.0,
+        "branch": "oshime",
+        "granville_rule": "法則②③",
+        "dev25": -1.2685596527085676,
+        "dev75": 0.5458778196997596,
+        "dev200": 3.8511082485674857,
+        "rsi_cutler": 52.0631067961165,
+        "vol_ratio_prev": 1.0196078431372548,
+        "cloud_gap": -1.0789083985614556,
+        "mcap_oku": 1849.65,
+        "value_traded_oku": 3.4041,
+        "pre5_pct": 5.031446540880502,
+        "hi20_pct": -10.180560891279288,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 5,
@@ -5810,25 +5957,25 @@
           "vol_contract": true,
           "ma200_up": true
         },
-        "trailing_growth": 13.069656389494448,
-        "fund_score": 3,
+        "trailing_growth": 9.964304836694629,
+        "fund_score": 2,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
             "grade": "△",
             "points": 1,
-            "value": 12.84,
-            "period": "2026/12予",
-            "source": "IRBANK"
+            "value": 10.3,
+            "period": "2027/03予",
+            "source": "株探"
           },
           "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 37.13,
+            "grade": "△",
+            "points": 1,
+            "value": 29.6,
             "label": null,
             "kind": "営業利益",
-            "period": "2026/12予",
-            "source": "IRBANK"
+            "period": "2027/03予",
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -5845,54 +5992,56 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund3/6 営業利益37.13%(2026/12予) mom0 RSI51 乖離25日-3.5% 5日+6.7% 20日高値比-13.6% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund2/6 営業利益29.6%(2027/03予) mom0 RSI52 乖離25日-1.3% 5日+5.0% 20日高値比-10.2% 分類:なし"
       },
       {
-        "code": "6080",
-        "name": "M&A Capital Partners Co. Ltd.",
-        "close": 4240.0,
+        "code": "338A",
+        "name": "ZenmuTech,Inc.",
+        "close": 3465.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -1.174715644228963,
-        "dev75": 0.11018416496144656,
-        "dev200": 13.403247505262295,
-        "rsi_cutler": 50.0,
-        "vol_ratio_prev": 1.4396135265700483,
-        "cloud_gap": -1.1078717201166182,
-        "mcap_oku": 1333.96,
-        "value_traded_oku": 3.7906,
-        "pre5_pct": 0.35502958579882726,
-        "hi20_pct": -10.264550264550266,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 5,
+        "dev25": -6.842818428184281,
+        "dev75": 4.0486381089272685,
+        "dev200": 21.703640220857864,
+        "rsi_cutler": 56.42181162685894,
+        "vol_ratio_prev": 0.5748013090229079,
+        "cloud_gap": -23.404255319148938,
+        "mcap_oku": 98.0,
+        "value_traded_oku": 8.5204,
+        "pre5_pct": 0.8733624454148492,
+        "hi20_pct": -27.812499999999996,
+        "classified_method": "tenbagger_x",
+        "classified_all": [
+          "tenbagger_x"
+        ],
+        "granville_fit": 4,
         "fit_detail": {
           "perfect_order": true,
           "depth_-8_-1": true,
-          "up_day": true,
+          "up_day": false,
           "vol_contract": true,
           "ma200_up": true
         },
-        "trailing_growth": 26.0315250166911,
+        "trailing_growth": 56.2774850984922,
         "fund_score": 3,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
             "grade": "○",
             "points": 2,
-            "value": 22.0,
-            "period": "2027/09予",
-            "source": "IRBANK"
+            "value": 26.9,
+            "period": "2026/12予",
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
             "points": 1,
-            "value": 12.4,
+            "value": 11.8,
             "label": null,
             "kind": "営業利益",
-            "period": "2027/09予",
-            "source": "IRBANK"
+            "period": "2026/12予",
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -5900,105 +6049,83 @@
           "pct20_ge_8": false,
           "w52_ge_90": false
         },
-        "total_raw": 7,
-        "total": 7,
+        "total_raw": 6,
+        "total": 6,
         "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
+        "score": 11,
+        "verdict": "⚡ 注目",
+        "action": "WATCH",
         "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund3/6 営業利益12.4%(2027/09予) mom0 RSI50 乖離25日-1.2% 5日+0.4% 20日高値比-10.3% 分類:なし"
-      },
-      {
-        "code": "153A",
-        "name": "Caulis, Inc.",
-        "close": 2190.0,
-        "branch": "oshime",
-        "granville_rule": "法則②③",
-        "dev25": -5.707495177734911,
-        "dev75": 13.978599086783339,
-        "dev200": 40.73916983169139,
-        "rsi_cutler": 53.23218997361477,
-        "vol_ratio_prev": 0.8521560574948666,
-        "cloud_gap": -13.447287817409348,
-        "mcap_oku": 139.71,
-        "value_traded_oku": 3.6354,
-        "pre5_pct": -13.745569121701461,
-        "hi20_pct": -19.188191881918815,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 5,
-        "fit_detail": {
-          "perfect_order": true,
-          "depth_-8_-1": true,
-          "up_day": true,
-          "vol_contract": true,
-          "ma200_up": true
-        },
-        "trailing_growth": 18.42263692131975,
-        "fund_score": 3,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 17.58,
-            "period": "2026/12予",
-            "source": "IRBANK"
+          "method": "tenbagger_x",
+          "items": {
+            "revenue_growth": {
+              "grade": "△",
+              "points": 1,
+              "value": 26.9
+            },
+            "eps_growth": {
+              "grade": "◎",
+              "points": 3,
+              "value": 83.3
+            },
+            "roe": {
+              "grade": "取得不可",
+              "points": null
+            },
+            "psr": {
+              "grade": "△",
+              "points": 1,
+              "value": 11.52,
+              "note": "時価総額÷直近通期売上(2025.12)"
+            },
+            "op_margin": {
+              "grade": "◎",
+              "points": 3,
+              "value": 16.92,
+              "note": "直近通期(2025.12)"
+            },
+            "ath_pos": {
+              "grade": "✗",
+              "points": 0,
+              "value": -58.43
+            },
+            "liquidity": {
+              "grade": "◎",
+              "points": 3,
+              "value": 8.52
+            }
           },
-          "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 30.36,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2026/12予",
-            "source": "IRBANK"
-          }
+          "missing": [
+            "roe"
+          ],
+          "note": "分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。市場モードは堅調。"
         },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 7,
-        "total": 7,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund3/6 営業利益30.36%(2026/12予) mom0 RSI53 乖離25日-5.7% 5日-13.7% 20日高値比-19.2% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,depth_-8_-1,vol_contract,ma200_up) fund3/6 営業利益11.8%(2026/12予) mom0 RSI56 乖離25日-6.8% 5日+0.9% 20日高値比-27.8% 分類:tenbagger_x"
       },
       {
         "code": "3399",
         "name": "Maruchiyo Yamaokaya Corporation",
-        "close": 5320.0,
+        "close": 5230.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -2.599780300256316,
-        "dev75": 18.15220610008883,
-        "dev200": 39.29527587403203,
-        "rsi_cutler": 43.925233644859816,
-        "vol_ratio_prev": 0.8387239698715109,
-        "cloud_gap": 18.584563945388688,
-        "mcap_oku": 1065.41,
-        "value_traded_oku": 10.0708,
-        "pre5_pct": -4.316546762589923,
-        "hi20_pct": -14.193548387096778,
+        "dev25": -4.142228739002932,
+        "dev75": 15.581813360049502,
+        "dev200": 36.58472888714785,
+        "rsi_cutler": 33.84615384615385,
+        "vol_ratio_prev": 0.6740623349181194,
+        "cloud_gap": 13.974393898120402,
+        "mcap_oku": 1067.41,
+        "value_traded_oku": 6.6735,
+        "pre5_pct": -1.3207547169811318,
+        "hi20_pct": -15.645161290322584,
         "classified_method": null,
         "classified_all": [],
-        "granville_fit": 5,
+        "granville_fit": 4,
         "fit_detail": {
           "perfect_order": true,
           "depth_-8_-1": true,
-          "up_day": true,
+          "up_day": false,
           "vol_contract": true,
           "ma200_up": true
         },
@@ -6009,18 +6136,18 @@
           "revenue_growth": {
             "grade": "△",
             "points": 1,
-            "value": 12.47,
+            "value": 12.5,
             "period": "2027/01予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
             "points": 1,
-            "value": 10.79,
+            "value": 10.8,
             "label": null,
             "kind": "営業利益",
             "period": "2027/01予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -6028,8 +6155,8 @@
           "pct20_ge_8": false,
           "w52_ge_90": false
         },
-        "total_raw": 7,
-        "total": 7,
+        "total_raw": 6,
+        "total": 6,
         "overlap_flag": [],
         "score": null,
         "verdict": null,
@@ -6037,89 +6164,25 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund2/6 営業利益10.79%(2027/01予) mom0 RSI44 乖離25日-2.6% 5日-4.3% 20日高値比-14.2% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit4/5(perfect_order,depth_-8_-1,vol_contract,ma200_up) fund2/6 営業利益10.8%(2027/01予) mom0 RSI34 乖離25日-4.1% 5日-1.3% 20日高値比-15.6% 分類:なし"
       },
       {
-        "code": "9678",
-        "name": "Kanamoto Co., Ltd.",
-        "close": 5540.0,
+        "code": "3661",
+        "name": "m-up holdings, Inc.",
+        "close": 908.0,
         "branch": "oshime",
         "granville_rule": "法則②③",
-        "dev25": -1.6335227272727293,
-        "dev75": 0.6979787698124129,
-        "dev200": 10.485117415366197,
-        "rsi_cutler": 57.14285714285714,
-        "vol_ratio_prev": 0.9547511312217195,
-        "cloud_gap": 2.1198156682027647,
-        "mcap_oku": 1969.96,
-        "value_traded_oku": 3.5068,
-        "pre5_pct": -0.538599640933568,
-        "hi20_pct": -6.101694915254241,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 5,
-        "fit_detail": {
-          "perfect_order": true,
-          "depth_-8_-1": true,
-          "up_day": true,
-          "vol_contract": true,
-          "ma200_up": true
-        },
-        "trailing_growth": 1.5167009885640372,
-        "fund_score": 1,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 3.63,
-            "period": "2026/10予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 17.45,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2026/10予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 1,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": true
-        },
-        "total_raw": 7,
-        "total": 7,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit5/5(perfect_order,depth_-8_-1,up_day,vol_contract,ma200_up) fund1/6 営業利益17.45%(2026/10予) mom1 RSI57 乖離25日-1.6% 5日-0.5% 20日高値比-6.1% 分類:なし"
-      },
-      {
-        "code": "7947",
-        "name": "FP Corporation",
-        "close": 3085.0,
-        "branch": "oshime",
-        "granville_rule": "法則②③",
-        "dev25": 1.5256825421899212,
-        "dev75": 7.483799038394534,
-        "dev200": 16.811150258518047,
-        "rsi_cutler": 49.07407407407407,
-        "vol_ratio_prev": 1.1089238845144358,
-        "cloud_gap": 10.306605881827121,
-        "mcap_oku": 2561.38,
-        "value_traded_oku": 5.2137,
-        "pre5_pct": 0.8169934640522847,
-        "hi20_pct": -5.945121951219512,
+        "dev25": -0.2110075611042684,
+        "dev75": 6.19220633410782,
+        "dev200": 19.48704789351441,
+        "rsi_cutler": 45.50264550264551,
+        "vol_ratio_prev": 0.6294474978304888,
+        "cloud_gap": 7.551080840983121,
+        "mcap_oku": 669.1,
+        "value_traded_oku": 3.9516,
+        "pre5_pct": 0.33149171270718814,
+        "hi20_pct": -8.835341365461847,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 3,
@@ -6130,6 +6193,70 @@
           "vol_contract": true,
           "ma200_up": true
         },
+        "trailing_growth": 24.459350871676623,
+        "fund_score": 2,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 13.5,
+            "period": "2027/03予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 15.9,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/03予",
+            "source": "株探"
+          }
+        },
+        "mom": 1,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": true
+        },
+        "total_raw": 6,
+        "total": 6,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit3/5(perfect_order,vol_contract,ma200_up) fund2/6 営業利益15.9%(2027/03予) mom1 RSI46 乖離25日-0.2% 5日+0.3% 20日高値比-8.8% 分類:なし"
+      },
+      {
+        "code": "7947",
+        "name": "FP Corporation",
+        "close": 3105.0,
+        "branch": "oshime",
+        "granville_rule": "法則②③",
+        "dev25": 1.7605726121496486,
+        "dev75": 7.97496232757622,
+        "dev200": 17.46258126386711,
+        "rsi_cutler": 42.70833333333333,
+        "vol_ratio_prev": 1.891715976331361,
+        "cloud_gap": 10.962208523184133,
+        "mcap_oku": 2524.56,
+        "value_traded_oku": 9.9267,
+        "pre5_pct": 2.6446280991735627,
+        "hi20_pct": -5.335365853658535,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 3,
+        "fit_detail": {
+          "perfect_order": true,
+          "depth_-8_-1": false,
+          "up_day": true,
+          "vol_contract": false,
+          "ma200_up": true
+        },
         "trailing_growth": 4.097903378907226,
         "fund_score": 1,
         "fund_score_max": 6,
@@ -6137,18 +6264,18 @@
           "revenue_growth": {
             "grade": "✗",
             "points": 0,
-            "value": 9.78,
+            "value": 9.8,
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
             "points": 1,
-            "value": 19.37,
+            "value": 19.4,
             "label": null,
             "kind": "営業利益",
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 2,
@@ -6165,27 +6292,27 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルoshime局面(押し目)。fit3/5(perfect_order,vol_contract,ma200_up) fund1/6 営業利益19.37%(2027/03予) mom2 RSI49 乖離25日+1.5% 5日+0.8% 20日高値比-5.9% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルoshime局面(押し目)。fit3/5(perfect_order,up_day,ma200_up) fund1/6 営業利益19.4%(2027/03予) mom2 RSI43 乖離25日+1.8% 5日+2.6% 20日高値比-5.3% 分類:なし"
       }
     ],
     "granville_rebound": [
       {
-        "code": "7083",
-        "name": "AHC Group Inc",
-        "close": 1186.0,
+        "code": "7360",
+        "name": "ONDECK Co., Ltd.",
+        "close": 852.0,
         "branch": "rebound",
         "granville_rule": "法則④",
-        "dev25": -21.329830985168087,
-        "dev75": -8.192017504928417,
-        "dev200": 17.958893414293332,
-        "rsi_cutler": 26.898326898326896,
-        "vol_ratio_prev": 2.394088669950739,
-        "cloud_gap": -16.331569664902997,
-        "mcap_oku": 31.65,
-        "value_traded_oku": 0.5764,
-        "pre5_pct": -22.836694860117113,
-        "hi20_pct": -27.10510141364475,
+        "dev25": -29.233529353134657,
+        "dev75": 0.36596667033157093,
+        "dev200": 11.4869506617902,
+        "rsi_cutler": 25.033647375504714,
+        "vol_ratio_prev": 14.051948051948052,
+        "cloud_gap": -16.01774273040907,
+        "mcap_oku": 29.41,
+        "value_traded_oku": 0.9219,
+        "pre5_pct": -30.16393442622951,
+        "hi20_pct": -37.12177121771217,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 4,
@@ -6196,25 +6323,25 @@
           "ma200_up": true,
           "hammer_or_up": false
         },
-        "trailing_growth": 7.9351843208310315,
-        "fund_score": 3,
+        "trailing_growth": 2.996535763815568,
+        "fund_score": 6,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 8.74,
+            "grade": "◎",
+            "points": 3,
+            "value": 88.7,
             "period": "2026/11予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "◎",
             "points": 3,
-            "value": 60.58,
-            "label": null,
+            "value": null,
+            "label": "黒字転換",
             "kind": "営業利益",
             "period": "2026/11予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -6222,8 +6349,8 @@
           "pct20_ge_8": false,
           "w52_ge_90": false
         },
-        "total_raw": 6,
-        "total": 6,
+        "total_raw": 9,
+        "total": 9,
         "overlap_flag": [],
         "score": null,
         "verdict": null,
@@ -6231,49 +6358,54 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit4/5(rsi_le30,dev25_le_-12,vol_2x_prev,ma200_up) fund3/6 営業利益60.58%(2026/11予) mom0 RSI27 乖離25日-21.3% 5日-22.8% 20日高値比-27.1% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit4/5(rsi_le30,dev25_le_-12,vol_2x_prev,ma200_up) fund6/6 営業利益黒字転換(2026/11予) mom0 RSI25 乖離25日-29.2% 5日-30.2% 20日高値比-37.1% 分類:なし"
       },
       {
-        "code": "428A",
-        "name": "Cypress Holdings Co. Ltd.",
-        "close": 1368.0,
+        "code": "4240",
+        "name": "Cluster Technology Co., Ltd.",
+        "close": 454.0,
         "branch": "rebound",
         "granville_rule": "法則④",
-        "dev25": -11.152677110123921,
-        "dev75": -12.556569762982283,
-        "dev200": 10.736502976853002,
-        "rsi_cutler": 31.115107913669064,
-        "vol_ratio_prev": 1.9483065953654188,
-        "cloud_gap": -19.4938943651611,
-        "mcap_oku": 175.87,
-        "value_traded_oku": 1.4952,
-        "pre5_pct": 1.1086474501108556,
-        "hi20_pct": -23.745819397993305,
-        "classified_method": "tenbagger_x",
-        "classified_all": [
-          "tenbagger_x"
-        ],
-        "granville_fit": 2,
+        "dev25": -17.81317885590152,
+        "dev75": 4.323049113024296,
+        "dev200": 15.813372107854395,
+        "rsi_cutler": 21.612903225806452,
+        "vol_ratio_prev": 2.218018018018018,
+        "cloud_gap": -31.471698113207548,
+        "mcap_oku": 30.17,
+        "value_traded_oku": 0.5589,
+        "pre5_pct": -2.5751072961373356,
+        "hi20_pct": -29.612403100775197,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 5,
         "fit_detail": {
-          "rsi_le30": false,
-          "dev25_le_-12": false,
-          "vol_2x_prev": false,
+          "rsi_le30": true,
+          "dev25_le_-12": true,
+          "vol_2x_prev": true,
           "ma200_up": true,
           "hammer_or_up": true
         },
-        "trailing_growth": null,
-        "fund_score": 2,
-        "fund_score_max": 3,
+        "trailing_growth": 0.13772504504706606,
+        "fund_score": 0,
+        "fund_score_max": 6,
         "fund_precision": {
+          "revenue_growth": {
+            "grade": "✗",
+            "points": 0,
+            "value": -0.5,
+            "period": "2027/03予",
+            "source": "株探"
+          },
           "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 32.77,
+            "grade": "✗",
+            "points": 0,
+            "value": -57.3,
             "label": null,
             "kind": "営業利益",
-            "period": "2027/08予",
-            "source": "IRBANK"
+            "period": "2027/03予",
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -6284,100 +6416,60 @@
         "total_raw": 5,
         "total": 5,
         "overlap_flag": [],
-        "score": 4,
-        "verdict": "⚪ 対象外",
-        "action": "AVOID",
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
         "precision": {
-          "method": "tenbagger_x",
-          "items": {
-            "revenue_growth": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "eps_growth": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "roe": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "psr": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "op_margin": {
-              "grade": "取得不可",
-              "points": null
-            },
-            "ath_pos": {
-              "value": -29.77,
-              "grade": "○",
-              "points": 2
-            },
-            "liquidity": {
-              "value": 1.5,
-              "grade": "○",
-              "points": 2
-            }
-          },
-          "missing": [
-            "revenue_growth",
-            "eps_growth",
-            "roe",
-            "psr",
-            "op_margin"
-          ],
-          "note": "分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。市場モードはレンジ様子見。"
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(ma200_up,hammer_or_up) fund2/3 営業利益32.77%(2027/08予) mom0 RSI31 乖離25日-11.2% 5日+1.1% 20日高値比-23.7% 分類:tenbagger_x"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit5/5(rsi_le30,dev25_le_-12,vol_2x_prev,ma200_up,hammer_or_up) fund0/6 営業利益-57.3%(2027/03予) mom0 RSI22 乖離25日-17.8% 5日-2.6% 20日高値比-29.6% 分類:なし"
       },
       {
-        "code": "3763",
-        "name": "Pro-Ship Incorporated",
-        "close": 1811.0,
+        "code": "4498",
+        "name": "Cybertrust Japan Co.Ltd.",
+        "close": 1589.0,
         "branch": "rebound",
         "granville_rule": "法則④",
-        "dev25": -9.560336389604684,
-        "dev75": -12.863429905822588,
-        "dev200": 2.4500902307531325,
-        "rsi_cutler": 30.584192439862544,
-        "vol_ratio_prev": 1.4263862332695985,
-        "cloud_gap": -16.099142923326383,
-        "mcap_oku": 510.99,
-        "value_traded_oku": 1.351,
-        "pre5_pct": -2.6344086021505397,
-        "hi20_pct": -19.04336164506035,
+        "dev25": -16.408896744734133,
+        "dev75": 3.479265073631569,
+        "dev200": 20.89947995724008,
+        "rsi_cutler": 34.85045513654096,
+        "vol_ratio_prev": 1.991908713692946,
+        "cloud_gap": -5.557206537890044,
+        "mcap_oku": 279.52,
+        "value_traded_oku": 15.256,
+        "pre5_pct": -0.06289308176100628,
+        "hi20_pct": -35.08986928104575,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 2,
         "fit_detail": {
           "rsi_le30": false,
-          "dev25_le_-12": false,
+          "dev25_le_-12": true,
           "vol_2x_prev": false,
           "ma200_up": true,
-          "hammer_or_up": true
+          "hammer_or_up": false
         },
-        "trailing_growth": 16.496424127489504,
+        "trailing_growth": 10.511532032232433,
         "fund_score": 2,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
             "grade": "△",
             "points": 1,
-            "value": 19.41,
+            "value": 10.6,
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "△",
             "points": 1,
-            "value": 11.1,
+            "value": 12.8,
             "label": null,
             "kind": "営業利益",
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -6394,25 +6486,89 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(ma200_up,hammer_or_up) fund2/6 営業利益11.1%(2027/03予) mom0 RSI31 乖離25日-9.6% 5日-2.6% 20日高値比-19.0% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(dev25_le_-12,ma200_up) fund2/6 営業利益12.8%(2027/03予) mom0 RSI35 乖離25日-16.4% 5日-0.1% 20日高値比-35.1% 分類:なし"
       },
       {
-        "code": "3377",
-        "name": "BIKE-O & Co., Ltd.",
-        "close": 425.0,
+        "code": "4431",
+        "name": "Smaregi, Inc.",
+        "close": 3030.0,
         "branch": "rebound",
         "granville_rule": "法則④",
-        "dev25": -9.404843110504778,
-        "dev75": 0.3305004721435356,
-        "dev200": 5.685901500739798,
-        "rsi_cutler": 31.03448275862069,
-        "vol_ratio_prev": 2.5,
-        "cloud_gap": -2.912621359223301,
-        "mcap_oku": 66.76,
-        "value_traded_oku": 0.952,
-        "pre5_pct": -10.901467505241092,
-        "hi20_pct": -12.909836065573765,
+        "dev25": -11.341292134831459,
+        "dev75": -13.074245495926245,
+        "dev200": 5.496066528674563,
+        "rsi_cutler": 28.077945084145263,
+        "vol_ratio_prev": 1.420074349442379,
+        "cloud_gap": -20.498524106264348,
+        "mcap_oku": 614.31,
+        "value_traded_oku": 2.3149,
+        "pre5_pct": 3.838245373543514,
+        "hi20_pct": -20.99087353324641,
+        "classified_method": null,
+        "classified_all": [],
+        "granville_fit": 2,
+        "fit_detail": {
+          "rsi_le30": true,
+          "dev25_le_-12": false,
+          "vol_2x_prev": false,
+          "ma200_up": true,
+          "hammer_or_up": false
+        },
+        "trailing_growth": 20.700517538914994,
+        "fund_score": 2,
+        "fund_score_max": 6,
+        "fund_precision": {
+          "revenue_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 15.3,
+            "period": "2027/04予",
+            "source": "株探"
+          },
+          "op_growth": {
+            "grade": "△",
+            "points": 1,
+            "value": 24.5,
+            "label": null,
+            "kind": "営業利益",
+            "period": "2027/04予",
+            "source": "株探"
+          }
+        },
+        "mom": 0,
+        "mom_detail": {
+          "pct20_ge_8": false,
+          "w52_ge_90": false
+        },
+        "total_raw": 4,
+        "total": 4,
+        "overlap_flag": [],
+        "score": null,
+        "verdict": null,
+        "action": "CHART_WATCH",
+        "precision": {
+          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
+        },
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(rsi_le30,ma200_up) fund2/6 営業利益24.5%(2027/04予) mom0 RSI28 乖離25日-11.3% 5日+3.8% 20日高値比-21.0% 分類:なし"
+      },
+      {
+        "code": "8037",
+        "name": "Kamei Corporation",
+        "close": 4305.0,
+        "branch": "rebound",
+        "granville_rule": "法則④",
+        "dev25": -9.318785019168379,
+        "dev75": -7.83163483771517,
+        "dev200": 10.73741342610754,
+        "rsi_cutler": 34.328358208955216,
+        "vol_ratio_prev": 10.027826086956521,
+        "cloud_gap": -9.653725078698844,
+        "mcap_oku": 1364.75,
+        "value_traded_oku": 24.8226,
+        "pre5_pct": -4.8618784530386705,
+        "hi20_pct": -16.245136186770427,
         "classified_method": null,
         "classified_all": [],
         "granville_fit": 2,
@@ -6423,153 +6579,25 @@
           "ma200_up": true,
           "hammer_or_up": false
         },
-        "trailing_growth": 5.699921973793956,
-        "fund_score": 2,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 0.59,
-            "period": "2026/11予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "○",
-            "points": 2,
-            "value": 46.82,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2026/11予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 4,
-        "total": 4,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(vol_2x_prev,ma200_up) fund2/6 営業利益46.82%(2026/11予) mom0 RSI31 乖離25日-9.4% 5日-10.9% 20日高値比-12.9% 分類:なし"
-      },
-      {
-        "code": "6904",
-        "name": "Harada Industry Co., Ltd.",
-        "close": 620.0,
-        "branch": "rebound",
-        "granville_rule": "法則④",
-        "dev25": -11.9718309859155,
-        "dev75": -10.827292601541815,
-        "dev200": 12.6842478326457,
-        "rsi_cutler": 32.10702341137123,
-        "vol_ratio_prev": 1.7248322147651007,
-        "cloud_gap": -31.320963721960677,
-        "mcap_oku": 129.42,
-        "value_traded_oku": 0.6374,
-        "pre5_pct": 1.3071895424836555,
-        "hi20_pct": -22.208281053952316,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 2,
-        "fit_detail": {
-          "rsi_le30": false,
-          "dev25_le_-12": false,
-          "vol_2x_prev": false,
-          "ma200_up": true,
-          "hammer_or_up": true
-        },
-        "trailing_growth": 6.852798275956302,
-        "fund_score": 1,
-        "fund_score_max": 6,
-        "fund_precision": {
-          "revenue_growth": {
-            "grade": "✗",
-            "points": 0,
-            "value": 1.91,
-            "period": "2027/03予",
-            "source": "IRBANK"
-          },
-          "op_growth": {
-            "grade": "△",
-            "points": 1,
-            "value": 12.59,
-            "label": null,
-            "kind": "営業利益",
-            "period": "2027/03予",
-            "source": "IRBANK"
-          }
-        },
-        "mom": 0,
-        "mom_detail": {
-          "pct20_ge_8": false,
-          "w52_ge_90": false
-        },
-        "total_raw": 3,
-        "total": 3,
-        "overlap_flag": [],
-        "score": null,
-        "verdict": null,
-        "action": "CHART_WATCH",
-        "precision": {
-          "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
-        },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(ma200_up,hammer_or_up) fund1/6 営業利益12.59%(2027/03予) mom0 RSI32 乖離25日-12.0% 5日+1.3% 20日高値比-22.2% 分類:なし"
-      },
-      {
-        "code": "4849",
-        "name": "en Inc.",
-        "close": 1596.0,
-        "branch": "rebound",
-        "granville_rule": "法則④",
-        "dev25": -8.286403861625102,
-        "dev75": -5.490549054905491,
-        "dev200": 15.285432573191082,
-        "rsi_cutler": 30.279898218829516,
-        "vol_ratio_prev": 1.3491179201485608,
-        "cloud_gap": -10.4,
-        "mcap_oku": 723.51,
-        "value_traded_oku": 2.319,
-        "pre5_pct": -4.716417910447756,
-        "hi20_pct": -14.515265131226563,
-        "classified_method": null,
-        "classified_all": [],
-        "granville_fit": 2,
-        "fit_detail": {
-          "rsi_le30": false,
-          "dev25_le_-12": false,
-          "vol_2x_prev": false,
-          "ma200_up": true,
-          "hammer_or_up": true
-        },
-        "trailing_growth": -10.837155963302752,
+        "trailing_growth": 3.6651247709297015,
         "fund_score": 0,
         "fund_score_max": 6,
         "fund_precision": {
           "revenue_growth": {
             "grade": "✗",
             "points": 0,
-            "value": -15.39,
+            "value": 7.2,
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           },
           "op_growth": {
             "grade": "✗",
             "points": 0,
-            "value": -29.33,
+            "value": 5.4,
             "label": null,
             "kind": "営業利益",
             "period": "2027/03予",
-            "source": "IRBANK"
+            "source": "株探"
           }
         },
         "mom": 0,
@@ -6586,8 +6614,8 @@
         "precision": {
           "note": "分類なし(チャート単独枠)。手法別の正式採点は機械適用不可（score=null）。分類はテクニカル・サイズ条件のみの機械判定で各手法のファンダ条件は未検証。取得不可項目は0点扱いせず除外(按分なし)。stf_kakuhen系は機械適用可能な入口条件なしのため分類対象外。"
         },
-        "scored_at": "2026-11-27T09:51:02+00:00",
-        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(ma200_up,hammer_or_up) fund0/6 営業利益-29.33%(2027/03予) mom0 RSI30 乖離25日-8.3% 5日-4.7% 20日高値比-14.5% 分類:なし"
+        "scored_at": "2026-11-30T09:40:00+00:00",
+        "summary": "グランビルrebound局面(下げすぎリバーサル)。fit2/5(vol_2x_prev,ma200_up) fund0/6 営業利益5.4%(2027/03予) mom0 RSI34 乖離25日-9.3% 5日-4.9% 20日高値比-16.2% 分類:なし"
       }
     ],
     "ai_momentum": [
@@ -7670,14 +7698,14 @@
         "memo": "run_at=2026-11-30T18:14:35+09:00 / 52週高値43→時価総額通過20→RSI/乖離/売買代金通過7→第1陣5(7844・367A・6317・8158・4635)は全て売上+20%未満で入口不適合除外→0件時拡張で第2陣2(6418・6850)を処理、6850も売上+5.9%で除外→候補1件"
       },
       "choruko_reversal": {
-        "generated_at": "2026-11-27T09:51:02+00:00",
-        "trading_day": "2026-11-27",
+        "generated_at": "2026-11-30T09:45:00+00:00",
+        "trading_day": "2026-11-30",
         "status": "done",
         "count": 6,
         "source": "nightly_s2",
-        "mode": "full",
+        "mode": "revalue",
         "batch": "night_scan_s2",
-        "memo": "run_at=2026-11-27T18:51:26+09:00; full_reason=base_day金曜(週次再スクリーニング)・急落トリガーなし 日経+2.11% SOX-0.65%(11/25・米感謝祭休場); raw=328 dev=135 precise=6; price_cache hit=63 miss=72"
+        "memo": "run_at=2026-11-30T18:45:00+09:00; revalue_reason=base_day月曜・リスト非空・急落トリガーなし 日経+2.32% SOX+4.69%(11/27); price_cache hit=6 miss=0; moved±3%=3"
       },
       "stf_kakuhen": {
         "generated_at": null,
@@ -7692,16 +7720,16 @@
         "count": 0
       },
       "granville_night": {
-        "generated_at": "2026-11-27T09:51:02+00:00",
-        "trading_day": "2026-11-27",
+        "generated_at": "2026-11-30T09:45:00+00:00",
+        "trading_day": "2026-11-30",
         "status": "done",
         "count_a": 10,
         "count_b": 10,
-        "count_c": 6,
+        "count_c": 5,
         "themes": 1,
         "source": "nightly_s2",
         "batch": "night_scan_s2",
-        "memo": "run_at=2026-11-27T18:51:26+09:00; entrance=v1.2(A:pre5<=3,hi20<=-2 / C:dev25<=-8 / B:overlap-2); dropped A_pre5=5 A_hi20=13 C_dev25=4; overlap_B=0"
+        "memo": "run_at=2026-11-30T18:45:00+09:00; entrance=v1.2(A:pre5<=3,hi20<=-2 / C:dev25<=-8 / B:overlap-2); dropped A_pre5=40 A_hi20=14 C_dev25=9; overlap_B=0"
       },
       "stf_weekly": {
         "generated_at": "2026-11-28T07:30:00+09:00",
@@ -14894,7 +14922,7 @@
           {
             "code": "479A",
             "name": "PRONI, Inc.",
-            "close": 954.0,
+            "close": 974.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -14903,20 +14931,20 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -31.76941782291518,
-            "dev75": -44.6601491198218,
-            "dev200": -37.85846189922518,
-            "rsi_cutler": 24.279379157427936,
-            "vol_ratio_prev": 1.19921875,
-            "cloud_gap": -51.01412066752247,
-            "w52_pos": 42.08204675782973,
+            "dev25": -28.655142103721072,
+            "dev75": -43.322445242732,
+            "dev200": -36.397651806528714,
+            "rsi_cutler": 23.687150837988824,
+            "vol_ratio_prev": 1.4527687296416938,
+            "cloud_gap": -49.987163029525036,
+            "w52_pos": 42.96426996029996,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "478A",
             "name": "Hutzper Inc.",
-            "close": 631.0,
+            "close": 612.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -14925,42 +14953,42 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -3.933986967906955,
-            "dev75": -12.695777298134924,
-            "dev200": -17.510409245109127,
-            "rsi_cutler": 52.80898876404495,
-            "vol_ratio_prev": 0.4915555555555556,
-            "cloud_gap": -16.090425531914892,
-            "w52_pos": 45.42836573074155,
+            "dev25": -6.479217603911977,
+            "dev75": -15.095910175542448,
+            "dev200": -19.762433872839193,
+            "rsi_cutler": 42.91338582677165,
+            "vol_ratio_prev": 1.8444846292947559,
+            "cloud_gap": -18.345563709139427,
+            "w52_pos": 44.06047516198704,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4478",
             "name": "freee K.K.",
-            "close": 3295.0,
-            "fit": 1,
+            "close": 3035.0,
+            "fit": 2,
             "fit_detail": {
               "gx10": false,
               "cloud_break10": false,
               "ma25_up": false,
               "ma75_flat_or_up": true,
-              "vol_1_2x_5d": false
+              "vol_1_2x_5d": true
             },
-            "dev25": -17.657936825269893,
-            "dev75": -12.757755160398643,
-            "dev200": 17.89815674550994,
-            "rsi_cutler": 25.443786982248522,
-            "vol_ratio_prev": 0.7378914037762402,
-            "cloud_gap": -11.27566475934029,
-            "w52_pos": 67.38241308793455,
+            "dev25": -23.455233291298867,
+            "dev75": -19.73900411133756,
+            "dev200": 8.509698836425645,
+            "rsi_cutler": 16.015625,
+            "vol_ratio_prev": 1.312778130959949,
+            "cloud_gap": -18.82313607489134,
+            "w52_pos": 62.06543967280164,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4011",
             "name": "Headwaters Co.,Ltd",
-            "close": 1505.0,
+            "close": 1477.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -14969,20 +14997,20 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -18.20474358138221,
-            "dev75": -30.346861829154648,
-            "dev200": -32.94287222832395,
-            "rsi_cutler": 34.94809688581314,
-            "vol_ratio_prev": 0.8373493975903614,
-            "cloud_gap": -35.108332435054436,
-            "w52_pos": 40.78590785907859,
+            "dev25": -18.352681039248203,
+            "dev75": -31.396349808944024,
+            "dev200": -33.9982661697545,
+            "rsi_cutler": 30.921820303383896,
+            "vol_ratio_prev": 0.8165467625899281,
+            "cloud_gap": -36.25377643504532,
+            "w52_pos": 40.02710027100271,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4259",
             "name": "ExaWizards Inc.",
-            "close": 510.0,
+            "close": 506.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -14991,20 +15019,20 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -20.47155688622754,
-            "dev75": -33.25189774016229,
-            "dev200": -36.16541918041405,
-            "rsi_cutler": 34.4139650872818,
-            "vol_ratio_prev": 1.0931282240235813,
-            "cloud_gap": -39.17710196779964,
-            "w52_pos": 35.294117647058826,
+            "dev25": -19.72840916301796,
+            "dev75": -33.389500289610865,
+            "dev200": -36.573992830103535,
+            "rsi_cutler": 29.551451187335093,
+            "vol_ratio_prev": 0.7102047695289458,
+            "cloud_gap": -39.6541443053071,
+            "w52_pos": 35.01730103806228,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4418",
             "name": "Japan Data Science Consortium Co.Ltd.",
-            "close": 1245.0,
+            "close": 1240.0,
             "fit": 3,
             "fit_detail": {
               "gx10": false,
@@ -15013,20 +15041,20 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": 15.01367230803341,
-            "dev75": 16.9907535018919,
-            "dev200": 37.38234223100096,
-            "rsi_cutler": 70.92882991556093,
-            "vol_ratio_prev": 1.2625835973248856,
-            "cloud_gap": 11.036789297658862,
-            "w52_pos": 74.1512805241215,
+            "dev25": 14.05864822105301,
+            "dev75": 15.843101107360388,
+            "dev200": 36.694850793160846,
+            "rsi_cutler": 68.29896907216494,
+            "vol_ratio_prev": 1.2068580986897128,
+            "cloud_gap": 10.590858416945373,
+            "w52_pos": 77.11442786069652,
             "signal": "🔔",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4488",
             "name": "AI inside Inc.",
-            "close": 1676.0,
+            "close": 1655.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -15035,20 +15063,20 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -7.891844361398103,
-            "dev75": -17.55484865378939,
-            "dev200": -23.03895119907242,
-            "rsi_cutler": 48.90829694323144,
-            "vol_ratio_prev": 0.55,
-            "cloud_gap": -23.013321084060635,
-            "w52_pos": 54.239482200647245,
+            "dev25": -8.26959317148875,
+            "dev75": -18.33344298967037,
+            "dev200": -23.84502116694275,
+            "rsi_cutler": 38.554216867469876,
+            "vol_ratio_prev": 2.022727272727273,
+            "cloud_gap": -23.97795130914102,
+            "w52_pos": 53.82113821138211,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "5574",
             "name": "ABEJA, Inc.",
-            "close": 1756.0,
+            "close": 1751.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -15057,20 +15085,20 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -12.39273598084215,
-            "dev75": -32.98016884722836,
-            "dev200": -33.24133106749241,
-            "rsi_cutler": 46.49122807017544,
-            "vol_ratio_prev": 0.6148837209302326,
-            "cloud_gap": -40.373514431239386,
-            "w52_pos": 50.53237410071942,
+            "dev25": -11.62100502715471,
+            "dev75": -32.794116894481775,
+            "dev200": -33.286597121150926,
+            "rsi_cutler": 41.448931116389545,
+            "vol_ratio_prev": 1.0468986384266263,
+            "cloud_gap": -40.54329371816638,
+            "w52_pos": 50.38848920863309,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4493",
             "name": "Cyber Security Cloud, Inc.",
-            "close": 1770.0,
+            "close": 1764.0,
             "fit": 1,
             "fit_detail": {
               "gx10": false,
@@ -15079,42 +15107,42 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -29.345830206453872,
-            "dev75": -23.53110599078341,
-            "dev200": -8.850746960404143,
-            "rsi_cutler": 26.494650723725616,
-            "vol_ratio_prev": 1.1009454101860323,
-            "cloud_gap": -46.17197597506272,
-            "w52_pos": 40.22727272727273,
+            "dev25": -27.141157811260904,
+            "dev75": -23.73540856031128,
+            "dev200": -9.163001946507103,
+            "rsi_cutler": 23.567708333333332,
+            "vol_ratio_prev": 1.585595567867036,
+            "cloud_gap": -47.76428782943441,
+            "w52_pos": 40.090909090909086,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4475",
             "name": "Hennge K.K.",
-            "close": 2832.0,
-            "fit": 3,
+            "close": 2714.0,
+            "fit": 2,
             "fit_detail": {
               "gx10": false,
               "cloud_break10": false,
               "ma25_up": true,
               "ma75_flat_or_up": true,
-              "vol_1_2x_5d": true
+              "vol_1_2x_5d": false
             },
-            "dev25": 21.102235602004683,
-            "dev75": 48.83747004330581,
-            "dev200": 104.77889736108553,
-            "rsi_cutler": 68.64864864864865,
-            "vol_ratio_prev": 3.037644151565074,
-            "cloud_gap": 48.79810849862078,
-            "w52_pos": 99.61308476960957,
-            "signal": "🔔",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "dev25": 15.173736653596102,
+            "dev75": 41.43961977027788,
+            "dev200": 95.15843139792834,
+            "rsi_cutler": 61.305925030229744,
+            "vol_ratio_prev": 0.4829839737505762,
+            "cloud_gap": 41.427826993225636,
+            "w52_pos": 95.46253957087583,
+            "signal": "-",
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4382",
             "name": "HEROZ, Inc.",
-            "close": 726.0,
+            "close": 711.0,
             "fit": 1,
             "fit_detail": {
               "gx10": false,
@@ -15123,20 +15151,20 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -20.32834379526799,
-            "dev75": -20.03231017770598,
-            "dev200": -12.566463337528377,
-            "rsi_cutler": 48.888888888888886,
-            "vol_ratio_prev": 0.7553545930509281,
-            "cloud_gap": -46.715596330275226,
-            "w52_pos": 38.59649122807017,
+            "dev25": -18.65733113673806,
+            "dev75": -21.669580034372846,
+            "dev200": -14.318767925574228,
+            "rsi_cutler": 40.74074074074074,
+            "vol_ratio_prev": 1.1222432262129804,
+            "cloud_gap": -48.09271764920606,
+            "w52_pos": 37.79904306220095,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4165",
             "name": "PLAID,Inc.",
-            "close": 249.0,
+            "close": 230.0,
             "fit": 0,
             "fit_detail": {
               "gx10": false,
@@ -15145,64 +15173,64 @@
               "ma75_flat_or_up": false,
               "vol_1_2x_5d": false
             },
-            "dev25": -59.13477318978534,
-            "dev75": -62.515806587583555,
-            "dev200": -58.75161514759964,
-            "rsi_cutler": 19.832402234636874,
-            "vol_ratio_prev": 0.5020112806610992,
-            "cloud_gap": -65.5958549222798,
-            "w52_pos": 28.327645051194537,
+            "dev25": -60.8657183692915,
+            "dev75": -65.12756236606963,
+            "dev200": -61.743180306054555,
+            "rsi_cutler": 15.04297994269341,
+            "vol_ratio_prev": 0.9902887253407656,
+            "cloud_gap": -68.35225318197455,
+            "w52_pos": 26.16609783845279,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4443",
             "name": "Sansan, Inc.",
-            "close": 2127.0,
-            "fit": 3,
+            "close": 2035.0,
+            "fit": 1,
             "fit_detail": {
               "gx10": false,
-              "cloud_break10": true,
-              "ma25_up": true,
+              "cloud_break10": false,
+              "ma25_up": false,
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -0.14084507042253502,
-            "dev75": 1.4248111696040233,
-            "dev200": 27.498493935279676,
-            "rsi_cutler": 53.153153153153156,
-            "vol_ratio_prev": 1.131383675250982,
-            "cloud_gap": 0.9731782577735582,
-            "w52_pos": 88.5880882965431,
-            "signal": "🔔",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "dev25": -4.370300751879699,
+            "dev75": -3.049070986183897,
+            "dev200": 21.781905662409788,
+            "rsi_cutler": 40.93023255813954,
+            "vol_ratio_prev": 1.0125385802469136,
+            "cloud_gap": -3.3942558746736298,
+            "w52_pos": 84.75635152019991,
+            "signal": "-",
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "3993",
             "name": "PKSHA Technology Inc.",
-            "close": 2821.0,
-            "fit": 2,
+            "close": 2838.0,
+            "fit": 1,
             "fit_detail": {
               "gx10": false,
               "cloud_break10": false,
               "ma25_up": false,
               "ma75_flat_or_up": true,
-              "vol_1_2x_5d": true
+              "vol_1_2x_5d": false
             },
-            "dev25": -11.995557663031276,
-            "dev75": -12.336491968062846,
-            "dev200": -6.978431262633422,
-            "rsi_cutler": 43.8390092879257,
-            "vol_ratio_prev": 1.7125883108542068,
-            "cloud_gap": -18.61521817526145,
-            "w52_pos": 72.42618741976894,
+            "dev25": -10.575868718569211,
+            "dev75": -11.798344121132757,
+            "dev200": -6.372786745712054,
+            "rsi_cutler": 44.081381011097406,
+            "vol_ratio_prev": 0.5081567597974873,
+            "cloud_gap": -18.124774612333212,
+            "w52_pos": 72.86264441591784,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4483",
             "name": "JMDC Inc.",
-            "close": 3415.0,
+            "close": 3350.0,
             "fit": 2,
             "fit_detail": {
               "gx10": false,
@@ -15211,20 +15239,20 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": true
             },
-            "dev25": -6.958369659982566,
-            "dev75": -5.024566607954018,
-            "dev200": 1.36328422977261,
-            "rsi_cutler": 41.60839160839161,
-            "vol_ratio_prev": 1.643891402714932,
-            "cloud_gap": -7.043211976862879,
-            "w52_pos": 77.0011273957159,
+            "dev25": -8.33470147211733,
+            "dev75": -6.7579603651747995,
+            "dev200": -0.5704584443877159,
+            "rsi_cutler": 26.22950819672131,
+            "vol_ratio_prev": 1.151940545004129,
+            "cloud_gap": -8.967391304347826,
+            "w52_pos": 77.36720554272517,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "3994",
             "name": "Money Forward, Inc.",
-            "close": 7005.0,
+            "close": 6738.0,
             "fit": 2,
             "fit_detail": {
               "gx10": false,
@@ -15233,42 +15261,42 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -0.14369044971689338,
-            "dev75": 8.901358118864433,
-            "dev200": 39.93886040224681,
-            "rsi_cutler": 47.8813559322034,
-            "vol_ratio_prev": 0.6252884171665898,
-            "cloud_gap": 9.972918874367126,
-            "w52_pos": 87.11603034448451,
+            "dev25": -3.9448474065964176,
+            "dev75": 4.448275006820606,
+            "dev200": 34.20245589697601,
+            "rsi_cutler": 32.45922609529901,
+            "vol_ratio_prev": 1.466789667896679,
+            "cloud_gap": 5.20316952261993,
+            "w52_pos": 83.79554781743565,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4071",
             "name": "Plus Alpha Consulting Co.,Ltd.",
-            "close": 2193.0,
-            "fit": 1,
+            "close": 2057.0,
+            "fit": 2,
             "fit_detail": {
               "gx10": false,
               "cloud_break10": false,
               "ma25_up": false,
               "ma75_flat_or_up": true,
-              "vol_1_2x_5d": false
+              "vol_1_2x_5d": true
             },
-            "dev25": -4.1839249200440465,
-            "dev75": -0.2752699646514589,
-            "dev200": -3.998318985612881,
-            "rsi_cutler": 46.91011235955056,
-            "vol_ratio_prev": 1.207808564231738,
-            "cloud_gap": -0.3634711494775102,
-            "w52_pos": 73.17317317317318,
+            "dev25": -9.709419717320685,
+            "dev75": -6.3672116820217814,
+            "dev200": -9.920167460028997,
+            "rsi_cutler": 35.75,
+            "vol_ratio_prev": 2.7226277372262775,
+            "cloud_gap": -6.542480690595184,
+            "w52_pos": 68.6353019686353,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4375",
             "name": "Safie Inc.",
-            "close": 616.0,
+            "close": 610.0,
             "fit": 1,
             "fit_detail": {
               "gx10": false,
@@ -15277,42 +15305,42 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -2.060544390740271,
-            "dev75": -5.567819475104252,
-            "dev200": -12.128668735066505,
-            "rsi_cutler": 60.71428571428571,
-            "vol_ratio_prev": 0.6555965559655597,
-            "cloud_gap": -8.162504658963847,
-            "w52_pos": 64.16666666666667,
+            "dev25": -2.6056967684250942,
+            "dev75": -6.393861892583115,
+            "dev200": -12.833483374058666,
+            "rsi_cutler": 51.96850393700788,
+            "vol_ratio_prev": 2.3114446529080674,
+            "cloud_gap": -9.057025717480432,
+            "w52_pos": 63.541666666666664,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "4180",
             "name": "Appier Group, Inc.",
-            "close": 1475.0,
+            "close": 1400.0,
             "fit": 3,
             "fit_detail": {
               "gx10": false,
-              "cloud_break10": true,
+              "cloud_break10": false,
               "ma25_up": true,
               "ma75_flat_or_up": true,
-              "vol_1_2x_5d": false
+              "vol_1_2x_5d": true
             },
-            "dev25": 2.045052025680749,
-            "dev75": 6.840702323694736,
-            "dev200": 38.7654111924888,
-            "rsi_cutler": 58.65853658536585,
-            "vol_ratio_prev": 0.9156811549685149,
-            "cloud_gap": 4.926195980793171,
-            "w52_pos": 86.81577398469688,
+            "dev25": -3.044405662206712,
+            "dev75": 0.9935845027749175,
+            "dev200": 31.473299181578714,
+            "rsi_cutler": 46.7866323907455,
+            "vol_ratio_prev": 2.195739684669574,
+            "cloud_gap": -0.4798293939932468,
+            "w52_pos": 82.4014125956445,
             "signal": "🔔",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           },
           {
             "code": "3923",
             "name": "Rakus Co., Ltd.",
-            "close": 1073.5,
+            "close": 1015.5,
             "fit": 1,
             "fit_detail": {
               "gx10": false,
@@ -15321,15 +15349,15 @@
               "ma75_flat_or_up": true,
               "vol_1_2x_5d": false
             },
-            "dev25": -0.9686346863468587,
-            "dev75": -1.1819504022681615,
-            "dev200": 11.602733709426193,
-            "rsi_cutler": 51.37308735377544,
-            "vol_ratio_prev": 0.8532513181019332,
-            "cloud_gap": -4.132526101110826,
-            "w52_pos": 83.0560928433269,
+            "dev25": -6.012254039945953,
+            "dev75": -6.492286726293884,
+            "dev200": 5.494327333858133,
+            "rsi_cutler": 38.85668707596857,
+            "vol_ratio_prev": 0.8353759011328528,
+            "cloud_gap": -9.504076502835376,
+            "w52_pos": 80.69129916567343,
             "signal": "-",
-            "scored_at": "2026-11-27T09:51:02+00:00"
+            "scored_at": "2026-11-30T09:40:00+00:00"
           }
         ]
       }

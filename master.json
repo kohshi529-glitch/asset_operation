@@ -8067,8 +8067,8 @@
         "note": "決算集中期明けで今週の新規決算発表は6件(前週81件)。新規候補0。現役候補は前回25件から窓超過(15営業日超)を外し、終値と窓残り営業日を2026-11-27足で更新(営業日=11/24〜27の4日)。market_mode=レンジ様子見(慎重系)としてactionを一段抑制(該当BUY_NOWなし)。軸Ⅲは第4土曜のため非実施。"
       },
       "changepoint_watch": {
-        "generated_at": "2026-12-01T19:15+09:00",
-        "trading_day": "2026-12-01",
+        "generated_at": "2026-12-02T19:16+09:00",
+        "trading_day": "2026-12-02",
         "status": "done",
         "mode": "validation",
         "spec_version": "v2.0",
@@ -8083,65 +8083,63 @@
         "stale_or_unavailable": 3,
         "signals": {
           "bell_bell": 1,
-          "bell": 0,
-          "sub_signal_only": 0,
-          "v2_exit_warning": 0,
-          "v2_climax": 0,
-          "v2_continuing": 1
+          "bell": 1,
+          "sub_signal_only": 2,
+          "v2_exit_warning": 2,
+          "v2_climax": 2,
+          "v2_continuing": 3
         },
-        "catalyst_found": 1,
-        "catalyst_codes": [
-          "265A"
-        ],
+        "catalyst_found": 0,
+        "catalyst_codes": [],
         "earnings_radar_run": false,
-        "earnings_radar_note": "火曜のためSTEP2.5は対象外。",
+        "earnings_radar_note": "水曜のためSTEP2.5は対象外。",
         "associative_propagation": {
           "triggered_today": false,
           "active": false,
           "reason": "有効なassoc_relaxなし(最新11-12発動分は11-19失効)。本日saas_wの🔔🔔なし→新規発動・抑止記録なし。"
         },
-        "nikkei_return_pct": 0.475,
-        "market_context": "平常日(日経+0.475%)",
+        "nikkei_return_pct": 0.459,
+        "market_context": "平常日(日経+0.459%)",
         "pl3_summary": {
-          "pending": 1,
-          "open": 4,
-          "closed": 113,
+          "pending": 2,
+          "open": 2,
+          "closed": 116,
           "nofill": 14,
           "invalid": 29,
-          "matured_of_20": 113,
+          "matured_of_20": 116,
           "new_pending_today": [
-            "PL3-2026-12-01-265A"
+            "PL3-2026-12-02-265A",
+            "PL3-2026-12-02-6284"
           ],
           "filled_today": [
-            "PL3-2026-11-30-4419"
+            "PL3-2026-12-01-265A"
           ],
           "nofill_today": [],
           "closed_today": [
-            "PL3-2026-11-26-7318",
-            "PL3-2026-11-27-593A",
-            "PL3-2026-11-30-4419"
+            "PL3-2026-11-26-4419",
+            "PL3-2026-11-27-3993",
+            "PL3-2026-12-01-265A"
           ],
           "alt_closed_today": [
-            "PL3-2026-11-26-7318",
-            "PL3-2026-11-26-3923",
-            "PL3-2026-11-27-593A"
+            "PL3-2026-11-26-4419",
+            "PL3-2026-12-01-265A"
           ],
           "invalid_today": [],
           "deleted_by_cap": 0,
           "backfilled": 0,
           "overall": {
-            "n": 113,
-            "win_rate": 22.1,
-            "avg_r": -0.41,
-            "avg_pct": -1.35
+            "n": 116,
+            "win_rate": 22.4,
+            "avg_r": -0.4,
+            "avg_pct": -1.32
           },
           "by_exit_rule": {
             "trail_v1": {
-              "n": 113,
-              "win_rate": 22.1,
-              "avg_r": -0.41,
-              "avg_pct": -1.35,
-              "sl_rate": 40.7,
+              "n": 116,
+              "win_rate": 22.4,
+              "avg_r": -0.4,
+              "avg_pct": -1.32,
+              "sl_rate": 40.5,
               "avg_hold_bd": 1.67
             },
             "kuzure_v2": {
@@ -8149,10 +8147,10 @@
             }
           },
           "alt_exit_compare": {
-            "n": 6,
-            "main_avg_pct": -2.86,
-            "alt_avg_pct": -3.68,
-            "diff_pt": 0.82
+            "n": 8,
+            "main_avg_pct": -2.33,
+            "alt_avg_pct": -2.77,
+            "diff_pt": 0.44
           },
           "climax_registered": {
             "n": 12,
@@ -8162,13 +8160,13 @@
         },
         "assoc_effectiveness": {
           "n_true": 8,
-          "n_false": 105,
+          "n_false": 108,
           "assoc_null": 0,
           "verdict": "判定不能"
         },
         "validation_summary": {
-          "n": 113,
-          "excluded": 106,
+          "n": 116,
+          "excluded": 109,
           "remaining": 7,
           "expectation": "外れ"
         },
@@ -8180,17 +8178,17 @@
             "last_bar": "取得不可"
           },
           {
+            "code": "5337",
+            "pool": "shinne_w",
+            "last_bar": "2026-12-01"
+          },
+          {
             "code": "7317",
             "pool": "ipo_secondary_w",
             "last_bar": "取得不可"
-          },
-          {
-            "code": "5337",
-            "pool": "shinne_w",
-            "last_bar": "2026-11-30"
           }
         ],
-        "memo": "run_at=2026-12-01T19:15+09:00(通常実行); base_day=2026-12-01(火曜)・mode=validation・spec v2.0。評価71銘柄・取得不可2(5660,7317)・ステイル1(5337 最新足11-30)。master.json実測indent=2(末尾改行なし)。検知器は本セッションで再実装し log(10-16〜11-30)で較正(D2=終値の60日終値高値更新・D3=前日までの20日σが過去120日の下位20%∧|騰落|>3%・D5=25日線上抜け∧3日前比−0.5%以上∧直前20日に下向き期間)。平常日(日経+0.475%)。🔔🔔1(265A D1+D4・窓内11-30:D1)。PL3: 新規pending1(265A)・約定1(4419-11-30)・決済3(7318トレール+0.02%/593Aトレール−4.86%/4419-11-30 約定日SL−2.54%)・比較列確定3(7318/3923/593A)。上限120件の削除は前回同様見送り(削除0)。後付け評価を closed 113件で再計算(差分: 新規closed6件はすべて継続観察で除外・残り7件の表は不変)。"
+        "memo": "run_at=2026-12-02T19:16+09:00(通常実行); base_day=2026-12-02(水曜)・mode=validation・spec v2.0。評価71銘柄・取得不可2(5660,7317)・ステイル1(5337 最新足12-01)。master.json実測indent=2(末尾改行なし)。検知器は前回memoの定義を本セッションで再実装し log(直近15営業日118件)で較正114件一致。平常日(日経+0.459%)。🔔🔔1(265A D1+D2・⛰)・🔔1(6284 D5)・記録のみ2(584A D4/4475 D2)。PL3: 新規pending2(265A-12-02・6284)・約定1(265A-12-01 始値666)・決済3(4419-11-26 トレール+0.81%/3993 建値0.0%/265A-12-01 約定日SL−2.25%)・比較列確定2(4419-11-26/265A-12-01)。上限120件の削除は前回同様見送り(削除0)。log の fire エントリは最新30営業日に整理(削除日: 2026-10-16)。後付け評価を closed 116件で再計算(差分: 新規closed3件はすべて継続観察で除外・残り7件の表は不変)。"
       },
       "night_gate": {
         "generated_at": "2026-12-01T20:43:37+09:00",
@@ -15787,32 +15785,61 @@
       {
         "code": "265A",
         "name": "Hmcomm Inc.",
-        "close": 716.0,
+        "close": 866.0,
         "detectors": [
           "D1",
-          "D4"
+          "D2"
         ],
-        "signal": "🔔🔔",
-        "vol_ratio": 29.95,
-        "dev25": 14.49,
-        "w52_pos": 26.62,
-        "excess_pct": 15.76,
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "vol_ratio": 27.52,
+        "dev25": 37.35,
+        "w52_pos": 43.98,
+        "excess_pct": 20.49,
         "beta_context": false,
         "earnings_within": null,
-        "catalyst": "その他開示",
-        "catalyst_time": "2026-11-30T15:30+09:00",
-        "catalyst_headline": "Ｈｍｃｏｍｍ、AIエージェント事業の拡大に向け、CSOを新設",
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
         "relax_active": false,
         "assoc_only": false,
-        "run20": -0.69,
-        "climax": 0,
-        "refire_days": 15,
+        "run20": 24.07,
+        "climax": 1,
+        "refire_days": 1,
         "v2_flags": [
-          "継続観察(前回発火から15営業日)",
-          "出口警戒ではない・D3/D5を含まない複合(v2.0では🔔🔔不成立)"
+          "出口警戒(D1∧D2/D2単独)",
+          "⛰クライマックス警戒",
+          "継続観察(前回発火から1営業日)"
         ],
-        "note": "当日+16.23%・市場超過+15.76pt(平常日(日経+0.475%))。ipo_secondary_w。D1+D4・窓内11-30:D1。 run20=-0.69%・dev25=14.49%・climax=0・refire_days=15。出来高20日平均比29.95倍・寄付ギャップ+11.36%・売買代金6.2億円。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。材料: 📌その他開示(2026-11-30 15:30「Ｈｍｃｏｍｍ、AIエージェント事業の拡大に向け、CSOを新設」)。catalystは開示見出しの機械分類(組織変更=その他開示)。参考(非開示ニュース・見出しのみ): 12-01 10:27「ＨｍｃｏｍｍがＳ高、ＡＩエージェント事業の拡大に向けＣＳＯを新設」。次回決算日程不明(kabutan未掲載・直近決算短信11-27)。【v2.0なら除外: 継続観察(前回発火から15営業日)・D3/D5を含まない複合】",
-        "scored_at": "2026-12-01T19:15+09:00"
+        "note": "当日+20.95%・市場超過+20.49pt(平常日(日経+0.459%))。ipo_secondary_w。D1+D2・窓内11-30:D1・12-01:D1+D4。 run20=24.07%・dev25=37.35%・climax=1・refire_days=1。出来高20日平均比27.52倍・寄付ギャップ-6.98%・売買代金17.0億円・ストップ高引け(安値651=前日安値と同値)。D1∧D2同日発火かつ5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(前日S高からの続伸・テクニカル起点)。参考(窓外・引け時刻の開示・見出しのみ): 12-02 15:30「Ｈｍｃｏｍｍ、QNAP製品を活用した企業向けAI基盤 Voice AI Agent Platform ZBOX 月額9万8千円から提供予定」。【v2.0なら: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒・継続観察(前回発火から1営業日)→PL3除外】",
+        "scored_at": "2026-12-02T19:16+09:00"
+      },
+      {
+        "code": "6284",
+        "name": "日精エー・エス・ビー機械",
+        "close": 8100.0,
+        "detectors": [
+          "D5"
+        ],
+        "signal": "🔔",
+        "vol_ratio": 1.3,
+        "dev25": 1.99,
+        "w52_pos": 49.42,
+        "excess_pct": 2.2,
+        "beta_context": false,
+        "earnings_within": null,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 1.76,
+        "climax": 0,
+        "refire_days": 13,
+        "v2_flags": [
+          "継続観察(前回発火から13営業日)"
+        ],
+        "note": "当日+2.66%・市場超過+2.20pt(平常日(日経+0.459%))。stf_w。D5。 run20=1.76%・dev25=1.99%・climax=0・refire_days=13。売買代金4.52億円。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(テクニカル起点)。参考(窓外): 11-24 10:00開示「2026年9月期　決算説明会資料」。【v2.0なら: 継続観察(前回発火から13営業日)→PL3除外】",
+        "scored_at": "2026-12-02T19:16+09:00"
       }
     ],
     "log": [
@@ -15962,498 +15989,6 @@
         "effective_to": "2026-10-22",
         "n225_pct": -4.898,
         "rule": "saas_w の🔔閾値を D3/D4/D5 のいずれかに緩和"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "3696",
-        "pool": "stf_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 4.76,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+6.16%・市場超過+4.76pt(平常日(日経+1.39%))。窓内検知器D2。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "3993",
-        "pool": "saas_w",
-        "detectors": [
-          "D2",
-          "D3",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 7.05,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+8.44%・市場超過+7.05pt(平常日(日経+1.39%))。窓内検知器D2+D3+D4。次回決算日程不明。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4071",
-        "pool": "saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 1.96,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.35%・市場超過+1.96pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4165",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 0.46,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+1.85%・市場超過+0.46pt(平常日(日経+1.39%))。窓内検知器D2+D3。次回決算日程不明。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4180",
-        "pool": "saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 4.21,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+5.60%・市場超過+4.21pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4259",
-        "pool": "saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 5.17,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+6.57%・市場超過+5.17pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4382",
-        "pool": "stf_w",
-        "detectors": [
-          "D1",
-          "D2"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 19.24,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+20.63%・市場超過+19.24pt(平常日(日経+1.39%))。窓内検知器D1+D2+D4。次回決算日程不明。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4418",
-        "pool": "saas_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": true,
-        "excess_pct": 5.33,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+6.72%・市場超過+5.33pt(平常日(日経+1.39%))。窓内検知器D3+D5。次回決算2026/11/13。材料: なし(テクニカル起点)。🔗連想緩和による発火(緩和が無ければ発火しなかった)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4419",
-        "pool": "shinne_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 5.43,
-        "catalyst": "その他開示",
-        "catalyst_time": "2026-10-16 15:00",
-        "note": "当日+6.83%・市場超過+5.43pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/12。材料: その他開示(2026-10-16 15:00 機関投資家・アナリスト向け 2027年3月期第2四半期決算説明会のご案内（Webライブ配信）)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 18
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4475",
-        "pool": "saas_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 5.88,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+7.27%・市場超過+5.88pt(平常日(日経+1.39%))。窓内検知器D2。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4478",
-        "pool": "saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 4.48,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+5.87%・市場超過+4.48pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4483",
-        "pool": "saas_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 1.16,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+2.55%・市場超過+1.16pt(平常日(日経+1.39%))。窓内検知器D2。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4493",
-        "pool": "saas_w",
-        "detectors": [
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 19.75,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+21.14%・市場超過+19.75pt(平常日(日経+1.39%))。窓内検知器D1+D2+D4。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "4498",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D1",
-          "D2",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 24.89,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+26.28%・市場超過+24.89pt(平常日(日経+1.39%))。窓内検知器D1+D2+D4。次回決算2026/10/29。材料: なし(テクニカル起点)。決算前ラン文脈(決算9営業日後・加点材料ではない)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 9
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "478A",
-        "pool": "saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 4.56,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+5.95%・市場超過+4.56pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/16。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 20
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "5136",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 3.07,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+4.46%・市場超過+3.07pt(平常日(日経+1.39%))。窓内検知器D2。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "5582",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D3",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 3.72,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+5.11%・市場超過+3.72pt(平常日(日経+1.39%))。窓内検知器D3+D4。次回決算2026/11/16。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 20
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "5590",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 1.85,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.24%・市場超過+1.85pt(平常日(日経+1.39%))。窓内検知器D3+D5。次回決算2026/11/12。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 18
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "5892",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D2",
-          "D3"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 6.05,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+7.45%・市場超過+6.05pt(平常日(日経+1.39%))。窓内検知器D2+D3。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "598A",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D3",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 2.28,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.67%・市場超過+2.28pt(平常日(日経+1.39%))。窓内検知器D3+D4。次回決算2026/11/12。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 18
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "6254",
-        "pool": "stf_w",
-        "detectors": [
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 2.03,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.42%・市場超過+2.03pt(平常日(日経+1.39%))。窓内検知器D3+D4。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "6284",
-        "pool": "stf_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 3.25,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+4.65%・市場超過+3.25pt(平常日(日経+1.39%))。窓内検知器D3。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "6866",
-        "pool": "stf_w",
-        "detectors": [
-          "D1"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": -16.13,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日-14.74%・市場超過-16.13pt(平常日(日経+1.39%))。窓内検知器D1。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "7318",
-        "pool": "shinne_w",
-        "detectors": [
-          "D3",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 7.7,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+9.09%・市場超過+7.70pt(平常日(日経+1.39%))。窓内検知器D3+D4。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "7806",
-        "pool": "stf_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 1.59,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+2.98%・市場超過+1.59pt(平常日(日経+1.39%))。窓内検知器D5。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "8084",
-        "pool": "stf_w",
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 1.76,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.15%・市場超過+1.76pt(平常日(日経+1.39%))。窓内検知器D2。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "8151",
-        "pool": "shinne_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 1.28,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+2.68%・市場超過+1.28pt(平常日(日経+1.39%))。窓内検知器D5。次回決算2026/11/11。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 17
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "8388",
-        "pool": "stf_w",
-        "detectors": [
-          "D4"
-        ],
-        "signal": "記録のみ",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 2.06,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+3.45%・市場超過+2.06pt(平常日(日経+1.39%))。窓内検知器D4。次回決算日程不明。材料: なし(テクニカル起点)。記録のみ。"
-      },
-      {
-        "trading_day": "2026-10-16",
-        "code": "9211",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 4.84,
-        "catalyst": null,
-        "catalyst_time": null,
-        "note": "当日+6.24%・市場超過+4.84pt(平常日(日経+1.39%))。窓内検知器D4+D5。次回決算2026/11/13。材料: なし(テクニカル起点)。上方向の発火=PL3仮想エントリー対象。",
-        "earnings_within": 19
       },
       {
         "type": "assoc_relax",
@@ -20659,6 +20194,91 @@
         "climax": 0,
         "refire_days": 15,
         "note": "当日+16.23%・市場超過+15.76pt(平常日(日経+0.475%))。ipo_secondary_w。D1+D4・窓内11-30:D1。 run20=-0.69%・dev25=14.49%・climax=0・refire_days=15。出来高20日平均比29.95倍・寄付ギャップ+11.36%・売買代金6.2億円。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。材料: 📌その他開示(2026-11-30 15:30「Ｈｍｃｏｍｍ、AIエージェント事業の拡大に向け、CSOを新設」)。catalystは開示見出しの機械分類(組織変更=その他開示)。参考(非開示ニュース・見出しのみ): 12-01 10:27「ＨｍｃｏｍｍがＳ高、ＡＩエージェント事業の拡大に向けＣＳＯを新設」。次回決算日程不明(kabutan未掲載・直近決算短信11-27)。【v2.0なら除外: 継続観察(前回発火から15営業日)・D3/D5を含まない複合】"
+      },
+      {
+        "trading_day": "2026-12-02",
+        "code": "265A",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D1",
+          "D2"
+        ],
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 20.49,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 24.07,
+        "dev25": 37.35,
+        "climax": 1,
+        "refire_days": 1,
+        "note": "当日+20.95%・市場超過+20.49pt(平常日(日経+0.459%))。ipo_secondary_w。D1+D2・窓内11-30:D1・12-01:D1+D4。 run20=24.07%・dev25=37.35%・climax=1・refire_days=1。出来高20日平均比27.52倍・寄付ギャップ-6.98%・売買代金17.0億円・ストップ高引け(安値651=前日安値と同値)。D1∧D2同日発火かつ5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(前日S高からの続伸・テクニカル起点)。参考(窓外・引け時刻の開示・見出しのみ): 12-02 15:30「Ｈｍｃｏｍｍ、QNAP製品を活用した企業向けAI基盤 Voice AI Agent Platform ZBOX 月額9万8千円から提供予定」。【v2.0なら: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒・継続観察(前回発火から1営業日)→PL3除外】"
+      },
+      {
+        "trading_day": "2026-12-02",
+        "code": "584A",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D4"
+        ],
+        "signal": "記録のみ",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 3.9,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": -28.13,
+        "dev25": -13.63,
+        "climax": 0,
+        "refire_days": 28,
+        "note": "当日+4.36%・市場超過+3.90pt(平常日(日経+0.459%))。ipo_secondary_w。D4・窓内11-27:D4。 run20=-28.13%・dev25=-13.63%・climax=0・refire_days=28。D4単独(窓内もD4のみ)→記録のみ(売買代金0.63億円)。個別性あり。記録のみのため決算・材料は未確認。"
+      },
+      {
+        "trading_day": "2026-12-02",
+        "code": "6284",
+        "pool": "stf_w",
+        "detectors": [
+          "D5"
+        ],
+        "signal": "🔔",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 2.2,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 1.76,
+        "dev25": 1.99,
+        "climax": 0,
+        "refire_days": 13,
+        "note": "当日+2.66%・市場超過+2.20pt(平常日(日経+0.459%))。stf_w。D5。 run20=1.76%・dev25=1.99%・climax=0・refire_days=13。売買代金4.52億円。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(テクニカル起点)。参考(窓外): 11-24 10:00開示「2026年9月期　決算説明会資料」。【v2.0なら: 継続観察(前回発火から13営業日)→PL3除外】"
+      },
+      {
+        "trading_day": "2026-12-02",
+        "code": "4475",
+        "pool": "saas_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "記録のみ",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 7.13,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 40.95,
+        "dev25": 19.76,
+        "climax": 1,
+        "refire_days": 8,
+        "note": "当日+7.59%・市場超過+7.13pt(平常日(日経+0.459%))。saas_w。D2・窓内11-27:D2。 run20=40.95%・dev25=19.76%・climax=1・refire_days=8。saas_w。D2単独(窓内もD2のみ)→記録のみ(売買代金46.99億円)。連想緩和は無効日(最新assoc_relaxは11-19失効)。記録のみのため決算・材料は未確認。【v2.0なら: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒・継続観察(前回発火から8営業日)】"
       }
     ],
     "pl3_track": [
@@ -26252,11 +25872,11 @@
           "sl": 2084.5,
           "state": "open"
         },
-        "note": "当日+1.75%・市場超過+4.54pt(全面安の日(日経-2.785%))。stf_w。D5。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(11-24 15:00〜11-25場中)に適時開示なし(テクニカル起点)。 翌営業日に指値2149.0で仮想エントリー待ち(想定初期SL=2084.5=発火日安値)。 [2026-11-26処理] 2026-11-26 始値2137.0・安値2122.5で約定 entry=2137.0・initial_sl=2084.5・1R=52.5。 | [2026-11-30処理] open継続。次営業日適用SL=2084.5・peak=2183.0・含み損益1.61% | [2026-12-01処理] open継続。次営業日適用SL=2137.0・peak=2212.5・含み損益3.42%・比較列kuzure_v2: open",
+        "note": "当日+1.75%・市場超過+4.54pt(全面安の日(日経-2.785%))。stf_w。D5。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(11-24 15:00〜11-25場中)に適時開示なし(テクニカル起点)。 翌営業日に指値2149.0で仮想エントリー待ち(想定初期SL=2084.5=発火日安値)。 [2026-11-26処理] 2026-11-26 始値2137.0・安値2122.5で約定 entry=2137.0・initial_sl=2084.5・1R=52.5。 | [2026-11-30処理] open継続。次営業日適用SL=2084.5・peak=2183.0・含み損益1.61% | [2026-12-01処理] open継続。次営業日適用SL=2137.0・peak=2212.5・含み損益3.42%・比較列kuzure_v2: open | [2026-12-02処理] open継続。次営業日適用SL=2137.0・peak=2223.0・含み損益3.32%・比較列kuzure_v2: open",
         "current_sl": 2137.0,
-        "peak": 2212.5,
-        "unrealized_pnl_pct": 3.42,
-        "elapsed_bd": 3
+        "peak": 2223.0,
+        "unrealized_pnl_pct": 3.32,
+        "elapsed_bd": 4
       },
       {
         "id": "PL3-2026-11-25-4071",
@@ -26370,19 +25990,19 @@
         "assoc_only": false,
         "fire_close": 1087.0,
         "fire_low": 1025.0,
-        "status": "open",
+        "status": "closed",
         "entry_date": "2026-11-27",
         "entry_price": 1077.0,
         "initial_sl": 1025.0,
         "r_per_share": 52.0,
         "t10_date": "2026-12-11",
-        "exit_date": null,
-        "exit_price": null,
-        "exit_reason": null,
-        "r_multiple": null,
-        "pnl_pct": null,
-        "max_fav_pct": null,
-        "max_adv_pct": null,
+        "exit_date": "2026-12-02",
+        "exit_price": 1085.7,
+        "exit_reason": "トレール",
+        "r_multiple": 0.17,
+        "pnl_pct": 0.81,
+        "max_fav_pct": 7.24,
+        "max_adv_pct": -0.28,
         "run20": -20.89,
         "dev25": -11.5,
         "climax": 0,
@@ -26390,19 +26010,15 @@
         "exit_rule": "trail_v1",
         "sl_atr": 970.93,
         "alt_exit": {
-          "exit_date": null,
-          "exit_price": null,
-          "exit_reason": null,
-          "pnl_pct": null,
-          "r_multiple": null,
+          "exit_date": "2026-12-02",
+          "exit_price": 1101.0,
+          "exit_reason": "崩れ（前日安値）",
+          "pnl_pct": 2.23,
+          "r_multiple": 0.46,
           "sl": 1025.0,
-          "state": "open・翌営業日始値で決済予定(崩れ（前日安値）)"
+          "state": "closed"
         },
-        "note": "当日+8.05%・市場超過+7.20pt(平常日(日経+0.855%))。shinne_w。D3+D4・窓内11-20:D3・11-24:D3。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(11-25 15:00〜11-26場中)に適時開示なし(テクニカル起点)。参考(窓外): 11-25 11:00開示「ナウキャスト、AIエージェント統制基盤「MCPass」を2027年1月より正式提供開始」。 翌営業日に指値1087.0で仮想エントリー待ち(想定初期SL=1025.0=発火日安値)。 [2026-11-27処理] 2026-11-27 始値1077.0・安値1077.0で約定 entry=1077.0・initial_sl=1025.0・1R=52.0。 | [2026-11-30処理] open継続。次営業日適用SL=1085.7・peak=1155.0・含み損益6.04% | [2026-12-01処理] open継続。次営業日適用SL=1085.7・peak=1155.0・含み損益3.25%・比較列kuzure_v2: open・翌営業日始値で決済予定(崩れ（前日安値）)",
-        "current_sl": 1085.7,
-        "peak": 1155.0,
-        "unrealized_pnl_pct": 3.25,
-        "elapsed_bd": 2
+        "note": "当日+8.05%・市場超過+7.20pt(平常日(日経+0.855%))。shinne_w。D3+D4・窓内11-20:D3・11-24:D3。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(11-25 15:00〜11-26場中)に適時開示なし(テクニカル起点)。参考(窓外): 11-25 11:00開示「ナウキャスト、AIエージェント統制基盤「MCPass」を2027年1月より正式提供開始」。 翌営業日に指値1087.0で仮想エントリー待ち(想定初期SL=1025.0=発火日安値)。 [2026-11-27処理] 2026-11-27 始値1077.0・安値1077.0で約定 entry=1077.0・initial_sl=1025.0・1R=52.0。 | [2026-11-30処理] open継続。次営業日適用SL=1085.7・peak=1155.0・含み損益6.04% | [2026-12-01処理] open継続。次営業日適用SL=1085.7・peak=1155.0・含み損益3.25%・比較列kuzure_v2: open・翌営業日始値で決済予定(崩れ（前日安値）) [2026-12-02決済] 当日適用SL=1085.7・始値1101.0/安値1074.0→exit 1085.7(トレール)。R=0.17・損益0.81%・保有3営業日(平常日(日経+0.459%))。比較列kuzure_v2: 崩れ（前日安値） 2.23%。"
       },
       {
         "id": "PL3-2026-11-26-593A",
@@ -26665,11 +26281,11 @@
           "sl": 2135.5,
           "state": "open"
         },
-        "note": "当日+2.36%・市場超過+0.25pt(全面高の日(日経+2.108%))。stf_w。D5・窓内11-25:D5。上方向の発火→PL3対象。市場β文脈。次回決算日程不明(kabutan未掲載)。材料: 📊決算発表(2026-11-27 12:00「臨時決算及び剰余金の配当（中間配当）に関するお知らせ」)。catalystは見出しキーワード一致(「決算」)による機械分類(臨時決算=中間配当のための臨時決算の開示)。 翌営業日に指値2172.5で仮想エントリー待ち(想定初期SL=2135.5=発火日安値基準)。 [2026-11-30処理] 2026-11-30 始値2159.0・安値2151.0で約定 entry=2159.0・initial_sl=2135.5・1R=23.5・sl_atr=2080.89(参考)。 | [2026-12-01処理] open継続。次営業日適用SL=2159.0・peak=2212.5・含み損益2.36%・比較列kuzure_v2: open",
+        "note": "当日+2.36%・市場超過+0.25pt(全面高の日(日経+2.108%))。stf_w。D5・窓内11-25:D5。上方向の発火→PL3対象。市場β文脈。次回決算日程不明(kabutan未掲載)。材料: 📊決算発表(2026-11-27 12:00「臨時決算及び剰余金の配当（中間配当）に関するお知らせ」)。catalystは見出しキーワード一致(「決算」)による機械分類(臨時決算=中間配当のための臨時決算の開示)。 翌営業日に指値2172.5で仮想エントリー待ち(想定初期SL=2135.5=発火日安値基準)。 [2026-11-30処理] 2026-11-30 始値2159.0・安値2151.0で約定 entry=2159.0・initial_sl=2135.5・1R=23.5・sl_atr=2080.89(参考)。 | [2026-12-01処理] open継続。次営業日適用SL=2159.0・peak=2212.5・含み損益2.36%・比較列kuzure_v2: open | [2026-12-02処理] open継続。次営業日適用SL=2159.0・peak=2223.0・含み損益2.27%・比較列kuzure_v2: open",
         "current_sl": 2159.0,
-        "peak": 2212.5,
-        "unrealized_pnl_pct": 2.36,
-        "elapsed_bd": 1
+        "peak": 2223.0,
+        "unrealized_pnl_pct": 2.27,
+        "elapsed_bd": 2
       },
       {
         "id": "PL3-2026-11-27-3993",
@@ -26688,19 +26304,19 @@
         "assoc_only": false,
         "fire_close": 2821.0,
         "fire_low": 2731.0,
-        "status": "open",
+        "status": "closed",
         "entry_date": "2026-11-30",
         "entry_price": 2821.0,
         "initial_sl": 2731.0,
         "r_per_share": 90.0,
         "t10_date": "2026-12-14",
-        "exit_date": null,
-        "exit_price": null,
-        "exit_reason": null,
-        "r_multiple": null,
-        "pnl_pct": null,
-        "max_fav_pct": null,
-        "max_adv_pct": null,
+        "exit_date": "2026-12-02",
+        "exit_price": 2821.0,
+        "exit_reason": "建値",
+        "r_multiple": 0.0,
+        "pnl_pct": 0.0,
+        "max_fav_pct": 3.86,
+        "max_adv_pct": -1.13,
         "run20": -26.34,
         "dev25": -12.0,
         "climax": 0,
@@ -26716,11 +26332,7 @@
           "sl": 2731.0,
           "state": "open"
         },
-        "note": "当日+7.06%・市場超過+4.95pt(全面高の日(日経+2.108%))。saas_w。D4。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 🔁自己株式取得(2026-11-26 16:00「自己株式取得に係る事項の決定に関するお知らせ」)。窓内11-26 16:00開示。参考(非開示ニュース・見出しのみ): 11-27 10:41「パークシャが大幅続伸、４０万株を上限とする自社株買いを実施へ」。saas_w。連想緩和は無効日(最新assoc_relaxは11-19失効)→通常判定(assoc_only=false)。 翌営業日に指値2821.0で仮想エントリー待ち(想定初期SL=2731.0=発火日安値基準)。 [2026-11-30処理] 2026-11-30 始値2821.0・安値2800.0で約定 entry=2821.0・initial_sl=2731.0・1R=90.0・sl_atr=2537.71(参考)。 | [2026-12-01処理] open継続。次営業日適用SL=2821.0・peak=2930.0・含み損益0.07%・比較列kuzure_v2: open",
-        "current_sl": 2821.0,
-        "peak": 2930.0,
-        "unrealized_pnl_pct": 0.07,
-        "elapsed_bd": 1
+        "note": "当日+7.06%・市場超過+4.95pt(全面高の日(日経+2.108%))。saas_w。D4。上方向の発火→PL3対象。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 🔁自己株式取得(2026-11-26 16:00「自己株式取得に係る事項の決定に関するお知らせ」)。窓内11-26 16:00開示。参考(非開示ニュース・見出しのみ): 11-27 10:41「パークシャが大幅続伸、４０万株を上限とする自社株買いを実施へ」。saas_w。連想緩和は無効日(最新assoc_relaxは11-19失効)→通常判定(assoc_only=false)。 翌営業日に指値2821.0で仮想エントリー待ち(想定初期SL=2731.0=発火日安値基準)。 [2026-11-30処理] 2026-11-30 始値2821.0・安値2800.0で約定 entry=2821.0・initial_sl=2731.0・1R=90.0・sl_atr=2537.71(参考)。 | [2026-12-01処理] open継続。次営業日適用SL=2821.0・peak=2930.0・含み損益0.07%・比較列kuzure_v2: open [2026-12-02決済] 当日適用SL=2821.0・始値2839.0/安値2805.0→exit 2821.0(建値)。R=0.0・損益0.0%・保有2営業日(平常日(日経+0.459%))。比較列kuzure_v2: open。"
       },
       {
         "id": "PL3-2026-11-30-4419",
@@ -26787,6 +26399,54 @@
         "assoc_only": false,
         "fire_close": 716.0,
         "fire_low": 651.0,
+        "status": "closed",
+        "entry_date": "2026-12-02",
+        "entry_price": 666.0,
+        "initial_sl": 651.0,
+        "r_per_share": 15.0,
+        "t10_date": "2026-12-16",
+        "exit_date": "2026-12-02",
+        "exit_price": 651.0,
+        "exit_reason": "SL",
+        "r_multiple": -1.0,
+        "pnl_pct": -2.25,
+        "max_fav_pct": 30.03,
+        "max_adv_pct": -2.25,
+        "run20": -0.69,
+        "dev25": 14.49,
+        "climax": 0,
+        "refire_days": 15,
+        "exit_rule": "trail_v1",
+        "sl_atr": 597.54,
+        "alt_exit": {
+          "exit_date": "2026-12-02",
+          "exit_price": 651.0,
+          "exit_reason": "SL",
+          "pnl_pct": -2.25,
+          "r_multiple": -1.0,
+          "sl": 651.0,
+          "state": "closed"
+        },
+        "note": "当日+16.23%・市場超過+15.76pt(平常日(日経+0.475%))。ipo_secondary_w。D1+D4・窓内11-30:D1。 run20=-0.69%・dev25=14.49%・climax=0・refire_days=15。出来高20日平均比29.95倍・寄付ギャップ+11.36%・売買代金6.2億円。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。材料: 📌その他開示(2026-11-30 15:30「Ｈｍｃｏｍｍ、AIエージェント事業の拡大に向け、CSOを新設」)。catalystは開示見出しの機械分類(組織変更=その他開示)。参考(非開示ニュース・見出しのみ): 12-01 10:27「ＨｍｃｏｍｍがＳ高、ＡＩエージェント事業の拡大に向けＣＳＯを新設」。次回決算日程不明(kabutan未掲載・直近決算短信11-27)。【v2.0なら除外: 継続観察(前回発火から15営業日)・D3/D5を含まない複合】 翌営業日に指値716.0で仮想エントリー待ち(想定初期SL=658.72=発火日安値651.0はリスク9.1%のため8%上限を適用)。 [2026-12-02処理] 2026-12-02 始値666.0・安値651.0で約定 entry=666.0・initial_sl=651.0・1R=15.0・sl_atr=597.54(参考)。 [2026-12-02決済] 約定日の安値がSL以下(約定日のSL判定)→ 当日適用SL=651.0・始値666.0/安値651.0→exit 651.0(SL)。R=-1.0・損益-2.25%・保有0営業日(平常日(日経+0.459%))。比較列kuzure_v2: SL -2.25%。"
+      },
+      {
+        "id": "PL3-2026-12-02-265A",
+        "code": "265A",
+        "name": "Hmcomm Inc.",
+        "pool": "ipo_secondary_w",
+        "fire_date": "2026-12-02",
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "detectors": [
+          "D1",
+          "D2"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "fire_close": 866.0,
+        "fire_low": 651.0,
         "status": "pending",
         "entry_date": null,
         "entry_price": null,
@@ -26800,33 +26460,72 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "run20": -0.69,
-        "dev25": 14.49,
-        "climax": 0,
-        "refire_days": 15,
+        "run20": 24.07,
+        "dev25": 37.35,
+        "climax": 1,
+        "refire_days": 1,
         "exit_rule": "trail_v1",
         "sl_atr": null,
         "alt_exit": null,
-        "note": "当日+16.23%・市場超過+15.76pt(平常日(日経+0.475%))。ipo_secondary_w。D1+D4・窓内11-30:D1。 run20=-0.69%・dev25=14.49%・climax=0・refire_days=15。出来高20日平均比29.95倍・寄付ギャップ+11.36%・売買代金6.2億円。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。材料: 📌その他開示(2026-11-30 15:30「Ｈｍｃｏｍｍ、AIエージェント事業の拡大に向け、CSOを新設」)。catalystは開示見出しの機械分類(組織変更=その他開示)。参考(非開示ニュース・見出しのみ): 12-01 10:27「ＨｍｃｏｍｍがＳ高、ＡＩエージェント事業の拡大に向けＣＳＯを新設」。次回決算日程不明(kabutan未掲載・直近決算短信11-27)。【v2.0なら除外: 継続観察(前回発火から15営業日)・D3/D5を含まない複合】 翌営業日に指値716.0で仮想エントリー待ち(想定初期SL=658.72=発火日安値651.0はリスク9.1%のため8%上限を適用)。"
+        "note": "当日+20.95%・市場超過+20.49pt(平常日(日経+0.459%))。ipo_secondary_w。D1+D2・窓内11-30:D1・12-01:D1+D4。 run20=24.07%・dev25=37.35%・climax=1・refire_days=1。出来高20日平均比27.52倍・寄付ギャップ-6.98%・売買代金17.0億円・ストップ高引け(安値651=前日安値と同値)。D1∧D2同日発火かつ5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(前日S高からの続伸・テクニカル起点)。参考(窓外・引け時刻の開示・見出しのみ): 12-02 15:30「Ｈｍｃｏｍｍ、QNAP製品を活用した企業向けAI基盤 Voice AI Agent Platform ZBOX 月額9万8千円から提供予定」。【v2.0なら: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒・継続観察(前回発火から1営業日)→PL3除外】 翌営業日に指値866.0で仮想エントリー待ち(想定初期SL=796.72=発火日安値651.0はリスク24.8%のため8%上限を適用(約定値で再計算))。"
+      },
+      {
+        "id": "PL3-2026-12-02-6284",
+        "code": "6284",
+        "name": "日精エー・エス・ビー機械",
+        "pool": "stf_w",
+        "fire_date": "2026-12-02",
+        "signal": "🔔",
+        "detectors": [
+          "D5"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "fire_close": 8100.0,
+        "fire_low": 7960.0,
+        "status": "pending",
+        "entry_date": null,
+        "entry_price": null,
+        "initial_sl": null,
+        "r_per_share": null,
+        "t10_date": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "run20": 1.76,
+        "dev25": 1.99,
+        "climax": 0,
+        "refire_days": 13,
+        "exit_rule": "trail_v1",
+        "sl_atr": null,
+        "alt_exit": null,
+        "note": "当日+2.66%・市場超過+2.20pt(平常日(日経+0.459%))。stf_w。D5。 run20=1.76%・dev25=1.99%・climax=0・refire_days=13。売買代金4.52億円。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-01 15:00〜12-02場中)に適時開示なし(テクニカル起点)。参考(窓外): 11-24 10:00開示「2026年9月期　決算説明会資料」。【v2.0なら: 継続観察(前回発火から13営業日)→PL3除外】 翌営業日に指値8100.0で仮想エントリー待ち(想定初期SL=7960.0=発火日安値基準)。"
       }
     ],
     "validation": {
       "spec_version": "v2.0",
-      "as_of": "2026-12-01",
-      "n": 113,
-      "target": "pl3_track status=closed 113件(HEROZ型3発火 4382の10-13・10-16・10-21を含む・重複計上なし)",
+      "as_of": "2026-12-02",
+      "n": 116,
+      "target": "pl3_track status=closed 116件(HEROZ型3発火 4382の10-13・10-16・10-21を含む・重複計上なし)",
       "excluded": {
         "climax": 12,
-        "refire": 106,
-        "signal": 21,
-        "total": 106,
+        "refire": 109,
+        "signal": 22,
+        "total": 109,
         "first_reason": {
-          "refire": 94,
+          "refire": 97,
           "climax": 12
         },
         "signal_breakdown": {
           "出口警戒(D1∧D2/D2単独)": 17,
-          "D3/D5を含まない複合": 1,
+          "D3/D5を含まない複合": 2,
           "D3/D5なし単独": 3
         }
       },
@@ -26834,11 +26533,11 @@
       "table": {
         "all": {
           "before": {
-            "n": 113,
-            "avg_pct": -1.35,
+            "n": 116,
+            "avg_pct": -1.32,
             "median_pct": -1.58,
-            "win_rate": 22.1,
-            "sl_rate": 40.7,
+            "win_rate": 22.4,
+            "sl_rate": 40.5,
             "avg_hold_bd": 1.67
           },
           "after_1_2_3_5": {
@@ -26860,12 +26559,12 @@
         },
         "shinne_w": {
           "before": {
-            "n": 14,
-            "avg_pct": -2.28,
-            "median_pct": -3.12,
-            "win_rate": 21.4,
-            "sl_rate": 35.7,
-            "avg_hold_bd": 1.29
+            "n": 15,
+            "avg_pct": -2.07,
+            "median_pct": -2.9,
+            "win_rate": 26.7,
+            "sl_rate": 33.3,
+            "avg_hold_bd": 1.4
           },
           "after_1_2_3_5": {
             "n": 1,
@@ -26886,12 +26585,12 @@
         },
         "ipo_secondary_w": {
           "before": {
-            "n": 28,
+            "n": 29,
             "avg_pct": -2.41,
-            "median_pct": -2.04,
-            "win_rate": 10.7,
-            "sl_rate": 46.4,
-            "avg_hold_bd": 1.18
+            "median_pct": -2.06,
+            "win_rate": 10.3,
+            "sl_rate": 48.3,
+            "avg_hold_bd": 1.14
           },
           "after_1_2_3_5": {
             "n": 4,
@@ -26928,12 +26627,12 @@
         },
         "saas_w": {
           "before": {
-            "n": 43,
-            "avg_pct": -1.06,
-            "median_pct": -1.37,
-            "win_rate": 23.3,
-            "sl_rate": 39.5,
-            "avg_hold_bd": 1.53
+            "n": 44,
+            "avg_pct": -1.03,
+            "median_pct": -1.33,
+            "win_rate": 22.7,
+            "sl_rate": 38.6,
+            "avg_hold_bd": 1.55
           },
           "after_1_2_3_5": {
             "n": 2,
@@ -27048,25 +26747,23 @@
       "method": "run20=close[D]/close[D-20]-1・dev25=25日線乖離(発火日)。refire=同code の直近🔔/🔔🔔からの営業日(log ∪ 日足からv4.8規則で再構成・方向問わず)。signal再判定はレコードの detectors(窓内含む)に v2.0 規則。+4・6 は記録済みの entry_date/entry_price から SL=max(発火日安値, entry×0.94) 固定・kuzure_v2(約定翌日から 終値<前日安値 or 終値<5日線→翌日始値、t10_date で終値)を日足で再走行。SLは約定日の安値も判定(trail_v1 の記録と同じ扱い・107/107 一致を確認)",
       "note": "後付け評価・断定しない。閾値はその場で変えない",
       "kuzure_v2_all": {
-        "n": 113,
-        "avg_pct": -1.89,
+        "n": 115,
+        "avg_pct": -1.86,
         "median_pct": -2.05,
-        "win_rate": 23.0,
-        "sl_rate": 56.6,
-        "avg_hold_bd": 1.99
+        "win_rate": 23.5,
+        "sl_rate": 56.5,
+        "avg_hold_bd": 1.98,
+        "note": "kuzure_v2 再走行が base_day 時点で未決済の玉は集計外: PL3-2026-11-27-3993"
       },
       "diff_from_prev": {
-        "prev_as_of": "2026-11-30",
-        "n": "107→113",
+        "prev_as_of": "2026-12-01",
+        "n": "113→116",
         "added_closed": [
-          "PL3-2026-11-25-4071",
-          "PL3-2026-11-26-4478",
-          "PL3-2026-11-26-3923",
-          "PL3-2026-11-26-7318",
-          "PL3-2026-11-27-593A",
-          "PL3-2026-11-30-4419"
+          "PL3-2026-11-26-4419",
+          "PL3-2026-11-27-3993",
+          "PL3-2026-12-01-265A"
         ],
-        "added_excluded_by": "全6件 refire(継続観察)",
+        "added_excluded_by": "全3件 refire(継続観察: 4419-11-26 refire2・3993-11-27 refire12・265A-12-01 refire15)。265A-12-01 は signal(D3/D5を含まない複合)にも該当",
         "remaining": "7→7(残りの表は不変)"
       }
     }

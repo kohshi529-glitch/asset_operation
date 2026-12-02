@@ -8165,14 +8165,14 @@
         "base_day": "2026-12-02",
         "mode": "normal",
         "status": "done",
-        "pool_size": 460,
-        "evaluated": 461,
+        "pool_size": 463,
+        "evaluated": 463,
         "pass": 157,
         "pass_doji": 6,
         "fail_uwahige": 72,
-        "fail_insen": 224,
+        "fail_insen": 227,
         "skip": 1,
-        "deregistered": 4,
+        "deregistered": 1,
         "unmerged_pr_candidates": 0,
         "headlines_generated": 163,
         "valuations_computed": 163,
@@ -26826,6 +26826,18 @@
         "sr_group": "g7",
         "sr_label": "⑦素材・エネルギー"
       },
+      "9308": {
+        "name": "乾汽船",
+        "branches": [
+          "changepoint",
+          "changepoint🔔🔔",
+          "granville_oshime",
+          "stf_kakuhen"
+        ],
+        "first_seen": "2026-10-29",
+        "last_seen": "2026-12-02",
+        "branch_type": "method"
+      },
       "3116": {
         "name": "Toyota Boshoku Corp.",
         "branches": [
@@ -26837,6 +26849,26 @@
         "branch_type": "method",
         "sr_group": "g6",
         "sr_label": "⑥外需シクリカル"
+      },
+      "8698": {
+        "name": "Monex Group, Inc.",
+        "branches": [
+          "choruko_reversal"
+        ],
+        "first_seen": "2026-10-30",
+        "last_seen": "2026-12-02",
+        "branch_type": "method"
+      },
+      "6418": {
+        "name": "Japan Cash Machine Co., Ltd.",
+        "branches": [
+          "granville_oshime",
+          "kenmo_newhigh",
+          "kenmo_momentum"
+        ],
+        "first_seen": "2026-10-30",
+        "last_seen": "2026-12-02",
+        "branch_type": "method"
       },
       "5367": {
         "name": "Nikkato Corporation",
@@ -31834,6 +31866,75 @@
         "doji": null,
         "sec_per_med": 9.4,
         "ix": null,
+        "watch_class": "待ち",
+        "sealed": false,
+        "source": [
+          "pool"
+        ],
+        "scored_at": "2026-12-02T20:46:34+09:00"
+      },
+      {
+        "code": "6418",
+        "name": "Japan Cash Machine Co., Ltd.",
+        "branch": [
+          "kenmo_momentum",
+          "kenmo_newhigh",
+          "granville_oshime"
+        ],
+        "branch_type": "method",
+        "verdict": "FAIL_INSEN",
+        "tags": [
+          "📑TOPIX低減対象（次 01/29 第2回/8）",
+          "⚠日程不明",
+          "🎯2手法一致"
+        ],
+        "close": 1548.0,
+        "uwahige_ratio": 0.38,
+        "order_hint": null,
+        "sl_hint": null,
+        "order_status": null,
+        "deviation_pct": null,
+        "earnings_flag": "⚠日程不明",
+        "gyoseki_grade": "🔥絶好調",
+        "gyoseki_score": 10,
+        "gyoseki_flags": [
+          "上方修正済み",
+          "🔼加速",
+          "🔼進捗先行"
+        ],
+        "valuation_grade": "⚪妥当",
+        "valuation_score": 4.0,
+        "valuation_flags": [
+          "投資有価証券欠損"
+        ],
+        "per": 10.877437325905293,
+        "peg": 0.2599523157546858,
+        "pos52w": 99.55555555555556,
+        "tan_yen": 156200.0,
+        "stale_gate": false,
+        "disclosure_flag": null,
+        "cross_hit": [
+          "kenmo_momentum",
+          "kenmo_newhigh"
+        ],
+        "method_score": 14,
+        "method_score_src": "kenmo_momentum",
+        "nom_age": 0,
+        "sector": "機械",
+        "sector_tv": "Producer Manufacturing",
+        "ctx": "合致",
+        "adx14": 31.22,
+        "dev25": 13.47,
+        "perfect_order": true,
+        "patterns": [
+          "かぶせ線"
+        ],
+        "rs20": 26.2,
+        "rs5": 3.7,
+        "ma25_slope5": 3.54,
+        "doji": null,
+        "sec_per_med": 14.1,
+        "ix": "topix_out",
         "watch_class": "待ち",
         "sealed": false,
         "source": [
@@ -38159,6 +38260,67 @@
         "scored_at": "2026-12-02T20:46:34+09:00"
       },
       {
+        "code": "8698",
+        "name": "Monex Group, Inc.",
+        "branch": [
+          "choruko_reversal"
+        ],
+        "branch_type": "method",
+        "verdict": "FAIL_INSEN",
+        "tags": [
+          "⚠日程不明"
+        ],
+        "close": 557.0,
+        "uwahige_ratio": 0.31,
+        "order_hint": null,
+        "sl_hint": null,
+        "order_status": null,
+        "deviation_pct": null,
+        "earnings_flag": "⚠日程不明",
+        "gyoseki_grade": "業績データ取得不可(経常益予想非開示)",
+        "gyoseki_score": null,
+        "gyoseki_flags": [
+          "業績データ取得不可(経常益予想非開示)",
+          "⚠減速"
+        ],
+        "valuation_grade": "⏸判定不能",
+        "valuation_score": null,
+        "valuation_flags": [
+          "有利子負債=倍率×自己資本",
+          "PER・PSRとも算出不可",
+          "投資有価証券欠損"
+        ],
+        "per": null,
+        "peg": null,
+        "pos52w": 11.788617886178862,
+        "tan_yen": 56500.0,
+        "stale_gate": false,
+        "disclosure_flag": null,
+        "cross_hit": null,
+        "method_score": 8,
+        "method_score_src": "choruko_reversal",
+        "nom_age": 0,
+        "sector": "証券・商品",
+        "sector_tv": null,
+        "ctx": "不一致",
+        "adx14": 51.05,
+        "dev25": -5.58,
+        "perfect_order": false,
+        "patterns": [],
+        "rs20": -10.6,
+        "rs5": -1.8,
+        "ma25_slope5": -2.99,
+        "doji": null,
+        "sec_per_med": null,
+        "ix": null,
+        "watch_class": "即断",
+        "sealed": false,
+        "source": [
+          "pool"
+        ],
+        "scored_at": "2026-12-02T20:46:34+09:00"
+      },
+      {
         "code": "3131",
         "name": "Shinden Hightex Corp.",
         "branch": [
@@ -38215,6 +38377,71 @@
         "doji": null,
         "sec_per_med": 11.7,
         "ix": null,
+        "watch_class": "両面",
+        "sealed": false,
+        "source": [
+          "pool"
+        ],
+        "scored_at": "2026-12-02T20:46:34+09:00"
+      },
+      {
+        "code": "9308",
+        "name": "乾汽船",
+        "branch": [
+          "stf_kakuhen",
+          "granville_oshime",
+          "changepoint",
+          "changepoint🔔🔔"
+        ],
+        "branch_type": "method",
+        "verdict": "FAIL_INSEN",
+        "tags": [
+          "📑TOPIX低減対象（次 01/29 第2回/8）",
+          "⚠日程不明"
+        ],
+        "close": 2189.0,
+        "uwahige_ratio": 0.25,
+        "order_hint": null,
+        "sl_hint": null,
+        "order_status": null,
+        "deviation_pct": null,
+        "earnings_flag": "⚠日程不明",
+        "gyoseki_grade": "🚀確変",
+        "gyoseki_score": 11,
+        "gyoseki_flags": [
+          "上方修正済み",
+          "突出ボーナス",
+          "⚠進捗遅れ",
+          "⚠下期依存"
+        ],
+        "valuation_grade": "🟢値頃",
+        "valuation_score": 5.0,
+        "valuation_flags": [
+          "投資有価証券欠損"
+        ],
+        "per": 12.354272778720997,
+        "peg": 0.050375146039562786,
+        "pos52w": 74.93837304847986,
+        "tan_yen": 218300.0,
+        "stale_gate": false,
+        "disclosure_flag": null,
+        "cross_hit": null,
+        "method_score": 8,
+        "method_score_src": "stf_kakuhen",
+        "nom_age": 0,
+        "sector": "海運業",
+        "sector_tv": null,
+        "ctx": "レンジ",
+        "adx14": 9.54,
+        "dev25": -0.35,
+        "perfect_order": true,
+        "patterns": [],
+        "rs20": -2.8,
+        "rs5": 1.9,
+        "ma25_slope5": 0.04,
+        "doji": null,
+        "sec_per_med": 11.0,
+        "ix": "topix_out",
         "watch_class": "両面",
         "sealed": false,
         "source": [
@@ -61650,12 +61877,12 @@
       },
       {
         "base_day": "2026-12-02",
-        "pool_size": 460,
-        "evaluated": 461,
+        "pool_size": 463,
+        "evaluated": 463,
         "pass": 157,
         "pass_doji": 6,
         "fail_uwahige": 72,
-        "fail_insen": 224,
+        "fail_insen": 227,
         "skip": 1,
         "recorded_at": "2026-12-02T20:46:34+09:00"
       }

@@ -8098,6 +8098,37 @@
     ],
     "an_momentum": [
       {
+        "code": "4307",
+        "name": "野村総合研究所",
+        "branch": "an_momentum",
+        "branch_type": "method",
+        "score": 5,
+        "signals": [
+          "M3"
+        ],
+        "sector": "l2_partner",
+        "sector_label": "🤝②提携・採用層",
+        "proc": null,
+        "wave": null,
+        "close": 6950.0,
+        "dev25": 11.52,
+        "dev75": 24.22,
+        "vol_ratio20": 0.65,
+        "rsi14": 81.57,
+        "pos52w": 100.0,
+        "ret5_pct": 4.67,
+        "ret20_pct": 14.63,
+        "perfect_order": true,
+        "scored_at": "2026-12-03T19:35:00+09:00",
+        "source": "an_scan_v1.2",
+        "stage": "🍽食べ時",
+        "stage_since": "2026-11-20",
+        "sleep_days": 0,
+        "rs20": 14.81,
+        "hist_tag": null,
+        "ret_since_ref_pct": 10.56
+      },
+      {
         "code": "4704",
         "name": "トレンドマイクロ",
         "branch": "an_momentum",
@@ -8110,23 +8141,23 @@
         "sector_label": "🤝②提携・採用層",
         "proc": null,
         "wave": null,
-        "close": 7877.0,
-        "dev25": 8.54,
-        "dev75": 17.94,
-        "vol_ratio20": 0.87,
-        "rsi14": 79.9,
-        "pos52w": 100.0,
-        "ret5_pct": 3.3,
-        "ret20_pct": 10.11,
+        "close": 8001.0,
+        "dev25": 9.98,
+        "dev75": 19.55,
+        "vol_ratio20": 0.97,
+        "rsi14": 83.41,
+        "pos52w": 99.72,
+        "ret5_pct": 5.54,
+        "ret20_pct": 14.99,
         "perfect_order": true,
-        "scored_at": "2026-12-02T19:26:22+09:00",
+        "scored_at": "2026-12-03T19:35:00+09:00",
         "source": "an_scan_v1.2",
         "stage": "🍽食べ時",
         "stage_since": "2026-11-13",
         "sleep_days": 0,
-        "rs20": 12.71,
+        "rs20": 15.17,
         "hist_tag": null,
-        "ret_since_ref_pct": 4.12
+        "ret_since_ref_pct": 5.76
       }
     ],
     "an_reversal": [],
@@ -9315,16 +9346,16 @@
         "fetch": "yfinance 1.8.0/py3.11.18/429x0/wait0s"
       },
       "an_scan": {
-        "run_at": "2026-12-02T19:26:22+09:00",
-        "base_day": "2026-12-02",
+        "run_at": "2026-12-03T19:35:00+09:00",
+        "base_day": "2026-12-03",
         "status": "done",
-        "n_m": 1,
+        "n_m": 2,
         "n_r": 0,
         "universe_n": 15,
         "fetched_n": 15,
         "n_transition": 2,
         "n_ripen": 0,
-        "n_triggers": 4,
+        "n_triggers": 6,
         "phase": "post",
         "version": "v1.2"
       },
@@ -252938,108 +252969,108 @@
     "universe_n": 15,
     "fetched_n": 15,
     "skipped_n": 0,
-    "base_day": "2026-12-02",
+    "base_day": "2026-12-03",
     "period": {
       "start_day": "2026-11-02",
       "end_day": "2027-02-13",
-      "days_left": 48
+      "days_left": 47
     },
     "event": {
-      "base_day": "2026-12-02",
+      "base_day": "2026-12-03",
       "phase": "post",
       "ref_day": "2026-10-26",
       "layers": {
         "l1_beta": {
           "n": 4,
-          "med_since_ref": -18.27,
-          "med_ret1": 0.65,
-          "med_ret5": 16.8,
-          "med_ret20": -23.23,
-          "med_dev25": -5.42,
-          "above25_pct": 0.0,
+          "med_since_ref": -12.25,
+          "med_ret1": 6.96,
+          "med_ret5": 18.66,
+          "med_ret20": -16.4,
+          "med_dev25": 2.01,
+          "above25_pct": 75.0,
           "best": {
             "code": "8035",
             "name": "東京エレクトロン",
-            "ret_since_ref_pct": -3.66
+            "ret_since_ref_pct": 0.66
           },
           "worst": {
-            "code": "9984",
-            "name": "ソフトバンクグループ",
-            "ret_since_ref_pct": -26.46
+            "code": "4062",
+            "name": "イビデン",
+            "ret_since_ref_pct": -20.74
           }
         },
         "l2_partner": {
           "n": 10,
-          "med_since_ref": -0.03,
-          "med_ret1": 0.84,
-          "med_ret5": 5.88,
-          "med_ret20": 2.19,
-          "med_dev25": 3.17,
-          "above25_pct": 70.0,
+          "med_since_ref": 2.22,
+          "med_ret1": 1.86,
+          "med_ret5": 7.56,
+          "med_ret20": 9.47,
+          "med_dev25": 5.91,
+          "above25_pct": 90.0,
           "best": {
             "code": "8411",
             "name": "みずほフィナンシャルグループ",
-            "ret_since_ref_pct": 9.42
+            "ret_since_ref_pct": 11.24
           },
           "worst": {
             "code": "6702",
             "name": "富士通",
-            "ret_since_ref_pct": -19.13
+            "ret_since_ref_pct": -17.18
           }
         },
         "l3_direct": {
           "n": 1,
-          "med_since_ref": -9.96,
-          "med_ret1": 1.21,
-          "med_ret5": 14.31,
-          "med_ret20": -9.61,
-          "med_dev25": -0.91,
-          "above25_pct": 0.0,
+          "med_since_ref": -5.69,
+          "med_ret1": 4.74,
+          "med_ret5": 16.65,
+          "med_ret20": -1.8,
+          "med_dev25": 4.17,
+          "above25_pct": 100.0,
           "best": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -9.96
+            "ret_since_ref_pct": -5.69
           },
           "worst": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -9.96
+            "ret_since_ref_pct": -5.69
           }
         }
       },
-      "bench_1321_since_ref": -2.51,
-      "bench_1306_since_ref": -1.55,
-      "bench_1321_ret5": 6.24,
-      "bench_1321_ret20": -3.79,
-      "bench_1306_ret5": 4.36,
-      "bench_1306_ret20": -0.27,
-      "l1_vs_nk": -15.76,
-      "l2_vs_topix": 1.52,
-      "ai_med20": -6.31,
-      "ai_base_day": "2026-12-02",
-      "l1_vs_ai20": -16.92,
+      "bench_1321_since_ref": -1.05,
+      "bench_1306_since_ref": 0.1,
+      "bench_1321_ret5": 7.13,
+      "bench_1321_ret20": -1.02,
+      "bench_1306_ret5": 6.13,
+      "bench_1306_ret20": 1.16,
+      "l1_vs_nk": -11.2,
+      "l2_vs_topix": 2.12,
+      "ai_med20": 0.73,
+      "ai_base_day": "2026-12-03",
+      "l1_vs_ai20": -17.13,
       "ant": {
         "t": "ANT",
-        "day": "2026-12-01",
+        "day": "2026-12-02",
         "first_day": "2026-11-19",
-        "close": 110.76,
+        "close": 111.78,
         "first_close": 97.17,
-        "ret_since_first_pct": 13.99,
-        "bars_n": 8,
-        "ret1_pct": 4.05,
+        "ret_since_first_pct": 15.04,
+        "bars_n": 9,
+        "ret1_pct": 0.92,
         "name_check": [
           "Anthropic, PBC",
           "Anthropic, PBC"
         ],
         "name_ok": true,
-        "high_since": 110.76,
-        "high_since_day": "2026-12-01",
+        "high_since": 111.78,
+        "high_since_day": "2026-12-02",
         "low_since": 81.91,
         "low_since_day": "2026-11-24",
         "ipo_price": null,
         "ipo_price_reason": "公開価格未登録",
         "vs_ipo_pct": null,
-        "vs_first_pct": 13.99,
+        "vs_first_pct": 15.04,
         "mcap_usd_b": null,
         "mcap_reason": "発行済株式数未登録"
       },
@@ -253048,16 +253079,16 @@
         "Anthropic, PBC",
         "Anthropic, PBC"
       ],
-      "days_since_ref": 25,
-      "days_left": 48,
-      "us_infra_vs_l1": -1.37,
-      "us_day": "2026-12-01"
+      "days_since_ref": 26,
+      "days_left": 47,
+      "us_infra_vs_l1": -7.63,
+      "us_day": "2026-12-02"
     },
     "us_summary": {
-      "us_day": "2026-12-01",
-      "infra_med_since_ref": -19.64,
-      "investor_med_since_ref": -0.24,
-      "us_infra_vs_l1": -1.37,
+      "us_day": "2026-12-02",
+      "infra_med_since_ref": -19.88,
+      "investor_med_since_ref": -1.55,
+      "us_infra_vs_l1": -7.63,
       "fetched_n": 8
     },
     "ipo": {
@@ -253066,7 +253097,7 @@
         "label": "クワイエット期間終了（引受証券の初期化）",
         "date": "2026-12-14",
         "status": "pending",
-        "days_to": 8
+        "days_to": 7
       },
       "last_step": {
         "id": "post_1w",
@@ -253078,29 +253109,31 @@
     },
     "amazon_summary": {
       "breakeven_usd": 68.51,
-      "stake_value_usd_b": 385.9,
-      "delta_vs_book_usd_b": 147.2,
-      "pl_portion_usd_b": 57.41,
+      "stake_value_usd_b": 389.46,
+      "delta_vs_book_usd_b": 150.76,
+      "pl_portion_usd_b": 58.79,
       "ant_vs_ipo_pct": null,
-      "ant_vs_first_pct": 13.99,
-      "amzn_rel_ndx_1d": -0.35
+      "ant_vs_first_pct": 15.04,
+      "amzn_rel_ndx_1d": 0.56
     },
-    "triggers_n": 4,
+    "triggers_n": 6,
     "triggers_ids": [
-      "T1",
-      "T1",
-      "T1",
-      "T1"
+      "T3",
+      "T3",
+      "T4",
+      "T4",
+      "T4",
+      "T4"
     ],
     "sectors": {
       "l1_beta": {
         "label": "🧬①ベータ層",
         "role": "10/27 に実際に指数を押し上げた AI・半導体大型。反応は素直で織り込みも早い",
         "n": 4,
-        "above25_pct": 0.0,
+        "above25_pct": 75.0,
         "above75_pct": 0.0,
-        "median_dev25": -5.42,
-        "median_ret20": -23.23,
+        "median_dev25": 2.01,
+        "median_ret20": -16.4,
         "signals_m": 0,
         "signals_r": 0,
         "stage_counts": {
@@ -253119,19 +253152,19 @@
         "label": "🤝②提携・採用層",
         "role": "Anthropic との提携・採用・アクセス権が報道で名指しされた企業（出資関係なし）。名前が出た日に跳ねる型",
         "n": 10,
-        "above25_pct": 70.0,
-        "above75_pct": 40.0,
-        "median_dev25": 3.17,
-        "median_ret20": 2.19,
-        "signals_m": 1,
+        "above25_pct": 90.0,
+        "above75_pct": 50.0,
+        "median_dev25": 5.91,
+        "median_ret20": 9.47,
+        "signals_m": 2,
         "signals_r": 0,
         "stage_counts": {
           "🍽": 2,
           "🔥": 1,
           "🍖": 0,
-          "🥩": 1,
+          "🥩": 2,
           "🗑": 2,
-          "🕸": 4,
+          "🕸": 3,
           "🐄": 0,
           "❔": 0
         },
@@ -253141,18 +253174,18 @@
         "label": "🎯③直接保有層",
         "role": "Anthropic 優先株を組み入れる東証上場 ETF（比率 0.47%）。上場後は時価に置き換わる",
         "n": 1,
-        "above25_pct": 0.0,
+        "above25_pct": 100.0,
         "above75_pct": 0.0,
-        "median_dev25": -0.91,
-        "median_ret20": -9.61,
+        "median_dev25": 4.17,
+        "median_ret20": -1.8,
         "signals_m": 0,
         "signals_r": 0,
         "stage_counts": {
           "🍽": 0,
           "🔥": 0,
           "🍖": 0,
-          "🥩": 0,
-          "🗑": 1,
+          "🥩": 1,
+          "🗑": 0,
           "🕸": 0,
           "🐄": 0,
           "❔": 0
@@ -253328,25 +253361,33 @@
         "n_ripen": 0,
         "n_transition": 2,
         "phase": "post"
+      },
+      {
+        "base_day": "2026-12-03",
+        "n_m": 2,
+        "n_r": 0,
+        "n_ripen": 0,
+        "n_transition": 2,
+        "phase": "post"
       }
     ],
     "stage": {
       "version": "v1.2",
-      "base_day": "2026-12-02",
+      "base_day": "2026-12-03",
       "counts": {
         "🍽": 2,
         "🔥": 1,
         "🍖": 0,
-        "🥩": 1,
-        "🗑": 7,
-        "🕸": 4,
+        "🥩": 3,
+        "🗑": 6,
+        "🕸": 3,
         "🐄": 0,
         "❔": 0
       },
       "short_history_n": 0,
       "transitions": [
-        "6702 🥩底練り→🕸閑散",
-        "8411 🕸閑散→🔥初動"
+        "8306 🕸閑散→🥩底練り",
+        "408A 🗑期限切れ→🥩底練り"
       ],
       "ripen_codes": [],
       "prev_missing": false

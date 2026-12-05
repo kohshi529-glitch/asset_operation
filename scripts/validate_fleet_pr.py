@@ -50,6 +50,7 @@ POLICY = {
 # 2026-10-19: earnings_calendar.json（①-8 v1.43 の派生ファイル・次回決算日と過去の発表日。初回実測 86KB・889 銘柄）を night-gate の許可ファイルに追加。上限 300KB。
 # 2026-10-20: R-C 決算反応統計（接頭辞 earn-stats・週次）が書く earnings_stats.json を追加。master.json は書かない（max_lines=0）。上限 300KB。
 # 2026-10-21: R-B 決算 KPI 取込（接頭辞 kpi-company・火〜土 06:00）が書く kpi_series.json を追加。master.json は書かない。上限 1MB。
+# 2026-12-05: ①-11 v3.7（崩れ出口の並記 kz・kz5 を closed/open の各玉に追加・実測 3.7MB → 約 4.1MB）に合わせ gate_track.json の上限 4MB → 6MB。
 # 2026-12-05: ①-S7 v1.2.1: watch_paste.json はメンターの監視銘柄の受け箱（Kohshi がメンテナンス PR で書く・ルーティンは読むだけ・保有数量や損益は書かない）。
 # 2026-12-05: ①-S7 v1.2 テーマ系ユニバース（th:）: theme_universe_paste.json は Kohshi の受け箱（読むだけ）。flow_theme_study.json（兆候 T1〜T4・S1〜S3 の過去 1 年再現・≤2MB）を flow-scan の許可ファイルに追加。flow_scan_today.json の上限 400KB → 600KB（+52 銘柄・th: 集計・flow_log の広がり）。
 # 2026-11-24: ①-S7 フロースキャン（需給の痕跡）: flow_scan_today.json のみを書く（master.json は触らない）。flow_weekly_paste.json は Kohshi の受け箱（メンテナンス PR で全置換・ルーティンは読むだけ）
@@ -68,7 +69,7 @@ POLICY = {
 # 2026-11-06: ①-13 打率台帳（接頭辞 signal-log・平日 21:40）を追加。判定（ゲート・手法・業績・値頃・文脈・熟成）と T+1/5/15 の値動きを結ぶ台帳 signal_log/YYYY-MM.json（≤6MB・追記と埋め戻しのみ）と集計 signal_stats.json（≤400KB・全置換）。master.json は pipeline.runs.signal_log のみ。
 # 2026-10-31: ①-S5 アンソロスキャン（接頭辞 an-scan・平日 19:20・期間限定 11/02〜12/18）を追加。①-S4 と同じ器で固定ユニバース anthropic_universe.json（15 銘柄・3 層）を見る。master.json は candidates.an_momentum／an_reversal・an_scan・pipeline.runs.an_scan のみ。an_scan_today.json（上限 100KB）。終了日後は PR を出さない。
 # 正典側の上限（①-8 V13(d) の grades 350KB 等）は正典の自己検証に委ね、ここでは「桁違い」だけを止める。無いものは上限なし（JSON として読めればよい）。
-SIZE_CAPS = {"grades.json": 850_000, "pool_bars.json": 700_000, "earnings_calendar.json": 300_000, "earnings_stats.json": 300_000, "kpi_series.json": 1_000_000, "kpi_events.json": 300_000, "market_today.json": 120_000, "sr_log.json": 300_000, "ai_scan_today.json": 200_000, "dm_scan_today.json": 300_000, "an_scan_today.json": 100_000, "signal_stats.json": 400_000, "night_gate_today.json": 400_000, "gate_track.json": 4_000_000, "surge_log.json": 500_000, "own_kpi_today.json": 200_000, "ipo_path.json": 200_000, "sr_scan_today.json": 300_000, "flow_scan_today.json": 600_000, "flow_theme_study.json": 2_000_000, "entry_lag_study.json": 4_000_000, "exit_study.json": 4_000_000, "karte_weekly.json": 4_000_000, "group_alpha_today.json": 2_000_000, "group_alpha_study.json": 4_000_000}
+SIZE_CAPS = {"grades.json": 850_000, "pool_bars.json": 700_000, "earnings_calendar.json": 300_000, "earnings_stats.json": 300_000, "kpi_series.json": 1_000_000, "kpi_events.json": 300_000, "market_today.json": 120_000, "sr_log.json": 300_000, "ai_scan_today.json": 200_000, "dm_scan_today.json": 300_000, "an_scan_today.json": 100_000, "signal_stats.json": 400_000, "night_gate_today.json": 400_000, "gate_track.json": 6_000_000, "surge_log.json": 500_000, "own_kpi_today.json": 200_000, "ipo_path.json": 200_000, "sr_scan_today.json": 300_000, "flow_scan_today.json": 600_000, "flow_theme_study.json": 2_000_000, "entry_lag_study.json": 4_000_000, "exit_study.json": 4_000_000, "karte_weekly.json": 4_000_000, "group_alpha_today.json": 2_000_000, "group_alpha_study.json": 4_000_000}
 GATE_HISTORY_CAP = 1_200_000
 SIGNAL_LOG_CAP = 6_000_000
 

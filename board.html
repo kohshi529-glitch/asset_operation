@@ -201,6 +201,12 @@ details.cfold>summary{cursor:pointer;color:#7fe3d6;font-size:12.5px;font-weight:
 .srcell{display:inline-block;min-width:44px;border-radius:4px;padding:0 4px}
 .srcell.p3{background:#1b5e20;color:#e8f5e9}.srcell.p2{background:#2e7d32;color:#e8f5e9}.srcell.p1{background:#1f4a2a;color:#c8e6c9}.srcell.z{background:#263238;color:#cfd8dc}.srcell.n1{background:#5a2a1f;color:#ffccbc}.srcell.n2{background:#8e2a1f;color:#ffe0db}.srcell.n3{background:#b71c1c;color:#ffebee}
 .srreg{margin:6px 0;padding:6px 10px;border-radius:10px;border:2px solid #3b4e5a;background:#15232b;font-size:12px}
+/* D38: 🎯群内アルファ */
+.ast{display:inline-block;border-radius:5px;padding:0 5px;font-weight:700;white-space:nowrap}.ast.s-up{color:#8fd3ff;background:#11303f}.ast.s-acc{color:#9be7c4;background:#143328}.ast.s-dist{color:#ffd54f;background:#3a2e10}.ast.s-down{color:#ff8a80;background:#4a1414}.ast.s-neu{color:#b0bec5;background:#1e2a30}.ast.s-brk{box-shadow:inset 0 0 0 1px #ff8a80}
+.alrow.sub td:first-child{padding-left:18px;color:#90a4ae}.alrow.elig td:first-child{color:#9be7c4;font-weight:700}
+.aph{display:inline-block;border-radius:5px;padding:0 6px;font-weight:700}.aph.p-g{color:#0b2e1f;background:#9be7c4}.aph.p-o{color:#3a2000;background:#ffb74d}.aph.p-w{color:#b0bec5;background:#1e2a30}.aph.p-x{color:#ffb3ad;background:#4a1414}.aph.p-d{color:#78909c;background:#15232b}
+.alog{font-size:11px;white-space:nowrap;overflow-x:auto}.alog td{padding:1px 4px;letter-spacing:1px}
+.acard{border:1px solid #2b3a44;border-radius:10px;padding:8px 10px;margin:6px 0;background:#0f1c23;font-size:12.5px}.acard .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.acard .h b{font-size:14px}.acard .m{color:#b0bec5;margin-top:2px}.acard .ord{margin-top:4px;padding:5px 8px;border-radius:8px;background:#15232b;border:1px dashed #3b4e5a;color:#e0f2f1}.acard .ext{font-size:10px;border:1px solid #e8c766;color:#e8c766;border-radius:4px;padding:0 4px;margin-right:4px}.acard .thm{font-size:10px;border:1px solid #8fd3ff;color:#8fd3ff;border-radius:4px;padding:0 4px;margin-right:4px}
 .srreg b{font-size:14px;color:#ffd166}
 .srbot td.ok{color:#9be7c4;font-weight:700}.srbot td.ng{color:#607d8b}.srbot tr.cand td:first-child{color:#ffd166;font-weight:700}
 .srdiv{color:#ffb074;font-weight:700}
@@ -440,6 +446,7 @@ details.stgd summary{cursor:pointer;font-weight:700;padding:4px 0}
 <button id='tab-dm' onclick="switchTab('dm')">🏠内需</button>
 <button id='tab-an' onclick="switchTab('an')">🧬アンソロ</button>
 <button id='tab-sr' onclick="switchTab('sr')">🧭SR</button>
+<button id='tab-alpha' onclick="switchTab('alpha')">🎯群内α</button>
 <button id='tab-sig' onclick="switchTab('sig')">📈打率</button>
 <button id='tab-hold' onclick="switchTab('hold')">🧳保有</button>
 <button id='tab-changepoint' onclick="switchTab('changepoint')">🔔変化点</button>
@@ -459,13 +466,14 @@ details.stgd summary{cursor:pointer;font-weight:700;padding:4px 0}
 <div id='panel-dm' class='panel'></div>
 <div id='panel-an' class='panel'></div>
 <div id='panel-sr' class='panel'></div>
+<div id='panel-alpha' class='panel'></div>
 <div id='panel-sig' class='panel'></div>
 <div id='panel-hold' class='panel'></div>
 <div id='panel-changepoint' class='panel'></div>
 <div id='panel-methods' class='panel'></div>
 <div id='panel-granville' class='panel'></div>
 <div id='panel-legend' class='panel'></div>
-<footer>board.html（D3 2026-09-15 ＋ D4 2026-09-23 ＋ D5 2026-09-26 ＋ D9/D10/D11 2026-10-07 ＋ D12 2026-10-08 ＋ D17〜D20 2026-10-24/25 ＋ D21〜D23 2026-10-28 ＋ D24/D25 2026-10-31 ＋ D26 2026-11-01 ＋ D27 2026-11-05 ＋ D28 2026-11-06 ＋ D29 2026-11-08 ＋ D30 2026-11-11 ＋ D31 2026-11-16 ＋ D32 2026-11-19 ＋ D33 2026-11-25 ＋ D34 2026-11-26 ＋ D35 2026-11-26 ＋ D36 2026-11-28 ＋ D37 2026-11-28）／ 唯一の正 master.json から描画（grades.json・pool_bars.json は表示補助）。候補は各手法ルーティンのPRマージで更新される。🤷🏦・4色・熟成は表示であり判定・順位は変えない。</footer>
+<footer>board.html（D3 2026-09-15 ＋ D4 2026-09-23 ＋ D5 2026-09-26 ＋ D9/D10/D11 2026-10-07 ＋ D12 2026-10-08 ＋ D17〜D20 2026-10-24/25 ＋ D21〜D23 2026-10-28 ＋ D24/D25 2026-10-31 ＋ D26 2026-11-01 ＋ D27 2026-11-05 ＋ D28 2026-11-06 ＋ D29 2026-11-08 ＋ D30 2026-11-11 ＋ D31 2026-11-16 ＋ D32 2026-11-19 ＋ D33 2026-11-25 ＋ D34 2026-11-26 ＋ D35 2026-11-26 ＋ D36 2026-11-28 ＋ D37 2026-11-28 ＋ D38 2026-12-05）／ 唯一の正 master.json から描画（grades.json・pool_bars.json は表示補助）。候補は各手法ルーティンのPRマージで更新される。🤷🏦・4色・熟成は表示であり判定・順位は変えない。</footer>
 </div>
 <button class='fab' id='backtab' onclick='scrollToTabbar()' aria-label='タブバーへ戻る'>▲タブへ戻る</button>
 <script>
@@ -564,6 +572,8 @@ let SR_TODAY = null;
 const FLOW_TODAY_URL = "https://kohshi529-glitch.github.io/asset_operation/flow_scan_today.json";
 let FLOW_TODAY = null; // D35: 前日比の補助（ret1_pct）
 const SECTOR_GROUP_URL = "https://kohshi529-glitch.github.io/asset_operation/sector_group_map.json";
+const ALPHA_URL = "https://kohshi529-glitch.github.io/asset_operation/group_alpha_today.json";
+let ALPHA_TODAY = null; // D38: ①-S8 群内アルファ
 let SECTOR_GROUP = null; // D37: 33 業種 → SR 8 群（系統タグに使う）
 // D30: ①-8 が毎夜書く軽量ファイル night_gate_today.json（proposals と、v1.48 からの recent_pass＝直近 20 営業日の提案銘柄と決算チップ）。取得失敗しても描画は続く（帯が前夜分の履歴から組まれる）
 const NGT_URL = "https://kohshi529-glitch.github.io/asset_operation/night_gate_today.json";
@@ -969,7 +979,7 @@ function scrollToTabbar(){
   scrollToY(absTop(tb)-TAB_OFFSET);
 }
 function switchTab(which){
-  ['nightgate','changepoint','methods','granville','ai','dm','an','sr','sig','watch','hold','legend'].forEach(t=>{
+  ['nightgate','changepoint','methods','granville','ai','dm','an','sr','alpha','sig','watch','hold','legend'].forEach(t=>{
     const p=document.getElementById('panel-'+t), b=document.getElementById('tab-'+t);
     if(!p||!b)return;
     const on=(t===which);
@@ -2329,6 +2339,59 @@ function renderSrScan(d){
   return note+fresh+reg+heat+bot+body;
 }
 
+// ===== D38: 🎯群内アルファ タブ（①-S8）。群の段＝①-S8 A 段を正本に、市場の局面＝①-S6 レジーム、資金＝①-S7 蓄積／分配 を 1 行に並べる =====
+function astChip(stage,broken){ const s=String(stage||'—'); const cls=s.indexOf('🔵')===0?'s-up':(s.indexOf('🟢')===0?'s-acc':(s.indexOf('🟡')===0?'s-dist':(s.indexOf('🔴')===0?'s-down':'s-neu'))); return `<span class='ast ${cls}${broken?' s-brk':''}'>${esc(s)}</span>`; }
+function aphChip(ph,days){ const s=String(ph||'—'); const cls=s.indexOf('🟢')===0?'p-g':(s.indexOf('🟠')===0?'p-o':(s.indexOf('❌')===0?'p-x':(s.indexOf('—')===0?'p-d':'p-w'))); return `<span class='aph ${cls}'>${esc(s)}${(days!=null&&s.indexOf('🟠')===0)?' ⏱'+esc(days)+'日目':''}</span>`; }
+function aSign(v,unit,dig){ if(v==null) return '—'; const n=Number(v); const r=dig===0?Math.round(n):(Math.round(n*10)/10); return `<span class='${n>=0?'pos':'neg'}'>${n>0?'+':''}${esc(r)}${unit||''}</span>`; }
+function alphaCard(c,gLabel,opt){
+  opt=opt||{}; const th=c.theme; const a60=th?c.alpha60_t:c.alpha60; const r2=th?c.r2_t:c.r2; const dc=th?c.down_cap_t:c.down_cap; const ww=th?c.win_w12_t:c.win_w12;
+  const flags=Array.isArray(c.flags)?c.flags:[]; const lowr2=(r2!=null&&r2<0.2)||flags.indexOf('連動薄')>=0;
+  const head=`<div class='h'><span>${c.frame==='外部'?"<span class='ext'>外</span>":''}${th?`<span class='thm'>${esc(c.lineage_mark||c.theme)}</span>`:''}<b>${esc(c.code)} ${esc(c.name||'')}</b> <span class='meta'>${esc(gLabel||'')}</span></span><span>${aphChip(c.phase,c.days_in_phase)}</span></div>`;
+  const l1=`<div class='m'>α60 ${aSign(a60,'%')}${th?`（対テーマ）・対小群 ${aSign(c.alpha60_s,'%')}`:''}・β ${esc(c.beta60==null?'—':num1(c.beta60))}・r² ${esc(r2==null?'—':(Math.round(r2*100)/100))}${lowr2?" <span class='srdiv'>連動薄</span>":''}・下追随 ${esc(dc==null?'—':(Math.round(dc*100)/100))}・勝ち週 ${ww==null?'—':esc(Math.round(ww*12))+'/12'}</div>`;
+  const l2=`<div class='m'>需給 ${esc(c.flow_state||'—')}${c.net_acc!=null?'（純蓄積 '+esc(c.net_acc)+'）':''}・業績 ${esc(c.gy||'—')}・値頃 ${esc(c.val||'—')}・段 ${esc(c.stage||'—')}・代金 ${c.turnover_oku==null?'—':esc(num1(c.turnover_oku))+'億'}</div>`;
+  const l3=`<div class='m'>終値 ${esc(fmtPrice(c.close))}円${chgInline(c.code,c.close)}・押し幅 ${c.pull_pct==null?'—':esc(num1(c.pull_pct))+'%'}・10MA ${aSign(c.dev10,'%')}・25MA ${aSign(c.dev25,'%')}・出来高比 ${esc(c.vol_ratio20==null?'—':num1(c.vol_ratio20))}${c.trigger?'・契機 '+esc(c.trigger):''}${c.stale_since?" <span class='srdiv'>STALE "+esc(c.stale_since)+'</span>':''}${flags.filter(f=>f!=='連動薄').length?'・'+esc(flags.filter(f=>f!=='連動薄').join('・')):''}</div>`;
+  const o=c.order; const ord=(o&&typeof o==='object')?`<div class='ord'>型（提示であり注文ではない）: (a) 前日終値 ${esc(fmtPrice(o.a))}円／(b) 半値押し ${esc(fmtPrice(o.b))}円・損切り ${o.sl&&typeof o.sl==='object'?`a ${esc(fmtPrice(o.sl.a))}／b ${esc(fmtPrice(o.sl.b))}`:esc(fmtPrice(o.sl))}円・${esc(o.exit||'崩れ出口')}</div>`:'';
+  return `<div class='acard'>${head}${l1}${l2}${l3}${ord}</div>`;
+}
+function renderAlphaScan(d){
+  const a=ALPHA_TODAY; const sr=SR_TODAY; const fl=FLOW_TODAY;
+  const note=`<div class='cpnote'>①-S8 群内アルファ（月〜土 19:50・土曜は広域枠と検証）が「群で絞り（A 群の段）・群内で選び（B α・下追随・勝ち週）・押し目で待つ（C 局面）」を毎晩 JSON に出す。この表では <b>群の段＝①-S8</b> を正本にし、<b>市場の局面＝①-S6 のレジーム</b>、<b>資金＝①-S7 の蓄積／分配</b> を同じ行に並べる（全体検証 A1）。テーマ群 T-AI（AI 特需・波×工程）・T-DM（内需・業態）は 8 群と並ぶ別の層。すべて機械判定の記録と型の提示であり、売買の指示・推奨ではない。</div>`;
+  if(!a) return note+`<div class='empty'>group_alpha_today.json が読めません（①-S8 未実行、または取得失敗）。</div>`;
+  const m=a.meta||{}; const G=a.groups||{};
+  const fresh=scanFreshChip('🎯①-S8',{base_day:m.base_day,generated_at:m.generated_at,version:m.version},null,(m.mode==='weekly'?'週次':'日次')+(m.mode_reason?'・'+m.mode_reason:''))+scanFreshChip('🧭①-S6',sr?{base_day:sr.base_day,version:sr.version}:null,null,null)+scanFreshChip('🌊①-S7',fl?{base_day:fl.base_day,version:fl.version}:null,null,null);
+  const rg=sr&&sr.regime; const reg=`<div class='srreg'>市場の局面（①-S6 レジーム） <b>${esc(rg?rg.regime:'—')}</b>${rg?`（${esc(rg.status||'')}・${esc(rg.d||'')}）`:''}｜群の段（①-S8） 🟢蓄積 ${Object.keys(G).filter(k=>String(G[k].stage||'').indexOf('🟢')===0).length}・🔵上昇 ${Object.keys(G).filter(k=>String(G[k].stage||'').indexOf('🔵')===0).length}・適格 ${Object.keys(G).filter(k=>G[k].eligible===true).length}｜材料 sr_scan ${esc((m.inputs&&m.inputs.sr_scan)||'—')}・flow_scan ${esc((m.inputs&&m.inputs.flow_scan)||'—')}</div>`;
+  // --- A. 群の段 1 行表 ---
+  const srs=(sr&&sr.sectors)||{}; const fls=(fl&&fl.sectors)||{};
+  const cnt=(g)=>{ const cs=[].concat(g.candidates||[]); Object.values(g.subgroups||{}).forEach(s=>{ if(Array.isArray(s.candidates)) cs.push(...s.candidates); }); const o=cs.filter(c=>String(c.phase||'').indexOf('🟠')===0).length, gg=cs.filter(c=>String(c.phase||'').indexOf('🟢')===0).length; return {n:cs.length,o:o,g:gg,all:cs}; };
+  const row=(key,g,sub)=>{ const e=g.evidence||{}; const c=cnt(g); const s6=srs[key]||null; const f7=fls['sr:'+key]||null; const bot=s6&&s6.bottoming?s6.bottoming:null;
+    const acc=e.acc_share!=null?e.acc_share:(f7?f7.acc_share:null), dist=e.dist_share!=null?e.dist_share:(f7?f7.dist_share:null);
+    const a25=e.above25_pct, rw=e.rel_w!=null?e.rel_w:(e.etf_rel_w);
+    return `<tr class='alrow${sub?' sub':''}${g.eligible?' elig':''}'><td>${esc(g.label||key)}${g.n_members!=null?` <span class='meta'>${esc(g.n_members)}</span>`:''}</td><td>${astChip(g.stage,g.broken)}${g.stage_changed?" <span class='srdiv' title='前回 "+esc(g.prev_stage||'')+"'>変</span>":''}</td><td>${g.eligible===true?'✅':'—'}</td><td>${a25==null?'—':esc(num1(a25))+'%'}${e.etf_above25===true||e.idx_above25===true?' ✓':(e.etf_above25===false||e.idx_above25===false?' ✗':'')}</td><td>${aSign(rw,'')}</td><td>${acc==null?'—':esc(Math.round(acc))}/${dist==null?'—':esc(Math.round(dist))}${e.net_acc_med!=null?' <span class="meta">('+aSign(e.net_acc_med,'',0)+')</span>':''}</td><td>${s6?`${s6.regime_role?"<span class='role "+(s6.regime_role==='受け皿'?'uke':(s6.regime_role==='震源'?'shin':''))+"'>"+esc(s6.regime_role)+'</span>':'—'}${bot&&bot.count!=null?' 🪨'+esc(bot.count)+'/5':''}`:(sub?'':'—')}</td><td>${c.n?`${esc(c.n)}（🟠${esc(c.o)}・🟢${esc(c.g)}）`:'0'}${(g.external&&g.external.length)?' 外'+esc(g.external.length):''}</td></tr>`; };
+  let trs=''; SR_GORDER.forEach(k=>{ if(G[k]) trs+=row(k,G[k],false); });
+  ['t_ai','t_dm'].forEach(k=>{ const g=G[k]; if(!g) return; trs+=row(k,g,false); const subs=g.subgroups||{}; Object.keys(subs).forEach(sk=>{ const s=subs[sk]; trs+=row(k+':'+sk,Object.assign({},s,{label:'└ '+(s.label||sk),n_members:s.n}),true); }); });
+  const tbl=`<div class='cpsec'><h3>🧭 群の段 1 行表（①-S8 を正本・①-S6／①-S7 を横付け）</h3><div class='srwrap'><table class='srheat'><thead><tr><th>群</th><th>段（S8）</th><th>適格</th><th>25MA上</th><th>週相対</th><th>蓄積/分配%（S7）</th><th>役割・底入れ（S6）</th><th>候補</th></tr></thead><tbody>${trs}</tbody></table></div>
+  <div class='meta'>段: 🟢蓄積／🔵上昇／🟡分配／🔴下落／⚪中立（①-S8 A 段の機械判定・赤枠＝⚠崩れ）。適格＝🟢 か 🔵 で崩れなし（この群だけ B 段に進む）。25MA上＝群内で 25 日線より上の比率（✓/✗＝代替 ETF またはテーマ指数自身が 25 日線上か）。週相対＝群 ETF（テーマは自前指数）− TOPIX の 5 日・pt。蓄積/分配＝①-S7 の acc_share／dist_share（括弧は純蓄積の中央値）。役割・底入れ＝①-S6 の固定役割と底入れ 5 条件の count。テーマ群の「└」行は小群（T-AI は波×工程・T-DM は業態。小群指数の無い小さい小群は段が出ない）。</div></div>`;
+  // --- B. 候補カード ---
+  const items=[]; Object.keys(G).forEach(k=>{ const g=G[k]; const lab=g.label||k; (g.candidates||[]).forEach(c=>items.push({c:c,lab:lab})); Object.values(g.subgroups||{}).forEach(s=>(s.candidates||[]).forEach(c=>items.push({c:c,lab:lab+'・'+(s.label||'')}))); (g.external||[]).forEach(c=>{ if(!(g.candidates||[]).some(x=>x.code===c.code)) items.push({c:Object.assign({frame:'外部'},c),lab:lab,ext:true}); }); });
+  const ph=x=>String(x.c.phase||''); const rank=x=>ph(x).indexOf('🟢')===0?0:(ph(x).indexOf('🟠')===0?1:(ph(x).indexOf('⚪')===0?2:(ph(x).indexOf('❌')===0?3:4)));
+  items.sort((x,y)=>rank(x)-rank(y)||((y.c.alpha60_t!=null?y.c.alpha60_t:y.c.alpha60)||0)-((x.c.alpha60_t!=null?x.c.alpha60_t:x.c.alpha60)||0));
+  const act=items.filter(x=>rank(x)<=1), rest=items.filter(x=>rank(x)>1);
+  const cards=`<div class='cpsec'><h3>🎯 候補（🟢反転待ち → 🟠押し目進行中・α60 降順）${act.length}件</h3>${act.length?act.map(x=>alphaCard(x.c,x.lab)).join(''):`<div class='empty'>当夜の 🟢／🟠 なし${items.length?'（⚪未・❌崩れ・群が不適格の行は下の折りたたみ）':''}</div>`}
+  ${rest.length?`<details class='stgd'><summary>その他の候補行 ${rest.length}件（⚪未＝押していない／❌崩れ／—＝群が不適格になった日・外部枠の待機）</summary>${rest.map(x=>alphaCard(x.c,x.lab)).join('')}</details>`:''}
+  <div class='meta'>C 局面: ⚪未＝20 日高値から 3% 未満／🟠押し目進行中＝押し幅 3〜10%・25 日線×0.97 以上・出来高比 0.9 以下／🟢反転待ち＝🟠 の後に P押（前日安値割れ→当日高値抜け）か 10 日線回復／❌崩れ＝25 日線×0.97 割れ 2 日か押し幅 10% 超。🟢 の行だけ型（指値 (a) 前日終値・(b) 半値押し、損切り max(25 日線×0.97, 指値×0.94)、崩れ出口・最長 10 営業日）が付く。「外」＝土曜に広域枠（grades 1,151 銘柄）から選ばれた外部枠。テーマ群の α60 は対テーマ指数（対小群の値を併記）。</div></div>`;
+  // --- C. 段の推移（alpha_log） ---
+  const log=Array.isArray(a.alpha_log)?a.alpha_log.slice(-30):[]; let logHtml='';
+  if(log.length){ const em=s=>{ const t=String(s||''); return t?t.slice(0,2).replace(/[^\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{26AA}\u{26AB}]/gu,''):'·'; };
+    const keys=SR_GORDER.filter(k=>G[k]).concat(['t_ai','t_dm'].filter(k=>G[k]));
+    const rows=keys.map(k=>`<tr><td>${esc((G[k]&&G[k].label)||k)}</td><td>${log.map(x=>{ const gs=(x.groups&&x.groups[k])||{}; return `<span title='${esc(x.base_day)} ${esc(gs.stage||'—')}${gs.eligible?' 適格':''}${gs.n_cand?' 候補'+esc(gs.n_cand):''}'>${esc(em(gs.stage)||'·')}</span>`; }).join('')}</td></tr>`).join('');
+    logHtml=`<div class='cpsec'><h3>📈 段の推移（直近 ${log.length} 営業日・${esc(log[0].base_day)}〜${esc(log[log.length-1].base_day)}）</h3><div class='srwrap'><table class='srheat alog'><tbody>${rows}</tbody></table></div><div class='meta'>左が古く右が今夜。印に触れると日付・段・候補数。</div></div>`; }
+  // --- D. 取得と検証メモ ---
+  const f=m.fetch||{}; const f1=f.frame1||{}; const f2=f.frame2||null;
+  const fetchHtml=`<div class='cpsec'><h3>🧾 取得（①-S8 自己申告）</h3><div class='meta'>枠 1 ${esc(f1.bars_ok!=null?f1.bars_ok:'—')}/${esc(f1.targets!=null?f1.targets:'—')} 銘柄（群に写せない ${esc(f1.unmapped!=null?f1.unmapped:'—')}）${f.theme?`・テーマ構成 ${esc(f.theme.bars_ok)}/${esc(f.theme.n)}`:''}${f2?`・枠 2 ${esc(f2.bars_ok)}/${esc(f2.targets)}（足切り: 代金 ${esc((f2.cut_by||{}).turnover)}・r² ${esc((f2.cut_by||{}).r2)}・跳ね ${esc((f2.cut_by||{}).jump5)}）`:''}・429 ${esc(f.r429!=null?f.r429:'—')} 回・打ち切り ${esc(f.cut_n!=null?f.cut_n:'—')}・引き継ぎ ${esc(f.carried!=null?f.carried:'—')}${(f.carried_2days&&f.carried_2days.length)?" <span class='srdiv'>⚠2 日未取得 "+esc(f.carried_2days.join('・'))+'</span>':''}・所要 ${f.elapsed_sec!=null?esc(Math.round(f.elapsed_sec/60))+' 分':'—'}${(f.fail&&f.fail.length)?'・取得失敗 '+esc(f.fail.map(x=>Array.isArray(x)?x[0]:x).join('・')):''}</div>
+  <div class='meta'>検証（group_alpha_study.json・土曜更新）はボードに載せず、PR 本文とメンターの読みで扱う。</div></div>`;
+  return note+fresh+reg+tbl+cards+logHtml+fetchHtml;
+}
+
 // ===== D24: 🧬アンソロ タブ（①-S5 アンソロスキャン・期間限定）。内需タブと同じ部品＋イベント計 =====
 const AN_ORDER=['l1_beta','l2_partner','l3_direct'];
 function renderAnEvent(a){
@@ -2763,6 +2826,8 @@ function renderLegend(){
     ${tr.map(row).join('')}
     <h3>💴 配当・🎁優待・📆権利対象（D8）</h3>
     <div class='note'>💴チップ＝①-8 v1.38 が kabutan の既読ページから読んだ予想配当（年間または中間／期末）と、minkabu の優待ページで確かめた優待の有無・優待権利月（grades.json の fy/rm/dvi/dvf/dva/yt/ym）。未取得の銘柄には出ない（初回は保有・PASS から順に埋まる）。<br>📆権利対象チップ＝今日〜次の営業日に権利付き最終日／権利落ち日があり、かつその月がこの銘柄の権利月（配当または優待）に含まれるときだけ出る。「現在値→落ち後目安（−x円・−y%）」は該当する配当を現在値から引いたもので、公表値からの計算（推定ではない）。優待分は含まないので、🎁付きの銘柄は目安より大きく落ちうる。「直近5日 ±z%」は権利取り前に上がってきた幅（pool_bars の直近5本）で、落ち後に剥落しうる分の目安。SL との比較は出さない（stop の反映は実弾ボード側の運用に依存するため）。権利月が未取得の銘柄は「📆権利月不明」。権利月が違う銘柄には何も出ない（＝今回の権利落ちの影響は限定的）。</div>
+    <h3>🎯 群内アルファ タブ（D38）</h3>
+    <div class='note'>①-S8 群内アルファ（group_alpha_today.json）を直接読む新タブ。上段「群の段 1 行表」は 群の段＝①-S8 の A 段を正本にし、同じ行に 市場の局面（①-S6 レジーム・役割・底入れ count）と 資金（①-S7 の蓄積／分配シェア）を横付け（全体検証 A1: 3 つの判定を読む側が頭で足さずに済むように）。テーマ群 T-AI／T-DM と小群は「└」行。中段は候補カード（🟢反転待ち → 🟠押し目進行中、α60・下追随・勝ち週・需給・業績・押し幅、🟢 には型）。下段は段の推移（alpha_log 30 日）と取得の自己申告。master.json の candidates には書かれていない（①-8 の枝と混ぜない）。表示のみで判定・順位は変えない。</div>
     <h3>🧬 ちょる子反転の系統タグ（D37）</h3>
     <div class='note'>ちょる子反転の提案カードにだけ付く。A 内需連続＝連続抽出 2 日以上 × ④内需ディフェンシブ、B 減速連続＝連続 2 日以上 × 業績 ⚠減速、X 除外候補＝初回抽出 ×（🔻悪化・③金融・構造線（損切り幅）−3% 以内 のいずれか）。11/28 の系統分解（ラグ研究 v1.3・ちょる子反転 604 件）で A・B は勝率 4 割台・平均 R 正、X は勝率 1 割未満だった組み合わせ。n=36〜37 の候補止まりで、①-14 v1.4 の期間分割と崩れ出口の検証を通るまで PASS 条件・順位は変えない。群は sector_group_map.json、業績は提案の業績グレード、構造線は提案の entry_price と sl_price から。材料が無い銘柄には付かない。</div>
     <h3>⏱ 連続抽出（D36）</h3>
@@ -3028,6 +3093,7 @@ function render(d){
   try{ document.getElementById('panel-dm').innerHTML=renderDmScan(d); }catch(e){ document.getElementById('panel-dm').innerHTML=`<div class='empty'>🏠内需タブの描画エラー: ${esc((e&&e.message)||e)}</div>`; }
   try{ document.getElementById('panel-an').innerHTML=renderAnScan(d); }catch(e){ document.getElementById('panel-an').innerHTML=`<div class='empty'>🧬アンソロタブの描画エラー: ${esc((e&&e.message)||e)}</div>`; }
   try{ document.getElementById('panel-sr').innerHTML=renderSrScan(d); }catch(e){ document.getElementById('panel-sr').innerHTML=`<div class='empty'>🧭SRタブの描画エラー: ${esc((e&&e.message)||e)}</div>`; }
+  try{ document.getElementById('panel-alpha').innerHTML=renderAlphaScan(d); }catch(e){ document.getElementById('panel-alpha').innerHTML=`<div class='empty'>🎯群内αタブの描画エラー: ${esc((e&&e.message)||e)}</div>`; }
   try{ document.getElementById('panel-sig').innerHTML=renderSigStats(d); }catch(e){ document.getElementById('panel-sig').innerHTML=`<div class='empty'>📈打率タブの描画エラー: ${esc((e&&e.message)||e)}</div>`; }
 
   // ===== タブ③: 📋5手法銘柄（既存「手法別ボード」を移設・ロジック不変） =====
@@ -3101,8 +3167,9 @@ Promise.all([
   fetch(NGT_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch(SR_TODAY_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch(FLOW_TODAY_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
-  fetch(SECTOR_GROUP_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([d,bars,g,ai,dm,an,sg,ngt,sr,fl,sgm])=>{ FLOW_TODAY=(fl&&typeof fl==='object'&&Array.isArray(fl.status))?fl:null; SECTOR_GROUP=(sgm&&sgm.map)?sgm:null; NGT=(ngt&&typeof ngt==='object')?ngt:null; SR_TODAY=(sr&&typeof sr==='object'&&Array.isArray(sr.status))?sr:null; BARS=bars||{}; GRADES=(g&&g.stocks)||{}; SPM=(g&&g.spm)||{}; GRADES_DAY=(g&&g.day)||null; IXMETA=(g&&g.ixmeta)||null; AI_TODAY=(ai&&typeof ai==='object')?ai:null; DM_TODAY=(dm&&typeof dm==='object')?dm:null; AN_TODAY=(an&&typeof an==='object')?an:null; SIG_STATS=(sg&&typeof sg==='object')?sg:null; render(d); })
+  fetch(SECTOR_GROUP_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch(ALPHA_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([d,bars,g,ai,dm,an,sg,ngt,sr,fl,sgm,al])=>{ ALPHA_TODAY=(al&&typeof al==='object'&&al.groups)?al:null; FLOW_TODAY=(fl&&typeof fl==='object'&&Array.isArray(fl.status))?fl:null; SECTOR_GROUP=(sgm&&sgm.map)?sgm:null; NGT=(ngt&&typeof ngt==='object')?ngt:null; SR_TODAY=(sr&&typeof sr==='object'&&Array.isArray(sr.status))?sr:null; BARS=bars||{}; GRADES=(g&&g.stocks)||{}; SPM=(g&&g.spm)||{}; GRADES_DAY=(g&&g.day)||null; IXMETA=(g&&g.ixmeta)||null; AI_TODAY=(ai&&typeof ai==='object')?ai:null; DM_TODAY=(dm&&typeof dm==='object')?dm:null; AN_TODAY=(an&&typeof an==='object')?an:null; SIG_STATS=(sg&&typeof sg==='object')?sg:null; render(d); })
 .catch(e=>{document.getElementById('src').innerHTML="<span class='snap'>● 取得失敗</span> master.json の取得または描画に失敗しました。再読み込みしてください。("+esc((e&&e.stack)||e).slice(0,400)+")";});
 </script>
 </body></html>

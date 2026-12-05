@@ -50,6 +50,7 @@ POLICY = {
 # 2026-10-19: earnings_calendar.json（①-8 v1.43 の派生ファイル・次回決算日と過去の発表日。初回実測 86KB・889 銘柄）を night-gate の許可ファイルに追加。上限 300KB。
 # 2026-10-20: R-C 決算反応統計（接頭辞 earn-stats・週次）が書く earnings_stats.json を追加。master.json は書かない（max_lines=0）。上限 300KB。
 # 2026-10-21: R-B 決算 KPI 取込（接頭辞 kpi-company・火〜土 06:00）が書く kpi_series.json を追加。master.json は書かない。上限 1MB。
+# 2026-12-05: ①-S7 v1.2.1: watch_paste.json はメンターの監視銘柄の受け箱（Kohshi がメンテナンス PR で書く・ルーティンは読むだけ・保有数量や損益は書かない）。
 # 2026-12-05: ①-S7 v1.2 テーマ系ユニバース（th:）: theme_universe_paste.json は Kohshi の受け箱（読むだけ）。flow_theme_study.json（兆候 T1〜T4・S1〜S3 の過去 1 年再現・≤2MB）を flow-scan の許可ファイルに追加。flow_scan_today.json の上限 400KB → 600KB（+52 銘柄・th: 集計・flow_log の広がり）。
 # 2026-11-24: ①-S7 フロースキャン（需給の痕跡）: flow_scan_today.json のみを書く（master.json は触らない）。flow_weekly_paste.json は Kohshi の受け箱（メンテナンス PR で全置換・ルーティンは読むだけ）
 # 2026-11-19: night_gate_today.json 300KB→400KB（実測 227KB・v1.48 の recent_pass 543 行に v1.49 の常駐観測 82 行が加わる）

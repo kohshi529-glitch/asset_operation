@@ -33,7 +33,7 @@ POLICY = {
   "sr-scan":      dict(files=["master.json","sr_scan_today.json"], keys={"candidates","sr_scan","pipeline"}, cand={"sr_momentum","sr_reversal"}, runs={"sr_scan"}, max_lines=2000),
   "flow-scan":    dict(files=["flow_scan_today.json","flow_theme_study.json"], keys=set(), cand=set(), runs=set(), max_lines=0),
   "signal-log":   dict(files=["master.json","signal_stats.json","signal_log/*.json"], keys={"pipeline"}, cand=set(), runs={"signal_log"}, max_lines=50),
-  "morning ⑤":    dict(files=["master.json","market_today.json","sr_log.json"], keys={"market","pipeline"}, cand=set(), runs={"morning_compass"}, max_lines=500),
+  "morning ⑤":    dict(files=["master.json","market_today.json","sr_log.json"], keys={"market","pipeline"}, cand=set(), runs={"morning_compass"}, max_lines=700),
   "eval":         dict(files=["master.json"], keys={"gyoseki_cache","valuation_cache","night_gate","pipeline"}, cand=set(), runs={"gyoseki_update"}, max_lines=40000),
   "ipo":          dict(files=["master.json","ipo_path.json"], keys={"ipo","catalyst_schedule","pipeline"}, cand=set(), runs={"ipo"}, max_lines=1000),
   "surge-log":    dict(files=["surge_log.json"], keys=set(), cand=set(), runs=set(), max_lines=0),
@@ -55,6 +55,7 @@ POLICY = {
 # 2026-12-05: ①-11 v3.7（崩れ出口の並記 kz・kz5 を closed/open の各玉に追加・実測 3.7MB → 約 4.1MB）に合わせ gate_track.json の上限 4MB → 6MB。
 # 2026-12-05: ①-S7 v1.2.1: watch_paste.json はメンターの監視銘柄の受け箱（Kohshi がメンテナンス PR で書く・ルーティンは読むだけ・保有数量や損益は書かない）。
 # 2026-12-05: ①-S7 v1.2 テーマ系ユニバース（th:）: theme_universe_paste.json は Kohshi の受け箱（読むだけ）。flow_theme_study.json（兆候 T1〜T4・S1〜S3 の過去 1 年再現・≤2MB）を flow-scan の許可ファイルに追加。flow_scan_today.json の上限 400KB → 600KB（+52 銘柄・th: 集計・flow_log の広がり）。
+# 2026-12-10: morning ⑤ の master.json 変更行数の上限 500 → 700（sr 付きの履歴行で 1 朝 470〜520 行に伸び、12/10 に 519 行で停止。全体再整形の検出（約 10 万行）は維持）。
 # 2026-11-24: ①-S7 フロースキャン（需給の痕跡）: flow_scan_today.json のみを書く（master.json は触らない）。flow_weekly_paste.json は Kohshi の受け箱（メンテナンス PR で全置換・ルーティンは読むだけ）
 # 2026-11-19: night_gate_today.json 300KB→400KB（実測 227KB・v1.48 の recent_pass 543 行に v1.49 の常駐観測 82 行が加わる）
 # 2026-11-19: grades.json 上限 700KB→850KB（実測 663KB・1,125 銘柄。①-9 v5.6.2 で SR 群ユニバース 41 銘柄が母集団に加わる＋①-8 の gyf/trp 列。①-8 側の V13(d) 650KB は次版で 800KB に）

@@ -8706,73 +8706,74 @@
     ],
     "an_momentum": [],
     "an_reversal": [],
-    "sr_momentum": [],
-    "sr_reversal": [
+    "sr_momentum": [
       {
-        "code": "9020",
-        "name": "東日本旅客鉄道",
-        "branch": "sr_reversal",
+        "code": "8309",
+        "name": "三井住友トラストグループ",
+        "branch": "sr_momentum",
         "branch_type": "method",
         "score": 4,
         "signals": [
-          "R1"
-        ],
-        "sector": "g4",
-        "sector_label": "④内需ディフェンシブ",
-        "proc": null,
-        "wave": null,
-        "close": 3926.0,
-        "dev25": -1.7,
-        "dev75": 7.12,
-        "vol_ratio20": 0.79,
-        "rsi14": 42.5,
-        "pos52w": 70.56,
-        "ret5_pct": -0.36,
-        "ret20_pct": -0.46,
-        "perfect_order": true,
-        "scored_at": "2026-12-09T19:10:41+09:00",
-        "source": "sr_scan_v1.0",
-        "stage": "🥩底練り",
-        "stage_since": "2026-12-08",
-        "sleep_days": 6,
-        "rs20": 0.75,
-        "hist_tag": null,
-        "group": "g4",
-        "gy": "✅順調",
-        "val": "🔴過熱"
-      },
-      {
-        "code": "8766",
-        "name": "東京海上ホールディングス",
-        "branch": "sr_reversal",
-        "branch_type": "method",
-        "score": 4,
-        "signals": [
-          "R1"
+          "M2"
         ],
         "sector": "g3",
         "sector_label": "③金融",
         "proc": null,
         "wave": null,
-        "close": 589.3,
-        "dev25": -0.29,
-        "dev75": 6.81,
-        "vol_ratio20": 0.74,
-        "rsi14": 53.5,
-        "pos52w": 89.07,
-        "ret5_pct": -1.42,
-        "ret20_pct": 0.86,
-        "perfect_order": true,
-        "scored_at": "2026-12-09T19:10:41+09:00",
+        "close": 1716.0,
+        "dev25": 1.83,
+        "dev75": 0.22,
+        "vol_ratio20": 1.34,
+        "rsi14": 50.0,
+        "pos52w": 83.87,
+        "ret5_pct": -1.49,
+        "ret20_pct": 1.51,
+        "perfect_order": false,
+        "scored_at": "2026-12-10T19:10:45+09:00",
         "source": "sr_scan_v1.0",
-        "stage": "🕸閑散",
-        "stage_since": "2026-12-09",
-        "sleep_days": 3,
-        "rs20": 2.06,
+        "stage": "🥩底練り",
+        "stage_since": "2026-11-24",
+        "sleep_days": 17,
+        "rs20": 1.65,
         "hist_tag": null,
         "group": "g3",
         "gy": "取得不可",
-        "val": "⚪妥当"
+        "val": "🔴過熱"
+      }
+    ],
+    "sr_reversal": [
+      {
+        "code": "5401",
+        "name": "日本製鉄",
+        "branch": "sr_reversal",
+        "branch_type": "method",
+        "score": 4,
+        "signals": [
+          "R1"
+        ],
+        "sector": "g7",
+        "sector_label": "⑦素材・エネルギー",
+        "proc": null,
+        "wave": null,
+        "close": 684.2,
+        "dev25": -0.42,
+        "dev75": 1.56,
+        "vol_ratio20": 0.53,
+        "rsi14": 48.3,
+        "pos52w": 81.76,
+        "ret5_pct": -1.37,
+        "ret20_pct": -1.92,
+        "perfect_order": true,
+        "scored_at": "2026-12-10T19:10:45+09:00",
+        "source": "sr_scan_v1.0",
+        "stage": "🍖熟成中",
+        "stage_since": "2026-12-10",
+        "sleep_days": 53,
+        "rs20": -1.78,
+        "hist_tag": null,
+        "group": "g7",
+        "gy": "🔥絶好調",
+        "val": "🟢値頃"
       },
       {
         "code": "7203",
@@ -8787,25 +8788,58 @@
         "sector_label": "⑥外需シクリカル",
         "proc": null,
         "wave": null,
-        "close": 3368.0,
-        "dev25": -0.85,
-        "dev75": 6.77,
-        "vol_ratio20": 0.72,
-        "rsi14": 47.7,
-        "pos52w": 51.9,
-        "ret5_pct": -1.2,
-        "ret20_pct": -1.35,
+        "close": 3373.0,
+        "dev25": -1.1,
+        "dev75": 6.74,
+        "vol_ratio20": 0.68,
+        "rsi14": 49.5,
+        "pos52w": 52.28,
+        "ret5_pct": -2.15,
+        "ret20_pct": -1.8,
         "perfect_order": true,
-        "scored_at": "2026-12-09T19:10:41+09:00",
+        "scored_at": "2026-12-10T19:10:45+09:00",
         "source": "sr_scan_v1.0",
         "stage": "🕸閑散",
         "stage_since": "2026-12-08",
-        "sleep_days": 2,
-        "rs20": -0.14,
+        "sleep_days": 3,
+        "rs20": -1.66,
         "hist_tag": null,
         "group": "g6",
         "gy": "✅順調",
         "val": "🟡やや割高"
+      },
+      {
+        "code": "7267",
+        "name": "本田技研工業",
+        "branch": "sr_reversal",
+        "branch_type": "method",
+        "score": 4,
+        "signals": [
+          "R1"
+        ],
+        "sector": "g6",
+        "sector_label": "⑥外需シクリカル",
+        "proc": null,
+        "wave": null,
+        "close": 1824.5,
+        "dev25": 0.33,
+        "dev75": 3.95,
+        "vol_ratio20": 0.76,
+        "rsi14": 56.5,
+        "pos52w": 82.78,
+        "ret5_pct": 0.19,
+        "ret20_pct": 3.14,
+        "perfect_order": true,
+        "scored_at": "2026-12-10T19:10:45+09:00",
+        "source": "sr_scan_v1.0",
+        "stage": "🍽食べ時",
+        "stage_since": "2026-11-30",
+        "sleep_days": 22,
+        "rs20": 3.28,
+        "hist_tag": null,
+        "group": "g6",
+        "gy": "🔥絶好調",
+        "val": "⚪妥当"
       },
       {
         "code": "9843",
@@ -8820,58 +8854,58 @@
         "sector_label": "④内需ディフェンシブ",
         "proc": null,
         "wave": null,
-        "close": 3491.0,
-        "dev25": -2.21,
-        "dev75": 5.75,
-        "vol_ratio20": 0.61,
-        "rsi14": 41.0,
-        "pos52w": 81.72,
-        "ret5_pct": -6.05,
-        "ret20_pct": 2.53,
+        "close": 3588.0,
+        "dev25": 0.29,
+        "dev75": 8.39,
+        "vol_ratio20": 0.74,
+        "rsi14": 42.6,
+        "pos52w": 87.94,
+        "ret5_pct": -2.34,
+        "ret20_pct": 4.97,
         "perfect_order": true,
-        "scored_at": "2026-12-09T19:10:41+09:00",
+        "scored_at": "2026-12-10T19:10:45+09:00",
         "source": "sr_scan_v1.0",
-        "stage": "🕸閑散",
-        "stage_since": "2026-12-08",
-        "sleep_days": 3,
-        "rs20": 3.73,
+        "stage": "🍽食べ時",
+        "stage_since": "2026-12-10",
+        "sleep_days": 4,
+        "rs20": 5.11,
         "hist_tag": null,
         "group": "g4",
         "gy": "➖横ばい",
         "val": "🔴過熱"
       },
       {
-        "code": "5401",
-        "name": "日本製鉄",
+        "code": "9983",
+        "name": "ファーストリテイリング",
         "branch": "sr_reversal",
         "branch_type": "method",
         "score": 4,
         "signals": [
           "R1"
         ],
-        "sector": "g7",
-        "sector_label": "⑦素材・エネルギー",
+        "sector": "g4",
+        "sector_label": "④内需ディフェンシブ",
         "proc": null,
         "wave": null,
-        "close": 688.2,
-        "dev25": 0.3,
-        "dev75": 2.16,
-        "vol_ratio20": 0.55,
-        "rsi14": 48.9,
-        "pos52w": 83.88,
-        "ret5_pct": -0.84,
-        "ret20_pct": 0.04,
+        "close": 79840.0,
+        "dev25": -2.7,
+        "dev75": 6.05,
+        "vol_ratio20": 0.78,
+        "rsi14": 39.9,
+        "pos52w": 73.42,
+        "ret5_pct": 1.06,
+        "ret20_pct": -0.8,
         "perfect_order": true,
-        "scored_at": "2026-12-09T19:10:41+09:00",
+        "scored_at": "2026-12-10T19:10:45+09:00",
         "source": "sr_scan_v1.0",
-        "stage": "🍽食べ時",
-        "stage_since": "2026-11-25",
-        "sleep_days": 52,
-        "rs20": 1.25,
+        "stage": "🥩底練り",
+        "stage_since": "2026-12-09",
+        "sleep_days": 6,
+        "rs20": -0.65,
         "hist_tag": null,
-        "group": "g7",
-        "gy": "🔥絶好調",
-        "val": "🟢値頃"
+        "group": "g4",
+        "gy": "✅順調",
+        "val": "🔴過熱"
       }
     ]
   },
@@ -9912,15 +9946,15 @@
         "version": "v1.2"
       },
       "sr_scan": {
-        "run_at": "2026-12-09T19:10:41+09:00",
-        "base_day": "2026-12-09",
+        "run_at": "2026-12-10T19:10:45+09:00",
+        "base_day": "2026-12-10",
         "status": "done",
-        "n_m": 0,
+        "n_m": 1,
         "n_r": 5,
         "universe_n": 82,
         "fetched_n": 82,
         "skipped_n": 0,
-        "n_transition": 8,
+        "n_transition": 12,
         "n_ripen": 0,
         "version": "v1.0",
         "skipped": {}
@@ -262346,20 +262380,20 @@
     "universe_n": 82,
     "fetched_n": 82,
     "skipped_n": 0,
-    "base_day": "2026-12-09",
+    "base_day": "2026-12-10",
     "rotation": {
-      "base_day": "2026-12-09",
-      "regime": "混在",
+      "base_day": "2026-12-10",
+      "regime": "R-A",
       "regime_status": "暫定",
-      "leader_g": "g2",
-      "laggard_g": "g3",
+      "leader_g": "g4",
+      "laggard_g": "g1",
       "leader_changed": true,
-      "bench_1306_ret5": -1.29,
-      "bench_1306_ret20": -0.95,
-      "bench_1306_ret60": -3.69,
-      "bench_2516_ret5": -1.59,
-      "bench_2516_ret20": -9.65,
-      "bench_2516_ret60": -13.69,
+      "bench_1306_ret5": -2.15,
+      "bench_1306_ret20": -0.99,
+      "bench_1306_ret60": -2.75,
+      "bench_2516_ret5": -3.66,
+      "bench_2516_ret20": -8.18,
+      "bench_2516_ret60": -11.08,
       "bottoming_candidates": [],
       "div_flags": []
     },
@@ -262372,10 +262406,10 @@
           "1623"
         ],
         "n": 10,
-        "above25_pct": 60.0,
+        "above25_pct": 70.0,
         "above75_pct": 0.0,
-        "median_dev25": 0.3,
-        "median_ret20": -1.64,
+        "median_dev25": 1.78,
+        "median_ret20": -6.21,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": false,
@@ -262383,23 +262417,23 @@
           "🍽": 0,
           "🔥": 0,
           "🍖": 0,
-          "🥩": 0,
-          "🗑": 10,
+          "🥩": 1,
+          "🗑": 9,
           "🕸": 0,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": -3.28,
-          "m1": -0.69,
-          "m3": -18.34
+          "w": -5.91,
+          "m1": -5.22,
+          "m3": -17.99
         },
         "etf_rel": {
-          "w": 0.19,
-          "m1": -3.39,
-          "m3": -15.69
+          "w": -2.86,
+          "m1": -4.39,
+          "m3": -17.82
         },
-        "divergence": 2.7,
+        "divergence": -0.83,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
@@ -262414,7 +262448,7 @@
           "candidate": false,
           "reason": "悪材料日 1 日"
         },
-        "regime_role": "中立"
+        "regime_role": "震源"
       },
       "g2": {
         "label": "②ソフト・情報通信",
@@ -262423,10 +262457,10 @@
           "1626"
         ],
         "n": 10,
-        "above25_pct": 60.0,
+        "above25_pct": 70.0,
         "above75_pct": 50.0,
-        "median_dev25": 1.1,
-        "median_ret20": 2.28,
+        "median_dev25": 2.21,
+        "median_ret20": 2.31,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
@@ -262441,24 +262475,24 @@
           "❔": 0
         },
         "rel_topix": {
-          "w": 5.67,
-          "m1": 3.23,
-          "m3": 5.28
+          "w": 3.39,
+          "m1": 3.3,
+          "m3": 4.25
         },
         "etf_rel": {
-          "w": 2.82,
-          "m1": 1.51,
-          "m3": 2.25
+          "w": 4.95,
+          "m1": 3.1,
+          "m3": 3.52
         },
-        "divergence": 1.72,
+        "divergence": 0.2,
         "div_flag": false,
         "etf_above25": true,
         "bottoming": {
-          "count": 2,
+          "count": 1,
           "hits": [
-            true,
             false,
             true,
+            false,
             false,
             false
           ],
@@ -262475,34 +262509,34 @@
           "1632"
         ],
         "n": 10,
-        "above25_pct": 0.0,
-        "above75_pct": 10.0,
-        "median_dev25": -2.1,
-        "median_ret20": -2.91,
-        "signals_m": 0,
-        "signals_r": 1,
+        "above25_pct": 10.0,
+        "above75_pct": 20.0,
+        "median_dev25": -1.54,
+        "median_ret20": -4.63,
+        "signals_m": 1,
+        "signals_r": 0,
         "wave_on": false,
         "stage_counts": {
           "🍽": 0,
           "🔥": 0,
           "🍖": 1,
-          "🥩": 7,
-          "🗑": 0,
-          "🕸": 2,
+          "🥩": 6,
+          "🗑": 2,
+          "🕸": 1,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": -3.0,
-          "m1": -1.96,
-          "m3": -6.93
+          "w": -2.54,
+          "m1": -3.63,
+          "m3": -5.77
         },
         "etf_rel": {
-          "w": -2.08,
-          "m1": -3.08,
-          "m3": -2.29
+          "w": -1.49,
+          "m1": -3.85,
+          "m3": -1.09
         },
-        "divergence": 1.12,
+        "divergence": 0.22,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
@@ -262517,7 +262551,7 @@
           "candidate": false,
           "reason": "悪材料日 1 日"
         },
-        "regime_role": "中立"
+        "regime_role": "受け皿"
       },
       "g4": {
         "label": "④内需ディフェンシブ",
@@ -262530,34 +262564,34 @@
           "1628"
         ],
         "n": 12,
-        "above25_pct": 58.3,
-        "above75_pct": 66.7,
-        "median_dev25": 0.83,
-        "median_ret20": 1.75,
+        "above25_pct": 66.67,
+        "above75_pct": 66.67,
+        "median_dev25": 1.13,
+        "median_ret20": 3.48,
         "signals_m": 0,
         "signals_r": 2,
         "wave_on": true,
         "stage_counts": {
-          "🍽": 3,
+          "🍽": 4,
           "🔥": 0,
           "🍖": 0,
-          "🥩": 5,
+          "🥩": 6,
           "🗑": 2,
-          "🕸": 2,
+          "🕸": 0,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": 0.91,
-          "m1": 2.7,
-          "m3": 12.41
+          "w": 0.96,
+          "m1": 4.47,
+          "m3": 13.28
         },
         "etf_rel": {
-          "w": 0.55,
-          "m1": 3.77,
-          "m3": 8.73
+          "w": 1.3,
+          "m1": 4.07,
+          "m3": 8.58
         },
-        "divergence": -1.07,
+        "divergence": 0.4,
         "div_flag": false,
         "etf_above25": true,
         "bottoming": {
@@ -262572,7 +262606,7 @@
           "candidate": false,
           "reason": "悪材料日 1 日"
         },
-        "regime_role": "中立"
+        "regime_role": "受け皿"
       },
       "g5": {
         "label": "⑤内需シクリカル",
@@ -262582,13 +262616,13 @@
           "1633"
         ],
         "n": 10,
-        "above25_pct": 30.0,
-        "above75_pct": 60.0,
-        "median_dev25": -0.78,
-        "median_ret20": -0.99,
+        "above25_pct": 60.0,
+        "above75_pct": 70.0,
+        "median_dev25": 0.84,
+        "median_ret20": 1.34,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": false,
+        "wave_on": true,
         "stage_counts": {
           "🍽": 1,
           "🔥": 0,
@@ -262600,16 +262634,16 @@
           "❔": 0
         },
         "rel_topix": {
-          "w": 1.05,
-          "m1": -0.04,
-          "m3": 5.28
+          "w": 1.81,
+          "m1": 2.33,
+          "m3": 3.75
         },
         "etf_rel": {
-          "w": 0.56,
-          "m1": 0.33,
-          "m3": 2.63
+          "w": 1.24,
+          "m1": 1.77,
+          "m3": 3.35
         },
-        "divergence": -0.37,
+        "divergence": 0.56,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
@@ -262635,40 +262669,40 @@
           "1629"
         ],
         "n": 12,
-        "above25_pct": 66.7,
+        "above25_pct": 75.0,
         "above75_pct": 50.0,
-        "median_dev25": 1.08,
-        "median_ret20": -1.21,
+        "median_dev25": 1.63,
+        "median_ret20": -0.68,
         "signals_m": 0,
-        "signals_r": 1,
+        "signals_r": 2,
         "wave_on": false,
         "stage_counts": {
           "🍽": 3,
           "🔥": 1,
           "🍖": 0,
-          "🥩": 4,
+          "🥩": 5,
           "🗑": 2,
-          "🕸": 2,
+          "🕸": 1,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": 0.38,
-          "m1": -0.26,
-          "m3": 3.23
+          "w": 0.25,
+          "m1": 0.31,
+          "m3": 1.74
         },
         "etf_rel": {
-          "w": 0.72,
-          "m1": -1.4,
-          "m3": 2.61
+          "w": 0.29,
+          "m1": -0.87,
+          "m3": 1.55
         },
-        "divergence": 1.14,
+        "divergence": 1.18,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
-          "count": 1,
+          "count": 0,
           "hits": [
-            true,
+            false,
             false,
             false,
             false,
@@ -262689,32 +262723,32 @@
         "n": 10,
         "above25_pct": 50.0,
         "above75_pct": 20.0,
-        "median_dev25": -0.21,
-        "median_ret20": -2.38,
+        "median_dev25": 0.1,
+        "median_ret20": -3.09,
         "signals_m": 0,
         "signals_r": 1,
         "wave_on": false,
         "stage_counts": {
-          "🍽": 1,
+          "🍽": 0,
           "🔥": 0,
-          "🍖": 0,
-          "🥩": 5,
+          "🍖": 1,
+          "🥩": 6,
           "🗑": 3,
-          "🕸": 1,
+          "🕸": 0,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": -1.23,
-          "m1": -1.43,
-          "m3": -8.28
+          "w": -2.76,
+          "m1": -2.1,
+          "m3": -11.74
         },
         "etf_rel": {
-          "w": -1.25,
-          "m1": -0.3,
-          "m3": -1.42
+          "w": -0.96,
+          "m1": 0.17,
+          "m3": -2.75
         },
-        "divergence": -1.13,
+        "divergence": -2.27,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
@@ -262739,34 +262773,34 @@
           "1343"
         ],
         "n": 8,
-        "above25_pct": 25.0,
+        "above25_pct": 50.0,
         "above75_pct": 50.0,
-        "median_dev25": -1.37,
-        "median_ret20": -2.42,
+        "median_dev25": 0.18,
+        "median_ret20": 0.42,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": false,
+        "wave_on": true,
         "stage_counts": {
-          "🍽": 0,
+          "🍽": 2,
           "🔥": 0,
-          "🍖": 0,
-          "🥩": 4,
+          "🍖": 1,
+          "🥩": 2,
           "🗑": 1,
-          "🕸": 3,
+          "🕸": 2,
           "🐄": 0,
           "❔": 0
         },
         "rel_topix": {
-          "w": 2.14,
-          "m1": -1.47,
-          "m3": 1.49
+          "w": 3.19,
+          "m1": 1.41,
+          "m3": -1.19
         },
         "etf_rel": {
-          "w": 1.08,
-          "m1": 1.0,
-          "m3": 0.19
+          "w": 1.68,
+          "m1": 1.36,
+          "m3": -0.55
         },
-        "divergence": -2.47,
+        "divergence": 0.05,
         "div_flag": false,
         "etf_above25": false,
         "bottoming": {
@@ -262781,7 +262815,7 @@
           "candidate": false,
           "reason": "悪材料日 1 日"
         },
-        "regime_role": "中立"
+        "regime_role": "受け皿"
       }
     },
     "log": [
@@ -262919,31 +262953,44 @@
         "overflow_r": 0,
         "n_ripen": 0,
         "n_transition": 8
+      },
+      {
+        "base_day": "2026-12-10",
+        "n_m": 1,
+        "n_r": 5,
+        "overflow_m": 0,
+        "overflow_r": 0,
+        "n_ripen": 0,
+        "n_transition": 12
       }
     ],
     "stage": {
       "version": "v1.0",
-      "base_day": "2026-12-09",
+      "base_day": "2026-12-10",
       "counts": {
-        "🍽食べ時": 10,
+        "🍽食べ時": 12,
         "🔥初動": 1,
-        "🍖熟成中": 6,
-        "🥩底練り": 34,
-        "🗑期限切れ": 20,
-        "🕸閑散": 11,
+        "🍖熟成中": 8,
+        "🥩底練り": 35,
+        "🗑期限切れ": 21,
+        "🕸閑散": 5,
         "🐄上場直後": 0,
         "❔取得不可": 0
       },
       "short_history_n": 0,
       "transitions": [
-        "3407 🔥初動→🥩底練り",
-        "4063 🕸閑散→🥩底練り",
-        "4568 🔥初動→🥩底練り",
-        "6920 🕸閑散→🗑期限切れ",
-        "8411 🔥初動→🕸閑散",
-        "8766 🍽食べ時→🕸閑散",
-        "9201 🍽食べ時→🕸閑散",
-        "9983 🕸閑散→🥩底練り"
+        "2914 🕸閑散→🥩底練り",
+        "4188 🕸閑散→🥩底練り",
+        "5401 🍽食べ時→🍖熟成中",
+        "6920 🗑期限切れ→🥩底練り",
+        "7741 🕸閑散→🥩底練り",
+        "8306 🥩底練り→🗑期限切れ",
+        "8411 🕸閑散→🥩底練り",
+        "8604 🥩底練り→🗑期限切れ",
+        "8951 🥩底練り→🍖熟成中",
+        "9201 🕸閑散→🍽食べ時",
+        "9202 🥩底練り→🍽食べ時",
+        "9843 🕸閑散→🍽食べ時"
       ],
       "ripen_codes": [],
       "prev_missing": false

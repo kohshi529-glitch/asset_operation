@@ -7306,7 +7306,38 @@
       }
     ],
     "ai_momentum": [],
-    "ai_reversal": [],
+    "ai_reversal": [
+      {
+        "code": "6505",
+        "name": "東洋電機製造",
+        "branch": "ai_reversal",
+        "branch_type": "method",
+        "score": 4,
+        "signals": [
+          "R1"
+        ],
+        "sector": "energy_mgmt",
+        "sector_label": "📡エネマネ・計量",
+        "proc": "下流",
+        "wave": "1b",
+        "close": 3050.0,
+        "dev25": 0.44,
+        "dev75": 11.26,
+        "vol_ratio20": 0.77,
+        "rsi14": 62.2,
+        "pos52w": 84.42,
+        "ret5_pct": -3.94,
+        "ret20_pct": 2.38,
+        "perfect_order": true,
+        "scored_at": "2026-12-11T18:44:12+09:00",
+        "source": "ai_scan_v1.5",
+        "stage": "🍽食べ時",
+        "stage_since": "2026-11-26",
+        "sleep_days": 0,
+        "rs20": 8.0,
+        "hist_tag": null
+      }
+    ],
     "dm_momentum": [
       {
         "code": "9616",
@@ -9136,18 +9167,18 @@
         "ripen_triggered": 0
       },
       "ai_scan": {
-        "run_at": "2026-12-10T18:44:30+09:00",
-        "base_day": "2026-12-10",
+        "run_at": "2026-12-11T18:44:34+09:00",
+        "base_day": "2026-12-11",
         "status": "done",
         "n_m": 0,
-        "n_r": 0,
+        "n_r": 1,
         "universe_n": 102,
         "fetched_n": 101,
         "skipped_n": 1,
         "skipped": {
           "6623": "fetch:empty"
         },
-        "n_transition": 9,
+        "n_transition": 14,
         "n_ripen": 0,
         "version": "v1.5",
         "fetch_method": "yfinance 1.8.0 / python 3.13.18",
@@ -260808,129 +260839,120 @@
     "universe_n": 102,
     "fetched_n": 101,
     "skipped_n": 1,
-    "base_day": "2026-12-10",
+    "base_day": "2026-12-11",
     "sectors": {
       "energy_mgmt": {
         "label": "📡エネマネ・計量",
         "wave": "1b",
         "n": 7,
-        "above25_pct": 100.0,
+        "above25_pct": 71.4,
         "above75_pct": 14.3,
-        "median_dev25": 5.5,
-        "median_ret20": 3.64,
+        "median_dev25": 1.09,
+        "median_ret20": -0.68,
         "signals_m": 0,
-        "signals_r": 0,
-        "wave_on": true,
+        "signals_r": 1,
         "stage_counts": {
           "🍽": 1,
           "🔥": 0,
           "🍖": 0,
-          "🥩": 4,
-          "🗑": 2,
+          "🥩": 3,
+          "🗑": 3,
           "🕸": 0,
           "🐄": 0,
           "❔": 1
-        }
+        },
+        "wave_on": false
       },
       "cooling": {
         "label": "❄️冷却・空調",
         "wave": "2",
         "n": 12,
-        "above25_pct": 100.0,
+        "above25_pct": 75.0,
         "above75_pct": 58.3,
-        "median_dev25": 5.26,
-        "median_ret20": 4.54,
+        "median_dev25": 2.14,
+        "median_ret20": 1.43,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": true,
         "stage_counts": {
-          "🍽": 3,
-          "🔥": 4,
+          "🍽": 2,
+          "🔥": 2,
           "🍖": 0,
-          "🥩": 4,
+          "🥩": 5,
           "🗑": 1,
-          "🕸": 0,
+          "🕸": 2,
           "🐄": 0,
           "❔": 0
-        }
+        },
+        "wave_on": true
       },
       "optical": {
         "label": "🌐光通信",
         "wave": "2",
         "n": 11,
-        "above25_pct": 63.6,
+        "above25_pct": 18.2,
         "above75_pct": 9.1,
-        "median_dev25": 3.36,
-        "median_ret20": -7.25,
+        "median_dev25": -2.59,
+        "median_ret20": -9.47,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": false,
         "stage_counts": {
           "🍽": 0,
           "🔥": 0,
           "🍖": 1,
           "🥩": 2,
-          "🗑": 7,
-          "🕸": 1,
+          "🗑": 8,
+          "🕸": 0,
           "🐄": 0,
           "❔": 0
-        }
+        },
+        "wave_on": false
       },
       "substrate": {
         "label": "🔬基板・素材",
         "wave": "3",
         "n": 42,
-        "above25_pct": 76.2,
-        "above75_pct": 14.3,
-        "median_dev25": 2.12,
-        "median_ret20": -4.85,
+        "above25_pct": 31.0,
+        "above75_pct": 7.1,
+        "median_dev25": -1.73,
+        "median_ret20": -6.55,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": false,
         "stage_counts": {
           "🍽": 0,
-          "🔥": 2,
+          "🔥": 0,
           "🍖": 1,
-          "🥩": 10,
-          "🗑": 25,
-          "🕸": 4,
+          "🥩": 9,
+          "🗑": 29,
+          "🕸": 3,
           "🐄": 0,
           "❔": 0
-        }
+        },
+        "wave_on": false
       },
       "large_cap": {
         "label": "🏢大型・指数寄与",
         "wave": "—",
         "n": 29,
-        "above25_pct": 72.4,
-        "above75_pct": 24.1,
-        "median_dev25": 2.6,
-        "median_ret20": -1.73,
+        "above25_pct": 41.4,
+        "above75_pct": 20.7,
+        "median_dev25": -0.42,
+        "median_ret20": -4.37,
         "signals_m": 0,
         "signals_r": 0,
-        "wave_on": false,
         "stage_counts": {
-          "🍽": 1,
+          "🍽": 0,
           "🔥": 3,
           "🍖": 2,
           "🥩": 8,
-          "🗑": 15,
+          "🗑": 16,
           "🕸": 0,
           "🐄": 0,
           "❔": 0
-        }
+        },
+        "wave_on": false
       }
     },
     "log": [
-      {
-        "base_day": "2026-10-28",
-        "n_m": 2,
-        "n_r": 16,
-        "overflow_m": 0,
-        "overflow_r": 0,
-        "n_ripen": 0,
-        "n_transition": 0
-      },
       {
         "base_day": "2026-10-29",
         "n_m": 5,
@@ -261191,32 +261213,46 @@
         "overflow_r": 0,
         "n_ripen": 0,
         "n_transition": 9
+      },
+      {
+        "base_day": "2026-12-11",
+        "n_m": 0,
+        "n_r": 1,
+        "overflow_m": 0,
+        "overflow_r": 0,
+        "n_ripen": 0,
+        "n_transition": 14
       }
     ],
     "stage": {
       "version": "v1.5",
-      "base_day": "2026-12-10",
+      "base_day": "2026-12-11",
       "counts": {
-        "🍽食べ時": 5,
-        "🔥初動": 9,
+        "🍽食べ時": 3,
+        "🔥初動": 5,
         "🍖熟成中": 4,
-        "🥩底練り": 28,
-        "🗑期限切れ": 50,
+        "🥩底練り": 27,
+        "🗑期限切れ": 57,
         "🕸閑散": 5,
         "🐄上場直後": 0,
         "❔取得不可": 1
       },
       "short_history_n": 0,
       "transitions": [
-        "5302 🕸閑散→🔥初動",
-        "5384 🗑期限切れ→🥩底練り",
-        "6702 🕸閑散→🔥初動",
-        "6861 🕸閑散→🥩底練り",
-        "6920 🗑期限切れ→🥩底練り",
-        "6965 🕸閑散→🥩底練り",
-        "7741 🕸閑散→🥩底練り",
-        "8159 🕸閑散→🥩底練り",
-        "9880 🔥初動→🕸閑散"
+        "1961 🔥初動→🕸閑散",
+        "1982 🔥初動→🥩底練り",
+        "3131 🕸閑散→🗑期限切れ",
+        "4186 🥩底練り→🗑期限切れ",
+        "4187 🔥初動→🕸閑散",
+        "5302 🔥初動→🥩底練り",
+        "5331 🥩底練り→🗑期限切れ",
+        "5333 🥩底練り→🗑期限切れ",
+        "5384 🥩底練り→🗑期限切れ",
+        "6367 🍽食べ時→🕸閑散",
+        "6920 🥩底練り→🗑期限切れ",
+        "6988 🍽食べ時→🥩底練り",
+        "9824 🕸閑散→🗑期限切れ",
+        "9880 🕸閑散→🥩底練り"
       ],
       "ripen_codes": [],
       "prev_missing": false

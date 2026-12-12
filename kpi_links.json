@@ -2,7 +2,7 @@
  "meta": {
   "version": 1,
   "generated_at": "2026-10-30T07:00:00+09:00",
-  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る",
+  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る 2026-12-12: 月次売上の取り込み対象 7 銘柄に monthly（頻度・経路・項目・系列の切れ目）を追加。8218・9843・2730 の type を generic → retail_monthly。5892 は月次開示の終了により freq=Q。",
   "thresholds": {
    "min_n": 8,
    "min_abs_r": 0.5
@@ -2215,15 +2215,42 @@
   },
   "2730": {
    "name": "エディオン",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-12（月次売上の開示あり・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_all": "sales_m_all",
+    "sales_m_direct": "sales_m_direct",
+    "prod_aircon": "prod_aircon",
+    "prod_pc": "prod_pc",
+    "prod_tv": "prod_tv"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_all",
+     "sales_m_direct",
+     "prod_aircon",
+     "prod_pc",
+     "prod_tv"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "2733": {
    "name": "",
@@ -3931,7 +3958,13 @@
    "sector": "小売業",
    "company_kpi": {
     "prescriptions_m": "prescriptions_m",
-    "stores": "stores"
+    "stores": "stores",
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all",
+    "drug": "drug",
+    "rx": "rx"
    },
    "external": [
     "dispensing_cost_m",
@@ -3941,7 +3974,22 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all",
+     "drug",
+     "rx"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
+    "series_break": "2025-12"
+   }
   },
   "3393": {
    "name": "",
@@ -9215,7 +9263,16 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "Q",
+    "route": "tdnet_quarterly",
+    "fields": [
+     "sales_m_all"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "5932": {
    "name": "三協立山",
@@ -14412,7 +14469,9 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same"
    },
    "external": [
     "commerce_stats_m",
@@ -14426,7 +14485,19 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "7600": {
    "name": "",
@@ -14633,7 +14704,13 @@
    "sector": "小売業",
    "company_kpi": {
     "prescriptions_m": "prescriptions_m",
-    "stores": "stores"
+    "stores": "stores",
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all",
+    "sales_m_same_drug": "sales_m_same_drug",
+    "sales_m_same_rx": "sales_m_same_rx"
    },
    "external": [
     "dispensing_cost_m",
@@ -14643,7 +14720,21 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "tdnet",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all",
+     "sales_m_same_drug",
+     "sales_m_same_rx"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "7678": {
    "name": "ASAKUMA CO.,LTD.",
@@ -16378,15 +16469,40 @@
   },
   "8218": {
    "name": "コメリ",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-12（月次売上の開示あり・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "8227": {
    "name": "しまむら",
@@ -19144,15 +19260,40 @@
   },
   "9843": {
    "name": "ニトリホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-12（月次売上の開示あり・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
+   }
   },
   "9854": {
    "name": "",

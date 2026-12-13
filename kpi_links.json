@@ -2,7 +2,7 @@
  "meta": {
   "version": 1,
   "generated_at": "2026-10-30T07:00:00+09:00",
-  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る 2026-12-12: 月次売上の取り込み対象 7 銘柄に monthly（頻度・経路・項目・系列の切れ目）を追加。8218・9843・2730 の type を generic → retail_monthly。5892 は月次開示の終了により freq=Q。",
+  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る 2026-12-12: 月次売上の取り込み対象 7 銘柄に monthly（頻度・経路・項目・系列の切れ目）を追加。8218・9843・2730 の type を generic → retail_monthly。5892 は月次開示の終了により freq=Q。 2026-12-13: 月次を毎月開示する 15 銘柄の type を generic → retail_monthly、未分類 3 銘柄（9842・8173・141A）を追加。追う窓 6 銘柄（7564・9983・2702・9861・3397・7550）と 3563 に monthly を追加（route=auto は適時開示→検索の抜粋の順）。",
   "thresholds": {
    "min_n": 8,
    "min_abs_r": 0.5
@@ -2166,11 +2166,24 @@
   },
   "2695": {
    "name": "くら寿司",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -2197,7 +2210,9 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same"
    },
    "external": [
     "commerce_stats_m",
@@ -2211,7 +2226,20 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "2730": {
    "name": "エディオン",
@@ -2949,11 +2977,24 @@
   },
   "3038": {
    "name": "神戸物産",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -2998,11 +3039,24 @@
   },
   "3050": {
    "name": "DCMホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -3185,11 +3239,24 @@
   },
   "3087": {
    "name": "ドトール・日レスホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -3197,11 +3264,24 @@
   },
   "3088": {
    "name": "マツキヨココカラ＆カンパニー",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -3700,11 +3780,24 @@
   },
   "3197": {
    "name": "すかいらーくホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -3893,11 +3986,24 @@
   },
   "3349": {
    "name": "コスモス薬品",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -4018,15 +4124,41 @@
   },
   "3397": {
    "name": "トリドールホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "3399": {
    "name": "",
@@ -4407,7 +4539,10 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "ov_stores_m": "ov_stores_m"
    },
    "external": [
     "commerce_stats_m",
@@ -4421,7 +4556,20 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "company_page",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all",
+     "ov_stores_m"
+    ],
+    "paste": null,
+    "since": null
+   }
   },
   "3569": {
    "name": "セーレン",
@@ -14338,11 +14486,24 @@
   },
   "7516": {
    "name": "コーナン商事",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -14375,11 +14536,24 @@
   },
   "7545": {
    "name": "西松屋チェーン",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -14394,7 +14568,9 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same"
    },
    "external": [
     "commerce_stats_m",
@@ -14408,7 +14584,20 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "7564": {
    "name": "ワークマン",
@@ -14419,7 +14608,9 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same"
    },
    "external": [
     "commerce_stats_m",
@@ -14433,7 +14624,20 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "7567": {
    "name": "Sakae Electronics Corp.",
@@ -16506,11 +16710,24 @@
   },
   "8227": {
    "name": "しまむら",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -19292,7 +19509,8 @@
      "sales_m_all"
     ],
     "paste": "monthly_sales_paste.json",
-    "since": "2025-11"
+    "since": "2025-11",
+    "window": true
    }
   },
   "9854": {
@@ -19316,7 +19534,9 @@
     "sales_m_all": "sales_m_all",
     "sales_m_same": "sales_m_same",
     "customers_m": "customers_m",
-    "ticket_m": "ticket_m"
+    "ticket_m": "ticket_m",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same"
    },
    "external": [
     "commerce_stats_m",
@@ -19330,7 +19550,20 @@
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "9869": {
    "name": "",
@@ -19408,11 +19641,24 @@
   },
   "9887": {
    "name": "松屋フーズホールディングス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -19520,11 +19766,24 @@
   },
   "9936": {
    "name": "王将フードサービス",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
@@ -19680,15 +19939,41 @@
   },
   "9983": {
    "name": "ファーストリテイリング",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
-   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+   "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
+   "monthly": {
+    "freq": "M",
+    "route": "auto",
+    "fields": [
+     "sales_m_same",
+     "customers_m_same",
+     "ticket_m_same",
+     "sales_m_all"
+    ],
+    "paste": null,
+    "since": null,
+    "window": true
+   }
   },
   "9987": {
    "name": "",
@@ -19717,15 +20002,103 @@
   },
   "9989": {
    "name": "サンドラッグ",
-   "type": "generic",
-   "type_src": "rule:fallback",
-   "sector": null,
-   "company_kpi": {},
-   "external": [],
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
    "trade_map": [],
    "customers": [],
    "measured": {},
    "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く"
+  },
+  "9842": {
+   "name": "アークランズ",
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
+   "trade_map": [],
+   "customers": [],
+   "measured": {},
+   "note": "2026-12-13 に追加（月次売上を毎月開示）。measured は R-E が書く"
+  },
+  "8173": {
+   "name": "上新電機",
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
+   "trade_map": [],
+   "customers": [],
+   "measured": {},
+   "note": "2026-12-13 に追加（月次売上を毎月開示）。measured は R-E が書く"
+  },
+  "141A": {
+   "name": "トライアルホールディングス",
+   "type": "retail_monthly",
+   "type_src": "manual:2026-12-13（月次売上を毎月開示・メンター確認）",
+   "sector": "小売業",
+   "company_kpi": {
+    "sales_m_same": "sales_m_same",
+    "customers_m_same": "customers_m_same",
+    "ticket_m_same": "ticket_m_same",
+    "sales_m_all": "sales_m_all"
+   },
+   "external": [
+    "commerce_stats_m",
+    "dept_store_m",
+    "jff_m",
+    "jnto_m",
+    "consumer_sentiment_m",
+    "jcb_now",
+    "weather"
+   ],
+   "trade_map": [],
+   "customers": [],
+   "measured": {},
+   "note": "2026-12-13 に追加（月次売上を毎月開示）。measured は R-E が書く"
   }
  }
 }

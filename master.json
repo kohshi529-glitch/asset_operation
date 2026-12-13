@@ -8276,14 +8276,14 @@
         ]
       },
       "watch_tracker": {
-        "generated_at": "2026-12-11T12:42:12Z",
+        "generated_at": "2026-12-13T12:37:24Z",
         "trading_day": "2026-12-11",
         "status": "done",
         "source": "watch_tracker",
-        "memo": "run_at=2026-12-11T12:42:12Z; base_day=2026-12-11(①-8追従)。価格 query1 成功243/243。新規シード13・再点灯8。closed移動65。熟成: 新規登録0(vg true 14・クールダウン1)・トリガー0。",
-        "seeded": 13,
-        "active": 178,
-        "ripen_active": 13,
+        "memo": "run_at=2026-12-13T12:37:24Z; base_day=2026-12-11(①-8追従・日曜準備実行/①-8 holiday_prep base_day=2026-12-11)。価格 query1 成功181/181。新規シード2・再点灯6・closed移動0。熟成: 新規登録1(vg true 14・クールダウン1)・トリガー0。",
+        "seeded": 2,
+        "active": 181,
+        "ripen_active": 14,
         "ripen_triggered": 0
       },
       "ai_scan": {
@@ -243604,7 +243604,7 @@
     }
   ],
   "watchlist": {
-    "updated_at": "2026-12-11T12:42:12Z",
+    "updated_at": "2026-12-13T12:37:24Z",
     "base_day": "2026-12-11",
     "entries": [
       {
@@ -245261,7 +245261,7 @@
         "dist_to_zone_pct": null,
         "status": "watching",
         "status_reason": null,
-        "signal": "熟成監視中（窓残50営業日）",
+        "signal": "熟成監視中（窓残50営業日）・vg false 1夜目",
         "vg_snapshot": {
           "per": 13.200568990042674,
           "spm": null,
@@ -245294,10 +245294,10 @@
           {
             "date": "2026-12-11",
             "close": 1769.0,
-            "note": "出来高1.28倍／熟成監視中（窓残50営業日）"
+            "note": "出来高1.28倍／熟成監視中（窓残50営業日）・vg false 1夜目"
           }
         ],
-        "vg_false_nights": 0,
+        "vg_false_nights": 1,
         "fetch_fail_days": 0
       },
       {
@@ -245367,7 +245367,7 @@
         "dist_to_zone_pct": 4.0,
         "status": "watching",
         "status_reason": null,
-        "signal": "押し目待ち中(あと4.0%)／再加速",
+        "signal": "押し目待ち中(あと4.0%)",
         "history": [
           {
             "date": "2026-12-07",
@@ -245392,7 +245392,7 @@
           {
             "date": "2026-12-11",
             "close": 1869.0,
-            "note": "押し目待ち中(あと4.0%)／再加速"
+            "note": "押し目待ち中(あと4.0%)"
           }
         ],
         "fetch_fail_days": 0,
@@ -250948,7 +250948,8 @@
             "note": "押し目待ち中(あと4.0%)"
           }
         ],
-        "fetch_fail_days": 0
+        "fetch_fail_days": 0,
+        "relit_days": []
       },
       {
         "code": "9627",
@@ -250957,7 +250958,7 @@
         "watch_class": "即断",
         "seed_day": "2026-12-11",
         "seed_price": 5630.0,
-        "seed_grade": "✅順調",
+        "seed_grade": "➖横ばい",
         "ref_high": null,
         "ma5": 5328.0,
         "ma25": 5391.6,
@@ -250972,11 +250973,12 @@
           {
             "date": "2026-12-11",
             "close": 5630.0,
-            "note": "本日判断／25MA乖離4.42%・5日レンジ位置100%｜✅順調｜弱気"
+            "note": "本日判断／25MA乖離4.42%・5日レンジ位置100%｜➖横ばい｜弱気"
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離4.42%・5日レンジ位置100%｜✅順調｜弱気"
+        "judge_detail": "25MA乖離4.42%・5日レンジ位置100%｜➖横ばい｜弱気",
+        "relit_days": []
       },
       {
         "code": "3932",
@@ -251004,7 +251006,8 @@
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離8.41%・5日レンジ位置74%｜業績データ取得不可(経常益予想非開示)｜弱気"
+        "judge_detail": "25MA乖離8.41%・5日レンジ位置74%｜業績データ取得不可(経常益予想非開示)｜弱気",
+        "relit_days": []
       },
       {
         "code": "9020",
@@ -251032,7 +251035,8 @@
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離0.55%・5日レンジ位置100%｜✅順調｜弱気"
+        "judge_detail": "25MA乖離0.55%・5日レンジ位置100%｜✅順調｜弱気",
+        "relit_days": []
       },
       {
         "code": "9602",
@@ -251059,7 +251063,8 @@
             "note": "押し目待ち中(あと4.0%)"
           }
         ],
-        "fetch_fail_days": 0
+        "fetch_fail_days": 0,
+        "relit_days": []
       },
       {
         "code": "3391",
@@ -251087,7 +251092,8 @@
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離2.09%・5日レンジ位置100%｜🔥絶好調｜弱気"
+        "judge_detail": "25MA乖離2.09%・5日レンジ位置100%｜🔥絶好調｜弱気",
+        "relit_days": []
       },
       {
         "code": "3003",
@@ -251115,7 +251121,8 @@
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離-0.28%・5日レンジ位置100%｜⚡好調｜弱気"
+        "judge_detail": "25MA乖離-0.28%・5日レンジ位置100%｜⚡好調｜弱気",
+        "relit_days": []
       },
       {
         "code": "8113",
@@ -251143,7 +251150,100 @@
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離-1.85%・5日レンジ位置29%｜✅順調｜弱気"
+        "judge_detail": "25MA乖離-1.85%・5日レンジ位置29%｜✅順調｜弱気",
+        "relit_days": []
+      },
+      {
+        "code": "9202",
+        "name": "ANAホールディングス",
+        "branch": "sr_reversal",
+        "watch_class": "即断",
+        "seed_day": "2026-12-11",
+        "seed_price": 3399.0,
+        "seed_grade": "🔻悪化",
+        "ref_high": null,
+        "ma5": 3303.4,
+        "ma25": 3307.24,
+        "last_close": 3399.0,
+        "last_date": "2026-12-11",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "judge_now",
+        "status_reason": null,
+        "signal": "本日判断",
+        "history": [
+          {
+            "date": "2026-12-11",
+            "close": 3399.0,
+            "note": "本日判断／25MA乖離2.77%・5日レンジ位置100%｜🔻悪化｜弱気"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "judge_detail": "25MA乖離2.77%・5日レンジ位置100%｜🔻悪化｜弱気"
+      },
+      {
+        "code": "3377",
+        "name": "BIKE-O & Co., Ltd.",
+        "branch": "granville_rebound",
+        "watch_class": "即断",
+        "seed_day": "2026-12-11",
+        "seed_price": 434.0,
+        "seed_grade": "⚡好調",
+        "ref_high": null,
+        "ma5": 434.2,
+        "ma25": 453.2,
+        "last_close": 434.0,
+        "last_date": "2026-12-11",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "judge_now",
+        "status_reason": null,
+        "signal": "本日判断",
+        "history": [
+          {
+            "date": "2026-12-11",
+            "close": 434.0,
+            "note": "本日判断／25MA乖離-4.24%・5日レンジ位置33%｜⚡好調｜弱気"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "judge_detail": "25MA乖離-4.24%・5日レンジ位置33%｜⚡好調｜弱気"
+      },
+      {
+        "code": "3279",
+        "name": "Activia Properties, Inc.",
+        "branch": "value_gap",
+        "watch_class": "熟成",
+        "seed_day": "2026-12-11",
+        "seed_price": 119400.0,
+        "seed_grade": "✅順調",
+        "ref_high": null,
+        "ma5": 118840.0,
+        "ma25": 123904.0,
+        "last_close": 119400.0,
+        "last_date": "2026-12-11",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "熟成監視中（窓残60営業日）",
+        "vg_snapshot": {
+          "per": 32.86630515566077,
+          "spm": 38.1,
+          "nc": -81.4
+        },
+        "window_end": "2027-03-12",
+        "trigger": null,
+        "nominate_for": null,
+        "history": [
+          {
+            "date": "2026-12-11",
+            "close": 119400.0,
+            "note": "出来高1.08倍／熟成監視中（窓残60営業日）"
+          }
+        ],
+        "vg_false_nights": 0,
+        "fetch_fail_days": 0
       }
     ],
     "closed": [

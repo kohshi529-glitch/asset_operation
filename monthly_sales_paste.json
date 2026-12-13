@@ -28,7 +28,7 @@
    "tdnet": "適時開示",
    "secondary": "二次のまとめからの転記（会社の開示で照合する）"
   },
-  "note": "過去分を一度だけ入れる受け箱。当月以降は R-B 決算 KPI 取込 が取り、同じ月の値が食い違えば会社の開示を正とする。速報と確定で 0.1〜0.2 ずれる月がある。推定で埋めない（取れない値は null）。公開情報のみ。 2026-12-13: 追補（3391 の 2026-01・02、7581 の発表日 2 件、5892 の四半期 2 期）。"
+  "note": "過去分を一度だけ入れる受け箱。当月以降は R-B 決算 KPI 取込 が取り、同じ月の値が食い違えば会社の開示を正とする。速報と確定で 0.1〜0.2 ずれる月がある。推定で埋めない（取れない値は null）。公開情報のみ。 2026-12-13: 追補（3391 の 2026-01・02、7581 の発表日 2 件、5892 の四半期 2 期）。 2026-12-13（2 回目）: 追う窓の 6 銘柄と 3563 の過去 13 か月を追加（14 銘柄）。"
  },
  "stocks": {
   "9843": {
@@ -1128,6 +1128,1118 @@
      "yoy_pct": 66.6,
      "pub_date": "2026-11-13",
      "basis": "上期累計 9,345 − 4〜6 月 4,308。前年同期も同じ引き算（6,260 − 3,236 ＝ 3,024）"
+    }
+   ]
+  },
+  "7564": {
+   "name": "ワークマン",
+   "scope": "既存店＝月末時点で満 13 か月以上営業している店",
+   "freq": "M",
+   "route": "tdnet",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "発表は毎月 1 日か 2 日（休日なら翌営業日）の引け後。適時開示にも出る",
+    "2026-04 の全店 132.8 は客数 × 客単価（約 122）と合わない（会社の値のまま。既存店は合う）",
+    "2026-02 以降は前年同月の水準が 120 台になる"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": 107.9,
+     "customers_m_same": 105.3,
+     "ticket_m_same": 102.5,
+     "sales_m_all": 114.1,
+     "pub_date": "2025-12-01",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 98.0,
+     "customers_m_same": 96.1,
+     "ticket_m_same": 102.0,
+     "sales_m_all": 103.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 110.8,
+     "customers_m_same": 110.4,
+     "ticket_m_same": 100.3,
+     "sales_m_all": 115.6,
+     "pub_date": "2026-02-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 123.2,
+     "customers_m_same": 109.4,
+     "ticket_m_same": 112.7,
+     "sales_m_all": 129.1,
+     "pub_date": "2026-03-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 122.7,
+     "customers_m_same": 112.0,
+     "ticket_m_same": 109.5,
+     "sales_m_all": 128.4,
+     "pub_date": "2026-04-01",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 126.4,
+     "customers_m_same": 116.4,
+     "ticket_m_same": 108.6,
+     "sales_m_all": 132.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 126.9,
+     "customers_m_same": 120.3,
+     "ticket_m_same": 105.4,
+     "sales_m_all": 132.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 91.2,
+     "customers_m_same": 89.7,
+     "ticket_m_same": 101.7,
+     "sales_m_all": 95.4,
+     "pub_date": "2026-07-01",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 116.3,
+     "customers_m_same": 104.5,
+     "ticket_m_same": 111.4,
+     "sales_m_all": 120.6,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 117.0,
+     "customers_m_same": 107.8,
+     "ticket_m_same": 108.5,
+     "sales_m_all": 121.6,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 120.7,
+     "customers_m_same": 106.4,
+     "ticket_m_same": 113.5,
+     "sales_m_all": 126.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 101.1,
+     "customers_m_same": 95.0,
+     "ticket_m_same": 106.4,
+     "sales_m_all": 105.5,
+     "pub_date": "2026-11-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 121.9,
+     "customers_m_same": 108.2,
+     "ticket_m_same": 112.7,
+     "sales_m_all": 128.6,
+     "pub_date": "2026-12-01",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    }
+   ]
+  },
+  "9983": {
+   "name": "ファーストリテイリング",
+   "scope": "国内ユニクロ。既存店＝既存店＋E コマース、全店＝直営店＋E コマース。既存店は前期の期首から期末まで通年で稼動した直営店（FC 店を除く）",
+   "freq": "M",
+   "route": "company_page",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "気温で月ごとに ±10 ポイント以上振れる。単月の前月差より 3 か月平均で読む",
+    "2026-09 は地震と豪雨で 1 週間以上休んだ 4 店を既存店から除外",
+    "海外の比重が大きい（月次は国内のみ）"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": 107.6,
+     "customers_m_same": 102.8,
+     "ticket_m_same": 104.7,
+     "sales_m_all": 108.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 93.4,
+     "customers_m_same": 89.8,
+     "ticket_m_same": 104.0,
+     "sales_m_all": 94.1,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 114.0,
+     "customers_m_same": 107.5,
+     "ticket_m_same": 106.0,
+     "sales_m_all": 114.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 104.6,
+     "customers_m_same": 96.6,
+     "ticket_m_same": 108.3,
+     "sales_m_all": 105.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 109.2,
+     "customers_m_same": 104.5,
+     "ticket_m_same": 104.5,
+     "sales_m_all": 109.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 110.2,
+     "customers_m_same": 106.9,
+     "ticket_m_same": 103.1,
+     "sales_m_all": 110.1,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 110.1,
+     "customers_m_same": 108.4,
+     "ticket_m_same": 101.6,
+     "sales_m_all": 109.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 85.9,
+     "customers_m_same": 85.0,
+     "ticket_m_same": 101.1,
+     "sales_m_all": 86.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 104.3,
+     "customers_m_same": 99.8,
+     "ticket_m_same": 104.5,
+     "sales_m_all": 105.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 98.7,
+     "customers_m_same": 90.9,
+     "ticket_m_same": 108.6,
+     "sales_m_all": 97.8,
+     "pub_date": "2026-09-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 110.8,
+     "customers_m_same": 99.5,
+     "ticket_m_same": 111.3,
+     "sales_m_all": 109.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 94.5,
+     "customers_m_same": 90.2,
+     "ticket_m_same": 104.8,
+     "sales_m_all": 93.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 105.3,
+     "customers_m_same": 102.3,
+     "ticket_m_same": 102.9,
+     "sales_m_all": 105.5,
+     "pub_date": "2026-12-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    }
+   ]
+  },
+  "2702": {
+   "name": "日本マクドナルドホールディングス",
+   "scope": "全店＝直営とフランチャイズの合計、既存店＝13 か月以上開店している店。増減率を指数に直した",
+   "freq": "M",
+   "route": "tdnet",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "適時開示で毎月 4〜6 日ごろに出る",
+    "2026-02-25 に価格改定（約 6 割の商品を 10〜50 円値上げ）。3 月と 6 月は客数が前年割れ"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": 105.6,
+     "customers_m_same": 102.8,
+     "ticket_m_same": 102.7,
+     "sales_m_all": 106.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 103.4,
+     "customers_m_same": 102.3,
+     "ticket_m_same": 101.1,
+     "sales_m_all": 105.2,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 111.7,
+     "customers_m_same": 109.2,
+     "ticket_m_same": 102.2,
+     "sales_m_all": 113.6,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 108.0,
+     "customers_m_same": 106.9,
+     "ticket_m_same": 101.1,
+     "sales_m_all": 110.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 102.4,
+     "customers_m_same": 99.1,
+     "ticket_m_same": 103.3,
+     "sales_m_all": 104.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 105.0,
+     "customers_m_same": 101.3,
+     "ticket_m_same": 103.7,
+     "sales_m_all": 107.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 105.7,
+     "customers_m_same": 100.6,
+     "ticket_m_same": 105.0,
+     "sales_m_all": 108.1,
+     "pub_date": "2026-06-04",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 102.7,
+     "customers_m_same": 98.5,
+     "ticket_m_same": 104.2,
+     "sales_m_all": 104.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 105.1,
+     "customers_m_same": 100.3,
+     "ticket_m_same": 104.8,
+     "sales_m_all": 107.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 103.5,
+     "customers_m_same": 101.3,
+     "ticket_m_same": 102.2,
+     "sales_m_all": 105.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 110.0,
+     "customers_m_same": 103.3,
+     "ticket_m_same": 106.5,
+     "sales_m_all": 112.2,
+     "pub_date": "2026-10-06",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 109.7,
+     "customers_m_same": 105.7,
+     "ticket_m_same": 103.9,
+     "sales_m_all": 112.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 107.8,
+     "customers_m_same": 104.8,
+     "ticket_m_same": 102.9,
+     "sales_m_all": 110.3,
+     "pub_date": "2026-12-04",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    }
+   ]
+  },
+  "9861": {
+   "name": "吉野家ホールディングス",
+   "scope": "吉野家（国内）",
+   "freq": "M",
+   "route": "auto",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "発表は毎月 10 日前後（発表日は未確認）",
+    "2025-11 と、2025-12・2026-09 の客数・客単価は未取得"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": null,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "missing"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 105.9,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 117.3,
+     "customers_m_same": 111.3,
+     "ticket_m_same": 105.4,
+     "sales_m_all": 120.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 106.7,
+     "customers_m_same": 100.5,
+     "ticket_m_same": 106.2,
+     "sales_m_all": 109.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 112.9,
+     "customers_m_same": 105.0,
+     "ticket_m_same": 107.6,
+     "sales_m_all": 116.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 110.4,
+     "customers_m_same": 103.5,
+     "ticket_m_same": 106.7,
+     "sales_m_all": 114.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 109.7,
+     "customers_m_same": 103.4,
+     "ticket_m_same": 106.1,
+     "sales_m_all": 114.2,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 100.4,
+     "customers_m_same": 98.3,
+     "ticket_m_same": 102.1,
+     "sales_m_all": 104.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 106.5,
+     "customers_m_same": 99.6,
+     "ticket_m_same": 107.0,
+     "sales_m_all": 111.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 100.7,
+     "customers_m_same": 98.7,
+     "ticket_m_same": 102.1,
+     "sales_m_all": 104.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 110.1,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 113.4,
+     "customers_m_same": 109.2,
+     "ticket_m_same": 103.8,
+     "sales_m_all": 117.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 111.3,
+     "customers_m_same": 105.8,
+     "ticket_m_same": 105.1,
+     "sales_m_all": 114.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    }
+   ]
+  },
+  "7550": {
+   "name": "ゼンショーホールディングス",
+   "scope": "すき家（国内）",
+   "freq": "M",
+   "route": "auto",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "発表は毎月 10 日前後（発表日は未確認）",
+    "2025-11 と、2025-12・2026-09 の客数・客単価は未取得",
+    "2026-04〜06 は前年の反動（2026-04 の全店 140.2 も同じ）"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": null,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "missing"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 100.9,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 106.0,
+     "customers_m_same": 98.5,
+     "ticket_m_same": 107.5,
+     "sales_m_all": 108.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 107.0,
+     "customers_m_same": 100.5,
+     "ticket_m_same": 106.4,
+     "sales_m_all": 109.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 105.6,
+     "customers_m_same": 103.6,
+     "ticket_m_same": 101.9,
+     "sales_m_all": 110.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 117.8,
+     "customers_m_same": 120.4,
+     "ticket_m_same": 97.9,
+     "sales_m_all": 140.2,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok",
+     "note_flag": true,
+     "note_reason": "前年の同じ時期の異物混入問題の反動と見られる（客数 +13〜20%）。向きを加速と読まない"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 115.9,
+     "customers_m_same": 117.8,
+     "ticket_m_same": 98.4,
+     "sales_m_all": 117.2,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok",
+     "note_flag": true,
+     "note_reason": "前年の同じ時期の異物混入問題の反動と見られる（客数 +13〜20%）。向きを加速と読まない"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 112.5,
+     "customers_m_same": 112.8,
+     "ticket_m_same": 99.7,
+     "sales_m_all": 113.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok",
+     "note_flag": true,
+     "note_reason": "前年の同じ時期の異物混入問題の反動と見られる（客数 +13〜20%）。向きを加速と読まない"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 110.9,
+     "customers_m_same": 109.0,
+     "ticket_m_same": 101.7,
+     "sales_m_all": 112.6,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 111.1,
+     "customers_m_same": 106.7,
+     "ticket_m_same": 104.1,
+     "sales_m_all": 112.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 108.4,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 111.9,
+     "customers_m_same": 104.7,
+     "ticket_m_same": 106.8,
+     "sales_m_all": 112.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 106.5,
+     "customers_m_same": 101.2,
+     "ticket_m_same": 105.3,
+     "sales_m_all": 107.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    }
+   ]
+  },
+  "3397": {
+   "name": "トリドールホールディングス",
+   "scope": "丸亀製麺（国内）。客数＝うどんの販売杯数、客単価＝うどん購入時の金額、既存店＝18 か月連続で営業した店（他社と定義が違う）",
+   "freq": "M",
+   "route": "auto",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "2025-11〜2026-03 は元の表に年の表記が無く、月の並びから年を当てた（2026-03 の 106.9 だけ別の記載と照合済み）",
+    "2026-04・09 は未取得。4〜9 月の合計は 売上 100.4・客数 97.9・客単価 102.6",
+    "2026-11-25 に値下げ。11 月は 6 日分だけ反映、12 月度から丸 1 か月入る"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": 101.2,
+     "customers_m_same": 99.5,
+     "ticket_m_same": 101.7,
+     "sales_m_all": 104.5,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 100.6,
+     "customers_m_same": 99.3,
+     "ticket_m_same": 101.3,
+     "sales_m_all": 103.6,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 100.3,
+     "customers_m_same": 99.5,
+     "ticket_m_same": 100.9,
+     "sales_m_all": 104.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 102.2,
+     "customers_m_same": 103.5,
+     "ticket_m_same": 98.7,
+     "sales_m_all": 105.0,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 106.9,
+     "customers_m_same": 107.0,
+     "ticket_m_same": 99.9,
+     "sales_m_all": 108.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": null,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "missing"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 104.2,
+     "customers_m_same": 102.4,
+     "ticket_m_same": 101.8,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 93.0,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 97.5,
+     "customers_m_same": 95.1,
+     "ticket_m_same": 102.5,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 100.5,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": null,
+     "customers_m_same": null,
+     "ticket_m_same": null,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "missing"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 101.3,
+     "customers_m_same": 99.8,
+     "ticket_m_same": 101.4,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 105.5,
+     "customers_m_same": 106.8,
+     "ticket_m_same": 98.7,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok",
+     "note_flag": true,
+     "note_reason": "2026-11-25 に値下げ（11 月は 6 日分だけ反映）"
+    }
+   ]
+  },
+  "3563": {
+   "name": "FOOD & LIFE COMPANIES",
+   "scope": "国内スシロー。既存店＝開店後 15 か月目以降の店",
+   "freq": "M",
+   "route": "company_page",
+   "next_pub": null,
+   "next_pub_approx": true,
+   "notes": [
+    "発表は毎月 2 日ごろ",
+    "2026-07〜11 の全店は未取得",
+    "海外スシローの利益が国内を上回る（月次は国内のみ）"
+   ],
+   "rows": [
+    {
+     "m": "2025-11",
+     "sales_m_same": 109.4,
+     "customers_m_same": 102.6,
+     "ticket_m_same": 106.7,
+     "sales_m_all": 112.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2025-12",
+     "sales_m_same": 111.0,
+     "customers_m_same": 104.2,
+     "ticket_m_same": 106.6,
+     "sales_m_all": 113.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-01",
+     "sales_m_same": 106.2,
+     "customers_m_same": 101.3,
+     "ticket_m_same": 104.8,
+     "sales_m_all": 108.8,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-02",
+     "sales_m_same": 112.4,
+     "customers_m_same": 105.3,
+     "ticket_m_same": 106.8,
+     "sales_m_all": 115.4,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-03",
+     "sales_m_same": 105.4,
+     "customers_m_same": 101.4,
+     "ticket_m_same": 104.0,
+     "sales_m_all": 107.9,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-04",
+     "sales_m_same": 106.1,
+     "customers_m_same": 103.1,
+     "ticket_m_same": 102.9,
+     "sales_m_all": 108.3,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-05",
+     "sales_m_same": 110.5,
+     "customers_m_same": 107.7,
+     "ticket_m_same": 102.6,
+     "sales_m_all": 112.7,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-06",
+     "sales_m_same": 100.4,
+     "customers_m_same": 95.5,
+     "ticket_m_same": 105.2,
+     "sales_m_all": 102.7,
+     "pub_date": "2026-07-02",
+     "pub_approx": false,
+     "src": "company",
+     "status": "ok"
+    },
+    {
+     "m": "2026-07",
+     "sales_m_same": 107.7,
+     "customers_m_same": 103.7,
+     "ticket_m_same": 103.9,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-08",
+     "sales_m_same": 109.6,
+     "customers_m_same": 102.7,
+     "ticket_m_same": 106.7,
+     "sales_m_all": null,
+     "pub_date": "2026-09-02",
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-09",
+     "sales_m_same": 106.3,
+     "customers_m_same": 100.2,
+     "ticket_m_same": 106.1,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-10",
+     "sales_m_same": 113.7,
+     "customers_m_same": 107.0,
+     "ticket_m_same": 106.3,
+     "sales_m_all": null,
+     "pub_date": null,
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
+    },
+    {
+     "m": "2026-11",
+     "sales_m_same": 100.6,
+     "customers_m_same": 98.4,
+     "ticket_m_same": 102.2,
+     "sales_m_all": null,
+     "pub_date": "2026-12-02",
+     "pub_approx": false,
+     "src": "secondary",
+     "status": "ok"
     }
    ]
   }

@@ -2,7 +2,7 @@
  "meta": {
   "version": 1,
   "generated_at": "2026-10-30T07:00:00+09:00",
-  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る 2026-12-12: 月次売上の取り込み対象 7 銘柄に monthly（頻度・経路・項目・系列の切れ目）を追加。8218・9843・2730 の type を generic → retail_monthly。5892 は月次開示の終了により freq=Q。 2026-12-13: 月次を毎月開示する 15 銘柄の type を generic → retail_monthly、未分類 3 銘柄（9842・8173・141A）を追加。追う窓 6 銘柄（7564・9983・2702・9861・3397・7550）と 3563 に monthly を追加（route=auto は適時開示→検索の抜粋の順）。",
+  "note": "銘柄→業態タイプ・会社KPI・指標・trade_map・顧客対応の対応表。measured（r・n・lag・測定日）は R-E が四半期ごとに更新し、それ以外はメンテナンスPR。measured が無い／閾値未満（n<8 または |r|<0.5）の指標は表示に使わない。2026-10-30: プール・AI・内需の全銘柄に規則で type を付与（type_src に根拠）。generic は会社 KPI の辞書が無い型＝R-B は受注高・受注残・進捗率・通期予想だけを見る 2026-12-12: 月次売上の取り込み対象 7 銘柄に monthly（頻度・経路・項目・系列の切れ目）を追加。8218・9843・2730 の type を generic → retail_monthly。5892 は月次開示の終了により freq=Q。 2026-12-13: 月次を毎月開示する 15 銘柄の type を generic → retail_monthly、未分類 3 銘柄（9842・8173・141A）を追加。追う窓 6 銘柄（7564・9983・2702・9861・3397・7550）と 3563 に monthly を追加（route=auto は適時開示→検索の抜粋の順）。 2026-12-13（2 回目）: 追う窓 6 銘柄と 3563 の monthly に受け箱と経路（7564・2702 は tdnet）を記入。",
   "thresholds": {
    "min_n": 8,
    "min_abs_r": 0.5
@@ -2229,15 +2229,15 @@
    "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
    "monthly": {
     "freq": "M",
-    "route": "auto",
+    "route": "tdnet",
     "fields": [
      "sales_m_same",
      "customers_m_same",
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },
@@ -4155,8 +4155,8 @@
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },
@@ -4567,8 +4567,8 @@
      "sales_m_all",
      "ov_stores_m"
     ],
-    "paste": null,
-    "since": null
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11"
    }
   },
   "3569": {
@@ -14594,8 +14594,8 @@
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },
@@ -14627,15 +14627,15 @@
    "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
    "monthly": {
     "freq": "M",
-    "route": "auto",
+    "route": "tdnet",
     "fields": [
      "sales_m_same",
      "customers_m_same",
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },
@@ -19560,8 +19560,8 @@
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },
@@ -19963,15 +19963,15 @@
    "note": "規則で付与した業態タイプ（profile_cache の業種・業態文）。人の確認で type を直してよい。measured は R-E が書く",
    "monthly": {
     "freq": "M",
-    "route": "auto",
+    "route": "company_page",
     "fields": [
      "sales_m_same",
      "customers_m_same",
      "ticket_m_same",
      "sales_m_all"
     ],
-    "paste": null,
-    "since": null,
+    "paste": "monthly_sales_paste.json",
+    "since": "2025-11",
     "window": true
    }
   },

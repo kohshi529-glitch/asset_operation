@@ -425,6 +425,12 @@ details.stgd summary{cursor:pointer;font-weight:700;padding:4px 0}
 .holdbar button{background:#1d3a40;border:1px solid #33565c;border-radius:8px;color:#b7d6d0;padding:8px 12px;font-size:13px;cursor:pointer}
 .holdbar button.pri{background:#123d33;border-color:#1f6b57;color:#48e0b0;font-weight:600}
 .holdnote{font-size:11px;color:#8fb3ad;line-height:1.6;margin:0 0 10px}
+.srchist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:11px;color:#8fb3ad}
+.srchist button{background:#0f2429;border:1px solid #2b444a;border-radius:999px;color:#b7d6d0;font-size:12px;padding:2px 10px;cursor:pointer}
+.holdx.add{border-color:#1f6b57;color:#48e0b0}
+.holdx.done{border-color:#2b444a;color:#6f8a86;cursor:default}
+.srcout{border:1px dashed #3a4763;border-radius:10px;padding:10px 12px;margin:8px 0;color:#c9d1e0;font-size:13px;line-height:1.6}
+.srcout b{color:#e5e9f0}
 .holdx{float:right;background:none;border:1px solid #2b444a;border-radius:6px;color:#8fb3ad;font-size:11px;padding:1px 7px;cursor:pointer;margin-left:6px}
 @media (max-width:480px){ .perchip{display:none} .vgchip .vgfull{display:none} }
 </style></head><body><div class='wrap'>
@@ -454,6 +460,7 @@ details.stgd summary{cursor:pointer;font-weight:700;padding:4px 0}
 <button id='tab-range' onclick="switchTab('range')">📦レンジ台帳</button>
 <button id='tab-sig' onclick="switchTab('sig')">📈打率</button>
 <button id='tab-hold' onclick="switchTab('hold')">🧳保有</button>
+<button id='tab-search' onclick="switchTab('search')">🔍検索</button>
 <button id='tab-changepoint' onclick="switchTab('changepoint')">🔔変化点</button>
 <button id='tab-methods' onclick="switchTab('methods')">📋5手法</button>
 <button id='tab-granville' onclick="switchTab('granville')">📐グランビル</button>
@@ -475,11 +482,12 @@ details.stgd summary{cursor:pointer;font-weight:700;padding:4px 0}
 <div id='panel-range' class='panel'></div>
 <div id='panel-sig' class='panel'></div>
 <div id='panel-hold' class='panel'></div>
+<div id='panel-search' class='panel'></div>
 <div id='panel-changepoint' class='panel'></div>
 <div id='panel-methods' class='panel'></div>
 <div id='panel-granville' class='panel'></div>
 <div id='panel-legend' class='panel'></div>
-<footer>board.html（D3 2026-09-15 ＋ D4 2026-09-23 ＋ D5 2026-09-26 ＋ D9/D10/D11 2026-10-07 ＋ D12 2026-10-08 ＋ D17〜D20 2026-10-24/25 ＋ D21〜D23 2026-10-28 ＋ D24/D25 2026-10-31 ＋ D26 2026-11-01 ＋ D27 2026-11-05 ＋ D28 2026-11-06 ＋ D29 2026-11-08 ＋ D30 2026-11-11 ＋ D31 2026-11-16 ＋ D32 2026-11-19 ＋ D33 2026-11-25 ＋ D34 2026-11-26 ＋ D35 2026-11-26 ＋ D36 2026-11-28 ＋ D37 2026-11-28 ＋ D38 2026-12-05 ＋ D39 2026-12-06）／ 唯一の正 master.json から描画（grades.json・pool_bars.json は表示補助）。候補は各手法ルーティンのPRマージで更新される。🤷🏦・4色・熟成は表示であり判定・順位は変えない。</footer>
+<footer>board.html（D3 2026-09-15 ＋ D4 2026-09-23 ＋ D5 2026-09-26 ＋ D9/D10/D11 2026-10-07 ＋ D12 2026-10-08 ＋ D17〜D20 2026-10-24/25 ＋ D21〜D23 2026-10-28 ＋ D24/D25 2026-10-31 ＋ D26 2026-11-01 ＋ D27 2026-11-05 ＋ D28 2026-11-06 ＋ D29 2026-11-08 ＋ D30 2026-11-11 ＋ D31 2026-11-16 ＋ D32 2026-11-19 ＋ D33 2026-11-25 ＋ D34 2026-11-26 ＋ D35 2026-11-26 ＋ D36 2026-11-28 ＋ D37 2026-11-28 ＋ D38 2026-12-05 ＋ D39 2026-12-06 ＋ D40 2026-12-19）／ 唯一の正 master.json から描画（grades.json・pool_bars.json は表示補助）。候補は各手法ルーティンのPRマージで更新される。🤷🏦・4色・熟成は表示であり判定・順位は変えない。</footer>
 </div>
 <button class='fab' id='backtab' onclick='scrollToTabbar()' aria-label='タブバーへ戻る'>▲タブへ戻る</button>
 <script>
@@ -987,7 +995,7 @@ function scrollToTabbar(){
   scrollToY(absTop(tb)-TAB_OFFSET);
 }
 function switchTab(which){
-  ['nightgate','changepoint','methods','granville','ai','dm','an','sr','alpha','range','sig','watch','hold','legend'].forEach(t=>{
+  ['nightgate','changepoint','methods','granville','ai','dm','an','sr','alpha','range','sig','watch','hold','search','legend'].forEach(t=>{
     const p=document.getElementById('panel-'+t), b=document.getElementById('tab-'+t);
     if(!p||!b)return;
     const on=(t===which);
@@ -2877,6 +2885,8 @@ function renderLegend(){
     ${tr.map(row).join('')}
     <h3>💴 配当・🎁優待・📆権利対象（D8）</h3>
     <div class='note'>💴チップ＝①-8 v1.38 が kabutan の既読ページから読んだ予想配当（年間または中間／期末）と、minkabu の優待ページで確かめた優待の有無・優待権利月（grades.json の fy/rm/dvi/dvf/dva/yt/ym）。未取得の銘柄には出ない（初回は保有・PASS から順に埋まる）。<br>📆権利対象チップ＝今日〜次の営業日に権利付き最終日／権利落ち日があり、かつその月がこの銘柄の権利月（配当または優待）に含まれるときだけ出る。「現在値→落ち後目安（−x円・−y%）」は該当する配当を現在値から引いたもので、公表値からの計算（推定ではない）。優待分は含まないので、🎁付きの銘柄は目安より大きく落ちうる。「直近5日 ±z%」は権利取り前に上がってきた幅（pool_bars の直近5本）で、落ち後に剥落しうる分の目安。SL との比較は出さない（stop の反映は実弾ボード側の運用に依存するため）。権利月が未取得の銘柄は「📆権利月不明」。権利月が違う銘柄には何も出ない（＝今回の権利落ちの影響は限定的）。</div>
+    <h3>🔍 検索 タブ（D40）</h3>
+    <div class='note'>その場かぎりの銘柄確認。コード（4 桁・英字入りも可。空白かカンマ区切りで 10 件まで）を入れると、🧳保有タブと同じカード（ゲート判定・業績・値頃感・PER×業種中央値・📈文脈・🕯形態・📅決算）を出す。<b>保存しない</b>: 入れたコードも直近 5 件の履歴も、このページを開いている間だけ（再読み込みで消える・端末にも書かない・どこにも送らない）。「🧳保有に追加」を押したときだけ、この端末の保有の一覧に入る。候補外＝当夜の候補プールに無い銘柄。台帳外＝grades.json・pool_bars.json にも無い銘柄（評価の材料なし・推定で埋めない）。URL の末尾に <b>#q-4475</b>（複数は <b>#q-4475-8766</b>）を付けて開くと、このタブがそのコードを表示した状態で開く（読んだあと URL から消す）。当夜の判定・提案履歴には影響しない。</div>
     <h3>📦 レンジ台帳 タブ（D39）</h3>
     <div class='note'>①-S9 上昇レンジ台帳（range_ledger.json）を直接読む新タブ。上段は帯入り（押し目の帯に入った銘柄）のカードで、型（指値 (a) 25 日線 +0.5%／(b) 押し安値 +0.5%・損切り・利確＝レンジ上端 −1%・R）と注意書き。中段は台帳（第 1 層・群と状態で絞り込み）。「網の答え合わせ」は 8 月の型の 6 銘柄と仕様の仮置き 7 銘柄が台帳に入ったか・落ちた理由。台帳が空のうちは「まだ空」と出る（空の JSON で壊れないことを PR #953 で確認）。master.json には触れない。表示のみで判定・順位は変えない。</div>
     <h3>🎯 群内アルファ タブ（D38）</h3>
@@ -2964,12 +2974,15 @@ function holdNameOf(code,ng,pool){
   if(ng&&ng.name) return ng.name;
   if(pool&&pool[code]&&pool[code].name) return pool[code].name;
   const g=gradesOf(code); if(g&&g.n) return g.n;
+  const f=flowRowOf(code); if(f&&f.name) return f.name; // D40: 受け箱 watch_paste の銘柄は①-S7 フロースキャンにだけ名前がある
   return null;
 }
+function flowRowOf(code){ try{ const st=FLOW_TODAY&&FLOW_TODAY.status; if(!Array.isArray(st)) return null; const c=String(code); for(let i=0;i<st.length;i++){ if(st[i]&&String(st[i].code)===c) return st[i]; } }catch(e){} return null; }
 function holdCloseOf(code,ng){
   if(ng&&typeof ng.close==='number') return {close:ng.close,src:'ゲート',day:ng.base_day||null};
   const bars=BARS&&BARS[String(code)];
   if(Array.isArray(bars)&&bars.length){ const b=bars[bars.length-1]; if(typeof +b[4]==='number'&&isFinite(+b[4])) return {close:+b[4],src:'pool_bars',day:b[0]}; }
+  const f=flowRowOf(code); if(f&&typeof f.close==='number'&&isFinite(f.close)) return {close:f.close,src:'フロースキャン',day:FLOW_TODAY.base_day||(FLOW_TODAY.meta&&FLOW_TODAY.meta.base_day)||null}; // D40: grades の px（取得日が古いことがある）より先に当夜の終値
   const g=gradesOf(code); if(g&&typeof g.px==='number') return {close:g.px,src:'grades',day:(g.at||'').slice(0,10)||null};
   return {close:null,src:null,day:null};
 }
@@ -2981,12 +2994,16 @@ function holdEarnChip(code,ng){
   if(n<0) return '';
   return earningsChip({'窓残り営業日':n,'発表日':nx});
 }
-function holdCard(code,NG,POOL){
+function holdCard(code,NG,POOL,mode){
   const ng=(NG&&NG[String(code)])||null;
   const name=holdNameOf(code,ng,POOL);
   const px=holdCloseOf(code,ng);
-  const methodHtml=(ng?entryMarkChips(ng):`<span class='memochip' title='当夜の候補プールに無い（保有のみ）'>候補外</span>`)
-    +`<button class='holdx' onclick="holdRemove('${esc(code)}')" title='この端末の一覧から外す'>✕ 外す</button>`;
+  const inHold=(mode==='search')&&holdLoad().indexOf(String(code))>=0;
+  const btn=(mode==='search')
+    ?(inHold?`<button class='holdx done' disabled title='🧳保有タブに登録済み'>🧳保有に登録済み</button>`
+            :`<button class='holdx add' onclick="searchToHold('${esc(code)}')" title='押したときだけ、この端末の🧳保有タブの一覧に入る'>🧳保有に追加</button>`)
+    :`<button class='holdx' onclick="holdRemove('${esc(code)}')" title='この端末の一覧から外す'>✕ 外す</button>`;
+  const methodHtml=(ng?entryMarkChips(ng):`<span class='memochip' title='当夜の候補プールに無い'>候補外</span>`)+btn;
   let caution='';
   try{ caution=ng?cautionChips(code,entryBranches(ng)):(trendChipsFromBars(code)+patternChips(code)+sectorChip(code)); }catch(e){ caution=sectorChip(code); }
   const gate=ng?gateChipGuarded(ng):`<span class='vtxt' title='当夜のゲート判定なし（候補外）'>—</span>`;
@@ -2996,11 +3013,79 @@ function holdCard(code,NG,POOL){
     const lines=normalizeHeadline(headlineToText(ng.headline)).split('\n').filter(l=>l&&l.indexOf('【戦略】')!==0).slice(0,4).join('\n');
     if(lines) hl=`<details class='headline'><summary>📌ヘッドライン</summary><div class='hlbody'>${esc(lines)}</div></details>`;
   }else{ const p=PROF&&PROF[String(code)]; if(p&&p.gyotai) hl=`<details class='headline'><summary>📌ヘッドライン</summary><div class='hlbody'>${esc('業態: '+p.gyotai)}</div></details>`; }
-  const meta=`<div class='smeta'>${px.close!=null?`現在値 ${esc(fmtPrice(px.close))}円（${esc(px.day||'—')}・${esc(px.src||'—')}）${chgInline(code,px.close)}`:'現在値 取得不可（pool_bars／grades に無し）'}${name==null?'　銘柄名 未取得':''}</div>`;
+  const meta=`<div class='smeta'>${px.close!=null?`現在値 ${esc(fmtPrice(px.close))}円（${esc(px.day||'—')}・${esc(px.src||'—')}）${chgInline(code,px.close)}`:'現在値 取得不可（pool_bars／フロースキャン／grades に無し）'}${name==null?'　銘柄名 未取得':''}</div>`;
   const gq=gradesOf(code); const unk=!(gq&&gq.nx)&&!(ng&&earningsInfo(ng)&&earningsInfo(ng).n!=null);
   return card5({code:code,name:name||'—',close:px.close,
     methodHtml:methodHtml, cautionHtml:caution, earnHtml:holdEarnChip(code,ng), judgeHtml:judgeHtml, propHtml:'', bodyHtml:meta+hl, unkBand:unk});
 }
+// ===== 🔍検索タブ（D40・2026-12-19）=====
+// 目的: その場かぎりの銘柄確認。🧳保有タブと同じカード（holdCard）を使い回すが、コードは**どこにも保存しない**。
+//   状態はこのページのメモリ（変数）だけ。再読み込み・タブを閉じると消える。localStorage には「🧳保有に追加」を押したときだけ書く（保有の領域）。
+//   当夜の判定・提案履歴には一切影響しない（表示だけ・送信なし）。
+// 入口: (1) 入力欄（空白・カンマ区切りで最大 10 件） (2) URL の #q-4475 / #q-4475-8766（フラグメントはサーバーに送られない。読んだら消す）
+const SEARCH_MAX=10, SEARCH_HIST_MAX=5;
+let SEARCH_CODES=[], SEARCH_HIST=[], SEARCH_MSG='';
+function searchSet(codes){
+  const uniq=[]; codes.forEach(c=>{ if(uniq.indexOf(c)<0) uniq.push(c); });
+  SEARCH_MSG=uniq.length>SEARCH_MAX?`一度に表示できるのは ${SEARCH_MAX} 件まで（先頭 ${SEARCH_MAX} 件を表示・残り ${uniq.length-SEARCH_MAX} 件は未表示）`:'';
+  SEARCH_CODES=uniq.slice(0,SEARCH_MAX);
+  SEARCH_CODES.slice().reverse().forEach(c=>{ SEARCH_HIST=SEARCH_HIST.filter(x=>x!==c); SEARCH_HIST.unshift(c); });
+  SEARCH_HIST=SEARCH_HIST.slice(0,SEARCH_HIST_MAX);
+}
+function searchGo(){ const el=document.getElementById('search-in'); if(!el) return; const codes=holdParse(el.value); if(!codes.length){ SEARCH_MSG='コードを読み取れませんでした（4 桁。英字入りも可）'; searchRerender(); return; } searchSet(codes); searchRerender(); }
+function searchShow(code){ searchSet([String(code)]); searchRerender(); }
+function searchClear(){ SEARCH_CODES=[]; SEARCH_MSG=''; searchRerender(); }
+function searchToHold(code){ const cur=holdLoad(); if(cur.indexOf(String(code))<0){ cur.push(String(code)); holdSave(cur); } holdRerender(); searchRerender(); }
+function searchRerender(){ const el=document.getElementById('panel-search'); if(el&&LAST_D){ try{ el.innerHTML=renderSearch(LAST_D,(LAST_D.pipeline&&LAST_D.pipeline.runs)||{}); }catch(e){ el.innerHTML=`<div class='err'>検索タブの描画でエラー: ${esc((e&&e.message)||e)}</div>`; } } }
+function searchFromHash(){
+  try{
+    const h=location.hash||''; const m=h.match(/^#q-([0-9A-Za-z\-]+)$/);
+    if(!m) return false;
+    const codes=holdParse(m[1].split('-').join(' '));
+    history.replaceState(null,'',location.pathname+location.search); // 再読み込みで残さない・履歴にコードを残さない
+    if(!codes.length) return false;
+    searchSet(codes); return true;
+  }catch(e){ return false; }
+}
+function searchKnown(code,NG,POOL){
+  const c=String(code);
+  if(NG&&NG[c]) return true; if(POOL&&POOL[c]) return true; if(gradesOf(c)) return true; if(flowRowOf(c)) return true;
+  const b=BARS&&BARS[c]; return Array.isArray(b)&&b.length>0;
+}
+function renderSearch(d,runs){
+  return safeSection('sec-search','🔍 検索',()=>{
+    const NG={}; (((d.night_gate&&d.night_gate.results)||[])).forEach(r=>{ if(r&&r.code!=null) NG[String(r.code)]=r; });
+    const POOL=(d.night_gate&&d.night_gate.pool)||{};
+    const codes=SEARCH_CODES;
+    const bar=`<div class='holdbar'>
+      <input id='search-in' type='text' inputmode='text' placeholder='コードで確認（例: 4475 または 4475, 8766）' onkeydown="if(event.key==='Enter'){searchGo();}">
+      <button class='pri' onclick='searchGo()'>表示</button>
+      <button onclick='searchClear()'>クリア</button>
+    </div>`;
+    const hist=SEARCH_HIST.length?`<div class='srchist'><span>直近:</span>${SEARCH_HIST.map(c=>{ const n=holdNameOf(c,NG[c],POOL); return `<button onclick="searchShow('${esc(c)}')">${esc(c)}${n?' '+esc(n):''}</button>`; }).join('')}</div>`:'';
+    const note=`<div class='holdnote'>その場かぎりの確認用です。入れたコードは<b>保存されず、どこにも送信されません</b>（再読み込み・タブを閉じると消える。直近の ${SEARCH_HIST_MAX} 件もこのページを開いている間だけ）。カードの中身は🧳保有タブと同じ物差し。「🧳保有に追加」を押したときだけ、この端末の保有の一覧に入ります。当夜の判定・提案履歴には影響しません。一度に ${SEARCH_MAX} 件まで。</div>`;
+    const msg=SEARCH_MSG?`<div class='empty'>${esc(SEARCH_MSG)}</div>`:'';
+    let body;
+    if(!codes.length){ body=`<div class='empty'>コードを入れて「表示」を押してください。</div>`; }
+    else{
+      const known=codes.filter(c=>searchKnown(c,NG,POOL));
+      const inPool=codes.filter(c=>NG[c]).length;
+      body=`<div class='ngsum'><span class='ngchip'>表示 <b>${codes.length}</b></span><span class='ngchip'>候補プール内 <b>${inPool}</b></span><span class='ngchip'>候補外 <b>${known.length-inPool}</b></span><span class='ngchip'>台帳外 <b>${codes.length-known.length}</b></span></div>`
+        + codes.map(c=>{
+            if(!searchKnown(c,NG,POOL)) return `<div class='srcout'><b>${esc(c)}</b>　台帳外（評価の材料なし）<br>このコードは grades.json・pool_bars.json・当夜の候補プールのどこにもありません。上場したばかりの銘柄や、母集団に入っていない銘柄です。値は推定で埋めません。</div>`;
+            try{ return holdCard(c,NG,POOL,'search'); }catch(e){ return `<div class='srcout'><b>${esc(c)}</b>　カードの描画でエラー: ${esc((e&&e.message)||e)}</div>`; }
+          }).join('');
+    }
+    const r=runs.night_gate;
+    const fresh=(r&&r.status==='done')?`ゲート最終実行 <b>${esc(r.trading_day)}</b>${GRADES_DAY?`／grades <b>${esc(GRADES_DAY)}</b>`:''}`:'';
+    return `<section class='mth' id='sec-search'>
+      <div class='mhead'><span>🔍</span><span class='mname'>検索（その場かぎりの銘柄確認）</span><span class='cnt'>${codes.length}件</span><span class='fresh'>${fresh}</span></div>
+      ${bar}${hist}${note}${msg}${body}
+      <a class='totop' onclick='scrollTop()'>▲タブへ</a>
+    </section>`;
+  });
+}
+window.addEventListener('hashchange',()=>{ if(LAST_D&&searchFromHash()){ searchRerender(); switchTab('search'); } });
 function renderHold(d,runs){
   return safeSection('sec-hold','🧳 保有',()=>{
     const fromHash=holdFromHash();
@@ -3182,6 +3267,8 @@ function render(d){
   document.getElementById('panel-watch').innerHTML=renderWatch(d,runs);
   // ===== タブ⑤b: 🧳保有（端末内のコード一覧を候補と同じ物差しで評価。D5） =====
   try{ document.getElementById('panel-hold').innerHTML=renderHold(d,runs); }catch(e){ document.getElementById('panel-hold').innerHTML=`<div class='err'>保有タブの描画でエラー: ${esc((e&&e.message)||e)}</div>`; }
+  // ===== タブ⑤c: 🔍検索（D40。保存しない・メモリだけ。URL の #q-コード で開いたときはこのタブを前に出す） =====
+  { const viaHash=searchFromHash(); searchRerender(); if(viaHash){ try{ switchTab('search'); }catch(e){} } }
 
   // ===== タブ⑥: 📖凡例（静的） =====
   try{ document.getElementById('panel-legend').innerHTML=renderLegend(); }catch(e){ document.getElementById('panel-legend').innerHTML=`<div class='err'>凡例の描画でエラー: ${esc((e&&e.message)||e)}</div>`; }

@@ -9049,14 +9049,16 @@
         "layer": "L1",
         "schedule": "日曜 19:30 JST（cron 30 10 * * 0 UTC）",
         "status": "active",
-        "version": "v4.1",
-        "canon": "pcanon_ipo_check_20260815_1720.md",
+        "version": "v4.3",
+        "canon": "pcanon_ipo_check_20261221_0730.md",
         "writes": [
           "ipo",
-          "catalyst_schedule"
+          "catalyst_schedule",
+          "ipo_path.json",
+          "ipo_scores.json"
         ],
         "depends_on": [],
-        "notes": "v4 で平日毎日→週1。JPX 第一ソース・7軸21点・三層記載様式。非営業日スキップ事故の封じ込め、遅延再実行プロトコル。v4.1 で master.json 書き出し規約を追加。"
+        "notes": "v4 で平日毎日→週1。JPX 第一ソース・7軸21点・三層記載様式。非営業日スキップ事故の封じ込め、遅延再実行プロトコル。v4.1 で master.json 書き出し規約を追加。 v4.3（2026-12-21）で経路台帳 ipo_path.json・軸ごとの点の台帳 ipo_scores.json・採点の取り直し・合図の条件変更（15 点以上／上場 20 営業日以上／10 日安値を割っていない）。"
       },
       {
         "id": "weekly_sync",
@@ -11255,6 +11257,7 @@
         "name": "チャットプラス",
         "listed_date": "2026-07-15",
         "first_multiple": 2.11,
+        "score": null,
         "final_verdict": "取得不可",
         "summary": "初値2,284円(公募比2.11倍)から調整。10/16終値1,242円(公募比+15.0%)。上場後62営業日で観察終了"
       },
@@ -11263,6 +11266,7 @@
         "name": "ティアフォー",
         "listed_date": "2026-07-22",
         "first_multiple": 0.93,
+        "score": 11,
         "final_verdict": "👀様子見",
         "summary": "上場76営業日で観察終了。初値1,009円(公募割れ)→11/13終値2,033円(公募比+87.4%)。ルネサス協業で急騰後調整"
       },
@@ -11271,6 +11275,7 @@
         "name": "アイ・グリッド・ソリューションズ",
         "listed_date": "2026-07-29",
         "first_multiple": 1.24,
+        "score": 17,
         "final_verdict": "🔥強注目",
         "summary": "上場71営業日で観察終了。初値953円(公募+23.8%)→11/13終値631円(公募比-18.1%)。増収増益も株価は軟調"
       },
@@ -11279,6 +11284,7 @@
         "name": "ビーエイブル",
         "listed_date": "2026-07-29",
         "first_multiple": 1.73,
+        "score": 14,
         "final_verdict": "⚡注目",
         "summary": "上場71営業日で観察終了。初値1,212円(公募+73.1%)→11/13終値1,102円(公募比+57.4%)。高値1,565円から調整"
       },
@@ -11287,6 +11293,7 @@
         "name": "エブリー",
         "listed_date": "2026-08-04",
         "first_multiple": 1.28,
+        "score": 10,
         "final_verdict": "👀様子見",
         "summary": "上場67営業日で観察終了。初値294円(公募+27.8%)→11/13終値168円(公募比-27.0%)。最高益見通しも下落基調"
       },
@@ -11295,6 +11302,7 @@
         "name": "WHI Holdings",
         "listed_date": "延期(当初2026-12-15)",
         "first_multiple": null,
+        "score": null,
         "final_verdict": "上場延期",
         "summary": "12/07 情報漏洩事案対応優先で売出中止・上場延期(仮条件2,340-2,460円)。新日程未定"
       },
@@ -11303,6 +11311,7 @@
         "name": "Berry",
         "listed_date": "延期(当初2026-12-18)",
         "first_multiple": null,
+        "score": null,
         "final_verdict": "上場延期",
         "summary": "12/09 上場延期(トレーダーズ)。仮条件870-890円・BB12/1-8済、新日程未定"
       },
@@ -11311,6 +11320,7 @@
         "name": "KOMPEITO",
         "listed_date": "2026-09-11",
         "first_multiple": 0.93,
+        "score": 10,
         "final_verdict": "👀様子見",
         "summary": "上場65営業日で観察終了。初値1,480円→12/18終値1,720円(公募比+7.5%)"
       },
@@ -11319,6 +11329,7 @@
         "name": "オリバー",
         "listed_date": "2026-09-16",
         "first_multiple": 1.02,
+        "score": 13,
         "final_verdict": "⚡注目",
         "summary": "上場62営業日で観察終了。初値310円→12/18終値312円(公募比+2.3%)"
       },
@@ -11327,6 +11338,7 @@
         "name": "オーディオストック",
         "listed_date": "2026-09-16",
         "first_multiple": 1.47,
+        "score": 17,
         "final_verdict": "🔥強注目",
         "summary": "上場62営業日で観察終了。初値1,554円→12/18終値882円(公募比-16.8%)"
       },
@@ -11335,6 +11347,7 @@
         "name": "Skyfall",
         "listed_date": "2026-09-17",
         "first_multiple": 1.17,
+        "score": 16,
         "final_verdict": "🔥強注目",
         "summary": "上場61営業日で観察終了。初値1,760円→12/18終値928円(公募比-38.1%)"
       }

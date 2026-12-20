@@ -9796,14 +9796,14 @@
         ]
       },
       "watch_tracker": {
-        "generated_at": "2026-12-18T12:37:39Z",
+        "generated_at": "2026-12-20T12:37:10Z",
         "trading_day": "2026-12-18",
         "status": "done",
         "source": "watch_tracker",
-        "memo": "run_at=2026-12-18T12:37:39Z; base_day=2026-12-18(①-8追従)。価格 query1 取得成功207/207。新規シード39・再点灯26・closed移動41。熟成: 新規登録0(vg true 15)・トリガー0。",
-        "seeded": 39,
-        "active": 207,
-        "ripen_active": 15,
+        "memo": "run_at=2026-12-20T12:32:46Z; base_day=2026-12-18(①-8追従・日曜夜準備実行)。価格 query1 取得成功215/215。新規シード6・再点灯21・closed移動0。熟成: 新規登録2(vg true 17)・トリガー0。",
+        "seeded": 6,
+        "active": 215,
+        "ripen_active": 17,
         "ripen_triggered": 0
       },
       "ai_scan": {
@@ -252125,7 +252125,7 @@
     }
   ],
   "watchlist": {
-    "updated_at": "2026-12-18T12:37:39Z",
+    "updated_at": "2026-12-20T12:37:10Z",
     "base_day": "2026-12-18",
     "entries": [
       {
@@ -259557,7 +259557,7 @@
         "watch_class": "待ち",
         "seed_day": "2026-12-18",
         "seed_price": 1297.0,
-        "seed_grade": "🔥絶好調",
+        "seed_grade": "⚡好調",
         "ref_high": 1297.0,
         "ma5": 1234.4,
         "ma25": 1237.64,
@@ -259697,7 +259697,7 @@
         "watch_class": "即断",
         "seed_day": "2026-12-18",
         "seed_price": 2219.5,
-        "seed_grade": "✅順調",
+        "seed_grade": "⚡好調",
         "ref_high": null,
         "ma5": 2240.6,
         "ma25": 2350.82,
@@ -259707,16 +259707,16 @@
         "dist_to_zone_pct": null,
         "status": "judge_now",
         "status_reason": null,
-        "signal": "本日判断（25MA乖離-5.59%・5日レンジ位置12%｜✅順調｜堅調）",
+        "signal": "本日判断（25MA乖離-5.59%・5日レンジ位置12%｜⚡好調｜堅調）",
         "history": [
           {
             "date": "2026-12-18",
             "close": 2219.5,
-            "note": "本日判断（25MA乖離-5.59%・5日レンジ位置12%｜✅順調｜堅調）"
+            "note": "本日判断（25MA乖離-5.59%・5日レンジ位置12%｜⚡好調｜堅調）"
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離-5.59%・5日レンジ位置12%｜✅順調｜堅調"
+        "judge_detail": "25MA乖離-5.59%・5日レンジ位置12%｜⚡好調｜堅調"
       },
       {
         "code": "8966",
@@ -260369,7 +260369,7 @@
         "watch_class": "待ち",
         "seed_day": "2026-12-18",
         "seed_price": 1242.0,
-        "seed_grade": "⚡好調",
+        "seed_grade": "🔥絶好調",
         "ref_high": 1242.0,
         "ma5": 1211.2,
         "ma25": 1227.48,
@@ -260481,7 +260481,7 @@
         "watch_class": "待ち",
         "seed_day": "2026-12-18",
         "seed_price": 1440.0,
-        "seed_grade": null,
+        "seed_grade": "✅順調",
         "ref_high": 1440.0,
         "ma5": 1418.6,
         "ma25": 1440.44,
@@ -260621,7 +260621,7 @@
         "watch_class": "即断",
         "seed_day": "2026-12-18",
         "seed_price": 1704.0,
-        "seed_grade": null,
+        "seed_grade": "⚡好調",
         "ref_high": null,
         "ma5": 1704.2,
         "ma25": 1677.88,
@@ -260631,16 +260631,257 @@
         "dist_to_zone_pct": null,
         "status": "judge_now",
         "status_reason": null,
-        "signal": "本日判断（25MA乖離1.56%・5日レンジ位置51%｜取得不可｜堅調）",
+        "signal": "本日判断（25MA乖離1.56%・5日レンジ位置51%｜⚡好調｜堅調）",
         "history": [
           {
             "date": "2026-12-18",
             "close": 1704.0,
-            "note": "本日判断（25MA乖離1.56%・5日レンジ位置51%｜取得不可｜堅調）"
+            "note": "本日判断（25MA乖離1.56%・5日レンジ位置51%｜⚡好調｜堅調）"
           }
         ],
         "fetch_fail_days": 0,
-        "judge_detail": "25MA乖離1.56%・5日レンジ位置51%｜取得不可｜堅調"
+        "judge_detail": "25MA乖離1.56%・5日レンジ位置51%｜⚡好調｜堅調"
+      },
+      {
+        "code": "2726",
+        "name": "PAL GROUP Holdings Co., Ltd.",
+        "branch": "choruko_reversal",
+        "watch_class": "即断",
+        "seed_day": "2026-12-18",
+        "seed_price": 1350.0,
+        "seed_grade": "✅順調",
+        "ref_high": null,
+        "ma5": 1370.6,
+        "ma25": 1432.24,
+        "last_close": 1350.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "judge_now",
+        "status_reason": null,
+        "signal": "本日判断（25MA乖離-5.74%・5日レンジ位置17%｜✅順調｜堅調）",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 1350.0,
+            "note": "本日判断（25MA乖離-5.74%・5日レンジ位置17%｜✅順調｜堅調）"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "judge_detail": "25MA乖離-5.74%・5日レンジ位置17%｜✅順調｜堅調"
+      },
+      {
+        "code": "6412",
+        "name": "Heiwa Holdings Inc.",
+        "branch": "choruko_reversal",
+        "watch_class": "即断",
+        "seed_day": "2026-12-18",
+        "seed_price": 1953.0,
+        "seed_grade": "✅順調",
+        "ref_high": null,
+        "ma5": 1961.6,
+        "ma25": 2034.68,
+        "last_close": 1953.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "judge_now",
+        "status_reason": null,
+        "signal": "本日判断（25MA乖離-4.01%・5日レンジ位置38%｜✅順調｜堅調）",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 1953.0,
+            "note": "本日判断（25MA乖離-4.01%・5日レンジ位置38%｜✅順調｜堅調）"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "judge_detail": "25MA乖離-4.01%・5日レンジ位置38%｜✅順調｜堅調"
+      },
+      {
+        "code": "460A",
+        "name": "Ｇ－ＢＲＡＮＵ",
+        "branch": "stf_kakuhen",
+        "watch_class": "両面",
+        "seed_day": "2026-12-18",
+        "seed_price": 1420.0,
+        "seed_grade": "🔥絶好調",
+        "ref_high": 1420.0,
+        "ma5": 1349.0,
+        "ma25": 1137.32,
+        "last_close": 1420.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": 4.0,
+        "status": "judge_now",
+        "status_reason": null,
+        "signal": "本日判断（25MA乖離24.85%・5日レンジ位置92%｜🔥絶好調｜堅調）／押し目待ち中(あと4.0%)",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 1420.0,
+            "note": "本日判断（25MA乖離24.85%・5日レンジ位置92%｜🔥絶好調｜堅調）／押し目待ち中(あと4.0%)"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "zone_hit": false,
+        "judge_detail": "25MA乖離24.85%・5日レンジ位置92%｜🔥絶好調｜堅調"
+      },
+      {
+        "code": "7832",
+        "name": "バンダイナムコホールディングス",
+        "branch": "sr_momentum",
+        "watch_class": "待ち",
+        "seed_day": "2026-12-18",
+        "seed_price": 7162.0,
+        "seed_grade": "⚡好調",
+        "ref_high": 7162.0,
+        "ma5": 7099.6,
+        "ma25": 7165.52,
+        "last_close": 7162.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": 4.0,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "押し目待ち中(あと4.0%)",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 7162.0,
+            "note": "押し目待ち中(あと4.0%)"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "zone_hit": false
+      },
+      {
+        "code": "2809",
+        "name": "キユーピー",
+        "branch": "dm_momentum",
+        "watch_class": "待ち",
+        "seed_day": "2026-12-18",
+        "seed_price": 4697.0,
+        "seed_grade": "⚡好調",
+        "ref_high": 4697.0,
+        "ma5": 4772.6,
+        "ma25": 4856.04,
+        "last_close": 4697.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": 4.0,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "押し目待ち中(あと4.0%)",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 4697.0,
+            "note": "押し目待ち中(あと4.0%)"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "zone_hit": false
+      },
+      {
+        "code": "2670",
+        "name": "エービーシー・マート",
+        "branch": "dm_momentum",
+        "watch_class": "待ち",
+        "seed_day": "2026-12-18",
+        "seed_price": 3261.0,
+        "seed_grade": "✅順調",
+        "ref_high": 3261.0,
+        "ma5": 3278.6,
+        "ma25": 3277.88,
+        "last_close": 3261.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": 4.0,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "押し目待ち中(あと4.0%)",
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 3261.0,
+            "note": "押し目待ち中(あと4.0%)"
+          }
+        ],
+        "fetch_fail_days": 0,
+        "zone_hit": false
+      },
+      {
+        "code": "3486",
+        "name": "Global Link Management Inc.",
+        "branch": "value_gap",
+        "watch_class": "熟成",
+        "seed_day": "2026-12-18",
+        "seed_price": 1934.0,
+        "seed_grade": "⚡好調",
+        "ref_high": null,
+        "ma5": 1938.4,
+        "ma25": 1959.92,
+        "last_close": 1934.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "熟成監視中（窓残60営業日）",
+        "vg_snapshot": {
+          "per": 5.3677,
+          "spm": 8.8,
+          "nc": -145.1
+        },
+        "window_end": "2027-03-19",
+        "trigger": null,
+        "nominate_for": null,
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 1934.0,
+            "note": "出来高0.74倍／熟成監視中（窓残60営業日）"
+          }
+        ],
+        "vg_false_nights": 0,
+        "fetch_fail_days": 0
+      },
+      {
+        "code": "4887",
+        "name": "SAWAI GROUP HOLDINGS Co., Ltd.",
+        "branch": "value_gap",
+        "watch_class": "熟成",
+        "seed_day": "2026-12-18",
+        "seed_price": 1524.0,
+        "seed_grade": "⚡好調",
+        "ref_high": null,
+        "ma5": 1506.4,
+        "ma25": 1559.7,
+        "last_close": 1524.0,
+        "last_date": "2026-12-18",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "watching",
+        "status_reason": null,
+        "signal": "熟成監視中（窓残60営業日）",
+        "vg_snapshot": {
+          "per": 12.8716,
+          "spm": 15.0,
+          "nc": -33.3
+        },
+        "window_end": "2027-03-19",
+        "trigger": null,
+        "nominate_for": null,
+        "history": [
+          {
+            "date": "2026-12-18",
+            "close": 1524.0,
+            "note": "出来高1.16倍／熟成監視中（窓残60営業日）"
+          }
+        ],
+        "vg_false_nights": 0,
+        "fetch_fail_days": 0
       }
     ],
     "closed": [

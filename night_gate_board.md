@@ -1,1265 +1,1563 @@
-# 夜間ゲート 2026-12-18（休日準備モード：日曜 12/20 実行・翌営業日 12/21 月の寄りに向けた準備）
+# 夜間ゲート 2026-12-21
 ## サマリー
-- 評価 442 / PASS 98（PASS_DOJI 2）/ 発注可能提案 66件 / 市場: 堅調（2026-12-18）
-- 実行モード: 休日準備（本日 2026-12-20 日 非営業日・翌 2026-12-21 月 営業日）/ base_day 2026-12-18 / week_open true（実行日が日曜）
-- 📆 翌営業日 12/21: なし（T+2 12/22: なし）
-- 📑指数: 低減対象 提案6件／PASS13件／プール54件・新規採用 9件（index_flags 2026-10-07 公表分）・次の低減日 01/29 第2回/8（あと27営業日・10営業日超先のため予告なし）
-- 同じ base_day（12/18 金）の金曜夜の実行と同じ足で再判定（verdict は全件一致）。今夜の差分は ①土曜の STF 週次採点で指名された 4 銘柄（新規 460A・5218／再指名 212A・5136）、②12/18 15:00 以降〜12/20 の開示の取り込み、③土曜①-9 で更新された業績・値頃感キャッシュの反映
-- 業績グレード・値頃感はキャッシュ値（本夜の再計算なし）
+- 評価 406 / PASS 152（PASS_DOJI 2）/ 発注可能提案 105件 / 市場: 堅調（2026-12-21）
+- 実行モード: 通常（本日 2026-12-21 月 営業日）/ base_day 2026-12-21 / week_open false（翌営業日 2026-12-22 火）
+- 📆 翌営業日 12/22: なし（T+2 12/23: なし）
+- 📑指数: 低減対象 提案11件／PASS12件／プール55件・新規採用 8件（index_flags 2026-10-07 公表分）・次の低減日 01/29 第2/8（あと26営業日・10営業日超先のため予告なし）
+- 候補収集: 手法・枠 102件＋変化点🔔 11件（main の changepoint は 12/18 分のため不採用、当夜分は未マージ PR ブランチ claude/modest-planck-bm6btc から収集）・新規指名 21・除籍 54
+- 業績グレード: 再計算 2件（4784 業績修正開示＝スコア不変 5/13・656A 新規＝🔥絶好調 10/13）（保有分の算定結果は通知のみ）。値頃感は PASS/PASS_DOJI を当日終値で再計算（results のみ）
 ## 検証結果
-- V1: ✅ proposals 66＝results entry_price 66＝模擬行 66＝通知母数 66
-- V2: ✅ PASS+DOJI 98＝提案 66＋除外 29＋常駐観測 3・order_status null 0件
+- V1: ✅ proposals 105＝results entry_price 105＝模擬行 105＝通知母数 105
+- V2: ✅ PASS+DOJI 152＝提案 105＋除外 32＋常駐観測 15・order_status null 0件
 - V3: ✅ code重複 0件
-- V4: ✅ 既存 static 変更 0件（valuation_cache 全体不変: True）
-- V5: ✅ 変更キー ['pipeline', 'night_gate']・night_gate 内 ['pool', 'results', 'log']・pipeline.runs ['night_gate']
+- V4: ✅ 既存 static 変更 0件（既存 valuation_cache エントリ変更 0件・新規 1件）
+- V5: ✅ 変更キー ['earnings_log', 'gyoseki_cache', 'night_gate', 'pipeline', 'profile_cache', 'rights_cache', 'valuation_cache']・night_gate 内 ['pool', 'results', 'log']・pipeline は runs.night_gate のみ True・spec 不変 True・profile 既存書換 0 True
 - V6: ✅ 絵文字不整合 0件（照合カテゴリ 7）
-- V7: ✅ 必須セクション存在（week_open=true のため📅今週のカタリストを含む）
-- V8: ✅ 模擬行 66行: ｜後ろ空・単元記載・カンマなし
-- V9: ✅ gate_history/2026-12-18.json は既存のためスキップ（金曜実行で作成済み・作成後不変）
-- V10: ✅ base_day 4箇所 ['2026-12-18']（results/today/gate_history ファイル名/模擬1行目）
-- V11: ✅ master.json +5492/-5042（W=2 往復一致・.new 経由で差し替え）・上限70,000行以内
+- V7: ✅ 必須セクション存在（week_open=false のため📅今週のカタリストは対象外）
+- V8: ✅ 模擬行 105行: ｜後ろ空・単元記載・カンマなし
+- V9: ✅ gate_history/2026-12-21.json 新規作成・verdicts/nominations 除き night_gate_today.json と完全一致
+- V10: ✅ base_day 4箇所 ['2026-12-21']
+- V11: ✅ master.json +10119/-12048（W=2 往復一致・.new 経由で差し替え）・上限70,000行以内
 - V12: ✅ proposals/模擬行/results の順序一致（STEP 5.2(1) のキー）
-- V13: ✅ grades 1297銘柄（和集合 1297）/729KB ≤800KB・20キー True・型 True・nx一致 True・業種中央値 再計算一致 True（pg 範囲外 0件はキャッシュ値の写し）
-- V14: ✅ 出所不明/写し違い 0・保持 68件 {'kenmo_momentum': 16, 'stf_kakuhen': 5, 'kenmo_newhigh': 1, 'choruko_reversal': 26, 'sr_momentum': 5, 'ai_momentum': 2, 'ai_reversal': 1, 'dm_momentum': 4, 'dm_reversal': 3, 'granville_tenkan': 2, 'granville_oshime': 3}／null 374件
-- V15: ✅ PASS 98件中 98件付与・5キー True・4項目に未取得/取得不可 11件（業績キャッシュのグレード値そのものが「取得不可」のもの）
-- V16: ✅ 📊 当夜（プール・保有）0件・本夜追記 0・grade_before は再計算前（再計算なし）・history最大 3・earnings_log 534件
-- V17: ✅ pool_bars 444銘柄・先読みゼロ True・保有3銘柄すべて収録 True・3日ルール 判定/判定不可 記録 3件
-- V18: ✅ 鮮度切れ 14件すべて nom_age>10・誤除外0・全件 nom_age 保持
-- V19: ✅ gate_history 既存のためスキップ（verdicts／nominations は金曜作成分が正・追記しない）・profile 既存書換 0
-- V20: ✅ 1298銘柄・nx非null 241（過去日 102＝前営業日の反応日または kabutan 次回決算日の値を保持）・hist有 1232・pxd 867・206KB・出典文字列なし True
-- V21: ✅ recent_pass 494銘柄・出所あり・当夜提案全件含む True・保有情報不使用（保有のみ銘柄の混入 0件）
-- V22: ✅ PASS_DOJI 2件 規則どおり True・⏸位置不適の条件成立/誤通過0 True・トラップ True・RS20 付与 442/442・RSタグ整合 True
+- V13: ✅ grades 1298銘柄（gyoseki∪valuation 1298 全件収録・profile のみ 0）/787KB ≤800KB・20キー True・型 True・nx一致 True・業種中央値 再計算一致 True・ix 255（pg 範囲外 0件はキャッシュ値の写し）
+- V14: ✅ 出所不明/写し違い 0・保持 82件 {'kenmo_momentum': 16, 'kenmo_newhigh': 2, 'stf_kakuhen': 5, 'granville_oshime': 4, 'choruko_reversal': 26, 'sr_momentum': 4, 'ai_momentum': 6, 'ai_reversal': 3, 'sr_reversal': 4, 'dm_reversal': 9, 'granville_tenkan': 3}／null 323件
+- V15: ✅ PASS 152件中 152件付与・5キー True・4項目に未取得/取得不可 35件（業績キャッシュのグレード値そのものが「取得不可」のもの）
+- V16: ✅ 📊 当夜（プール・保有）0件・本夜追記 0・grade_before は再計算前・history最大 3・earnings_log 534件
+- V17: ✅ pool_bars 408銘柄・先読みゼロ True・保有3銘柄すべて収録 True・3日ルール 判定/判定不可 記録 3件
+- V18: ✅ 鮮度切れ 17件すべて nom_age>10・誤除外0・全件 nom_age 保持
+- V19: ✅ verdicts 406＝評価 406・12要素/ctx True（判定不能 29件）・nominations 102＝last_seen==base_day 102・写し漏れ False・profile 既存書換 0
+- V20: ✅ 1301銘柄・nx非null 239（一覧 138/kabutan 101）・hist有 1233・pxd 867・205KB・出典文字列なし True
+- V21: ✅ recent_pass 519銘柄・出所あり・当夜提案全件含む True・保有情報不使用（保有のみ銘柄の混入 0件） True
+- V22: ✅ PASS_DOJI 2件 規則どおり True・⏸位置不適の条件成立/誤通過0 True・トラップ True・RS20 付与 405/405・RSタグ整合 True
 - 公開物: ✅ 保有のみ銘柄のコード混入 0件・保有語 0件
 ## 保有アラート
-- 保有3銘柄・アラート8件（詳細は通知）
+- 保有3銘柄・アラート7件（詳細は通知）
 ## 🧾直近提案の決算接近
-- 窓内（直近20営業日）の提案銘柄 494・日程不明（❓）444・🚨0／📉1／⏰7／📋41（保有情報は使っていない）
-- 📉決算反応日 12/17 2678 ASKUL Corporation｜最後の提案 12/18（momentum 1253・✅即時可）｜当夜 PASS
-- ⏰決算 12/25(残5営業日) 7545 Nishimatsuya Chain Co., Ltd.｜最後の提案 12/18（reversal 1759・✅即時可）｜当夜 PASS
-- ⏰決算 12/22(残2営業日) 4716 日本オラクル｜最後の提案 12/17（momentum 10875・✅即時可）｜当夜 FAIL_INSEN
-- ⏰決算 12/25(残5営業日) 6264 Marumae Co., Ltd.｜最後の提案 12/17（momentum 1516・⏸位置不適(52週 25.8%)）｜当夜 FAIL_INSEN
-- ⏰決算 12/25(残5営業日) 8233 Takashimaya Company, Limited｜最後の提案 12/17（momentum 1976.5・⏳確認足待ち）｜当夜 FAIL_INSEN
-- ⏰決算 12/24(残4営業日) 8276 平和堂｜最後の提案 12/14（momentum 2668・✅即時可）｜当夜 FAIL_INSEN
-- ⏰決算 12/25(残5営業日) 3086 J.フロント リテイリング｜最後の提案 12/10（reversal 3178・✅即時可）｜当夜 FAIL_UWAHIGE
-- ⏰決算 12/25(残5営業日) 7630 壱番屋｜最後の提案 12/07（momentum 1242・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/06(残11営業日) 2670 エービーシー・マート｜最後の提案 12/18（momentum 3275・⏸位置不適(25MA下 -0.51%)）｜当夜 PASS
-- 📋カルテ窓 01/12(残14営業日) 2726 PAL GROUP Holdings Co., Ltd.｜最後の提案 12/18（reversal 1350・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 2809 キユーピー｜最後の提案 12/18（momentum 4709・⏸位置不適(25MA下 -3.28%)）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 3087 ドトール・日レスホールディングス｜最後の提案 12/18（momentum 4265・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/18(残18営業日) 3279 Activia Properties, Inc.｜最後の提案 12/18（reversal 127700・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/12(残14営業日) 3349 COSMOS Pharmaceutical Corporation｜最後の提案 12/18（reversal 5787・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/07(残12営業日) 3382 セブン&アイ・ホールディングス｜最後の提案 12/18（reversal 2189・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 3479 TKP Corporation｜最後の提案 12/18（momentum 2032・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 4434 Serverworks Co., Ltd.｜最後の提案 12/18（momentum 3305・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/18(残18営業日) 8966 HEIWA REAL ESTATE REIT Inc.｜最後の提案 12/18（reversal 119900・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 9602 東宝｜最後の提案 12/18（momentum 1877・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 135A VRAIN Solution,Inc.｜最後の提案 12/17（momentum 3495・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/05(残10営業日) 3186 Nextage Co., Ltd.｜最後の提案 12/17（reversal 2457・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/14(残16営業日) 3915 TerraSky Co., Ltd.｜最後の提案 12/17（momentum 2151・⏸位置不適(52週 29.5%)）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/13(残15営業日) 4343 AEON Fantasy Co.,LTD.｜最後の提案 12/17（oshime 3160・⏳待機: 到達まで乖離-9.3%）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/13(残15営業日) 6136 OSG CORP｜最後の提案 12/17（changepoint 3358・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/14(残16営業日) 618A KOMPEITO Inc.｜最後の提案 12/17（momentum 1754・✅即時可）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/13(残15営業日) 7581 サイゼリヤ｜最後の提案 12/17（reversal 8280・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/13(残15営業日) 6505 東洋電機製造｜最後の提案 12/16（momentum 3255・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/14(残16営業日) 9983 ファーストリテイリング｜最後の提案 12/16（momentum 75890・⏸位置不適(25MA下 -7.22%)）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/14(残16営業日) 4616 Kawakami Paint Mfg.Co.,Ltd.｜最後の提案 12/15（reversal 1000・✅即時可）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/13(残15営業日) 3048 Bic Camera Inc.｜最後の提案 12/14（reversal 1748.5・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/14(残16営業日) 3498 Kasumigaseki Capital Co., Ltd.｜最後の提案 12/14（reversal 6180・✅即時可）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/13(残15営業日) 7360 ONDECK Co., Ltd.｜最後の提案 12/14（reversal 874・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/14(残16営業日) 9560 PROGRIT, Inc.｜最後の提案 12/14（momentum 1010・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/13(残15営業日) 3377 BIKE-O & Co., Ltd.｜最後の提案 12/11（reversal 434・✅即時可）｜当夜 PASS
-- 📋カルテ窓 01/08(残13営業日) 3391 Tsuruha Holdings Inc.｜最後の提案 12/11（reversal 2520・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/07(残12営業日) 7649 Sugi Holdings Co.,Ltd.｜最後の提案 12/11（momentum 1367・⏸位置不適(25MA下 -0.85%／52週 21.1%)）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/14(残16営業日) 3697 SHIFT, Inc.｜最後の提案 12/10（oshime 1143・⏳待機: 到達まで乖離-9.9%）｜当夜 評価外
-- 📋カルテ窓 01/14(残16営業日) 3994 マネーフォワード｜最後の提案 12/10（momentum 6270・⏸位置不適(25MA下 -9.64%)）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/07(残12営業日) 428A Cypress Holdings Co., Ltd.｜最後の提案 12/10（reversal 1419・✅即時可）｜当夜 評価外
-- 📋カルテ窓 01/12(残14営業日) 8194 ライフコーポレーション｜最後の提案 12/10（reversal 2750・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/12(残14営業日) 7713 Sigma Koki Co., Ltd.｜最後の提案 12/09（reversal 2762・✅即時可）｜当夜 評価外
-- 📋カルテ窓 01/13(残15営業日) 6432 Takeuchi Mfg.Co., Ltd.｜最後の提案 12/08（reversal 7040・✅即時可）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/14(残16営業日) 6474 Nachi-Fujikoshi Corp.｜最後の提案 12/08（reversal 984・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/14(残16営業日) 3547 UNISIA HOLDINGS CO.｜最後の提案 12/04（oshime 1931・✅即時可）｜当夜 評価外
-- 📋カルテ窓 01/12(残14営業日) 7516 コーナン商事｜最後の提案 12/04（reversal 4900・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/07(残12営業日) 9948 アークス｜最後の提案 12/04（momentum 3705・✅即時可）｜当夜 FAIL_UWAHIGE
-- 📋カルテ窓 01/13(残15営業日) 3077 Horiifoodservice Co., Ltd.｜最後の提案 12/03（reversal 1010・✅即時可）｜当夜 FAIL_INSEN
-- 📋カルテ窓 01/13(残15営業日) 5246 ＥＬＥＭＥＮＴＳ｜最後の提案 12/03（momentum 894・⏸位置不適(25MA下 -0.37%)）｜当夜 評価外
-- 📋カルテ窓 01/15(残17営業日) 7083 AHC Group Inc｜最後の提案 12/03（reversal 1080・✅即時可）｜当夜 FAIL_INSEN
-## 📅今週のカタリスト
-- (a) 今週のカタリスト（PASS/PASS_DOJI 銘柄の決算・catalyst_schedule）
-  - 12/21(月) — コスモルート(687A)名証ネクスト・ヒューマンアジャスト(249A)福証Q-Board 上場予定
-  - 12/22(火) — ユニテックフーズ(711A) 東証スタンダード上場予定
-  - 12/25(金) 7545 Nishimatsuya Chain Co., Ltd. — 決算（第3四半期）
-- (b) 今週の市場イベント（日付計算）
-  - 12/21〜12/25 はカレンダーイベントなし
-  - （翌週）12/28(月) 権利付き最終日（12月・重要）
-  - （翌週）12/29(火) 権利落ち日（12月・重要）
-  - （翌週）12/30(水) 月末・四半期末最終営業日・連休前最終営業日
-  - （翌週）01/04(月) 雇用統計明け（通例・第1金曜）
-  - 市場イベント（WebSearch）: 未取得（本夜は日付計算の一覧のみ。推定で埋めない）
-- (c) 週末の材料（base_day 大引け以降・PASS 銘柄の開示見出し。⚡材料後出しとして提案なし）
-  - 📌 6594 ニデック｜12-18 18:00｜Notice Regarding Non-Compliance with Material Standards under the Food Sanitation Act for Subsidiary Ice Maker Pump Components
-  - 📌 6594 ニデック｜12-18 18:00｜当社子会社の冷蔵庫製氷機用給水ポンプの一部部品における食品衛生法に基づく材質規格不適合に関するお知らせとお詫びについて
-  - 📌 4704 トレンド｜12-18 16:15｜Trend Micro Announces Final Terms of Stock Acquisition Rights to be issued as Stock Options
-  - 📌 4704 トレンド｜12-18 16:15｜ストックオプション（新株予約権）の発行内容確定に関するお知らせ
-  - 📌 4771 Ｆ＆Ｍ｜12-18 16:00｜三菱UFJ銀行の法人向けデジタル金融サービス「BizMO」利用企業に「F&M Club for BizMO」を提供へ
-  - 📌 3252 地主｜12-18 15:30｜個人投資家向けIRセミナー書き起こし記事（Q＆A含む）公開のお知らせ
-  - 📌 9007 小田急｜12-18 15:30｜(November) Monthly Report of Operations (preliminary figures)
-  - 📌 9007 小田急｜12-18 15:30｜2026年11月　月次営業概況（速報）に関するお知らせ
-- (d) theme_watch / changepoint_watch の点灯
-  - changepoint: 🔔🔔 5136 tripla Co., Ltd.／🔔🔔 4431 Smaregi, Inc.／🔔🔔 593A Tier IV, Inc.／🔔 8704 Traders Holdings Co.,Ltd.／🔔🔔 4187 Osaka Organic Chemical Industry Ltd.／🔔 6080 M&A Capital Partners Co.,Ltd.／🔔 9308 Inui Global Logistics Co., Ltd.
-  - theme_watch: 🔔 4418 Japan Data Science Consortium Co Ltd.（saas_naiseika）／🔔 4375 Safie Inc.（saas_naiseika）
-- カタリストは日程であって売買理由ではない。跨ぐか手仕舞うかは事前に決める（教訓⑲）
+- 窓内（直近20営業日）の提案銘柄 519・日程不明（❓）467・🚨1／📉0／⏰7／📋41（保有情報は使っていない）
+- 🚨決算直前 12/22(残1営業日) 4716 日本オラクル｜最後の提案 12/17（momentum 10875・✅即時可）｜当夜 FAIL_UWAHIGE
+- ⏰決算 12/25(残4営業日) 8233 Takashimaya Company, Limited｜最後の提案 12/21（reversal 1977.5・✅即時可）｜当夜 PASS
+- ⏰決算 12/25(残4営業日) 7545 Nishimatsuya Chain Co., Ltd.｜最後の提案 12/18（reversal 1759・✅即時可）｜当夜 PASS
+- ⏰決算 12/25(残4営業日) 6264 Marumae Co., Ltd.｜最後の提案 12/17（momentum 1516・⏸位置不適(52週 25.8%)）｜当夜 FAIL_INSEN
+- ⏰決算 12/28(残5営業日) 2685 AND ST HD Co.Ltd.｜最後の提案 12/14（reversal 2963・✅即時可）｜当夜 FAIL_INSEN
+- ⏰決算 12/24(残3営業日) 8276 平和堂｜最後の提案 12/14（momentum 2668・✅即時可）｜当夜 FAIL_INSEN
+- ⏰決算 12/25(残4営業日) 3086 J.フロント リテイリング｜最後の提案 12/10（reversal 3178・✅即時可）｜当夜 FAIL_INSEN
+- ⏰決算 12/25(残4営業日) 7630 壱番屋｜最後の提案 12/07（momentum 1242・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/14(残15営業日) 135A VRAIN Solution,Inc.｜最後の提案 12/21（momentum 3675・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/06(残10営業日) 2670 エービーシー・マート｜最後の提案 12/21（momentum 3272・⏸位置不適(25MA下 -0.52%)）｜当夜 PASS
+- 📋カルテ窓 01/14(残15営業日) 2809 キユーピー｜最後の提案 12/21（momentum 4704・⏸位置不適(25MA下 -3.03%)）｜当夜 PASS
+- 📋カルテ窓 01/08(残12営業日) 3050 DCMホールディングス｜最後の提案 12/21（reversal 1577・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/12(残13営業日) 3349 COSMOS Pharmaceutical Corporation｜最後の提案 12/21（reversal 5785・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/14(残15営業日) 3994 マネーフォワード｜最後の提案 12/21（momentum 6200・⏸位置不適(25MA下 -4.1%)）｜当夜 PASS
+- 📋カルテ窓 01/13(残14営業日) 6136 OSG CORP｜最後の提案 12/21（changepoint 3445・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/12(残13営業日) 8194 ライフコーポレーション｜最後の提案 12/21（reversal 2704・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/14(残15営業日) 9560 PROGRIT, Inc.｜最後の提案 12/21（momentum 1021・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/14(残15営業日) 9983 ファーストリテイリング｜最後の提案 12/21（momentum 77780・⏸位置不適(25MA下 -4.1%)）｜当夜 PASS
+- 📋カルテ窓 01/12(残13営業日) 2726 PAL GROUP Holdings Co., Ltd.｜最後の提案 12/18（reversal 1350・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/14(残15営業日) 3087 ドトール・日レスホールディングス｜最後の提案 12/18（momentum 4265・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/18(残17営業日) 3279 Activia Properties, Inc.｜最後の提案 12/18（reversal 127700・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/07(残11営業日) 3382 セブン&アイ・ホールディングス｜最後の提案 12/18（reversal 2189・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/14(残15営業日) 3479 TKP Corporation｜最後の提案 12/18（momentum 2032・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/14(残15営業日) 4434 Serverworks Co., Ltd.｜最後の提案 12/18（momentum 3305・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/18(残17営業日) 8966 HEIWA REAL ESTATE REIT Inc.｜最後の提案 12/18（reversal 119900・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/14(残15営業日) 9602 東宝｜最後の提案 12/18（momentum 1877・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/14(残15営業日) 3915 TerraSky Co., Ltd.｜最後の提案 12/17（momentum 2151・⏸位置不適(52週 29.5%)）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/13(残14営業日) 4343 AEON Fantasy Co.,LTD.｜最後の提案 12/17（oshime 3160・⏳待機: 到達まで乖離-9.3%）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/14(残15営業日) 618A KOMPEITO Inc.｜最後の提案 12/17（momentum 1754・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/13(残14営業日) 7581 サイゼリヤ｜最後の提案 12/17（reversal 8280・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/13(残14営業日) 6505 東洋電機製造｜最後の提案 12/16（momentum 3255・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/14(残15営業日) 4616 Kawakami Paint Mfg.Co.,Ltd.｜最後の提案 12/15（reversal 1000・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/13(残14営業日) 3048 Bic Camera Inc.｜最後の提案 12/14（reversal 1748.5・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/14(残15営業日) 3498 Kasumigaseki Capital Co., Ltd.｜最後の提案 12/14（reversal 6180・✅即時可）｜当夜 PASS
+- 📋カルテ窓 01/13(残14営業日) 7360 ONDECK Co., Ltd.｜最後の提案 12/14（reversal 874・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/13(残14営業日) 3377 BIKE-O & Co., Ltd.｜最後の提案 12/11（reversal 434・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/08(残12営業日) 3391 Tsuruha Holdings Inc.｜最後の提案 12/11（reversal 2520・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/07(残11営業日) 7649 Sugi Holdings Co.,Ltd.｜最後の提案 12/11（momentum 1367・⏸位置不適(25MA下 -0.85%／52週 21.1%)）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/14(残15営業日) 3697 SHIFT, Inc.｜最後の提案 12/10（oshime 1143・⏳待機: 到達まで乖離-9.9%）｜当夜 評価外
+- 📋カルテ窓 01/07(残11営業日) 428A Cypress Holdings Co., Ltd.｜最後の提案 12/10（reversal 1419・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/12(残13営業日) 7713 Sigma Koki Co., Ltd.｜最後の提案 12/09（reversal 2762・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/13(残14営業日) 6432 Takeuchi Mfg.Co., Ltd.｜最後の提案 12/08（reversal 7040・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/14(残15営業日) 6474 Nachi-Fujikoshi Corp.｜最後の提案 12/08（reversal 984・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/14(残15営業日) 3547 UNISIA HOLDINGS CO.｜最後の提案 12/04（oshime 1931・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/12(残13営業日) 7516 コーナン商事｜最後の提案 12/04（reversal 4900・✅即時可）｜当夜 評価外
+- 📋カルテ窓 01/07(残11営業日) 9948 アークス｜最後の提案 12/04（momentum 3705・✅即時可）｜当夜 FAIL_INSEN
+- 📋カルテ窓 01/13(残14営業日) 3077 Horiifoodservice Co., Ltd.｜最後の提案 12/03（reversal 1010・✅即時可）｜当夜 FAIL_UWAHIGE
+- 📋カルテ窓 01/13(残14営業日) 5246 ＥＬＥＭＥＮＴＳ｜最後の提案 12/03（momentum 894・⏸位置不適(25MA下 -0.37%)）｜当夜 評価外
+- 📋カルテ窓 01/15(残16営業日) 7083 AHC Group Inc｜最後の提案 12/03（reversal 1080・✅即時可）｜当夜 FAIL_INSEN
 ## 前夜の結果
 - PL5口座への正式な反映は週次①-11の採点で行われる。ここは参考情報
-- 前夜 2026-12-18 の提案 65件 → 約定 0・不約定 0・判定不能 65（判定日 12/21 の足が未到来。日曜実行で base_day が前夜と同じため。12/21 の約定判定は月曜夜の実行で行う）
+- 前夜 2026-12-18 の提案 66件 → 約定 50・不約定 16・判定不能 0（判定日 12/21 の足）
+- 約定 7047 PORT INC.｜momentum 1299 → 約定 1299・終値 1350（+3.93%）
+- 約定 5136 tripla Co.,Ltd.｜momentum 2614 → 約定 2636・終値 2694（+2.20%）
+- 約定 4743 ITFOR Inc.｜momentum 1596 → 約定 1600・終値 1600（+0.00%）
+- 約定 7261 Mazda Motor Corporation｜reversal 991.5 → 約定 991.5・終値 1013.5（+2.22%）
+- 約定 7956 Pigeon Corporation｜reversal 2219.5 → 約定 2219.5・終値 2207（-0.56%）
+- 約定 7545 Nishimatsuya Chain Co., Ltd.｜reversal 1759 → 約定 1750・終値 1769（+1.09%）
+- 約定 3279 Activia Properties, Inc.｜reversal 127700 → 約定 127700・終値 126900（-0.63%）
+- 約定 2726 PAL GROUP Holdings Co., Ltd.｜reversal 1350 → 約定 1341・終値 1350（+0.67%）
+- 約定 6412 Heiwa Holdings Inc.｜reversal 1953 → 約定 1948・終値 1951（+0.15%）
+- 約定 3349 COSMOS Pharmaceutical Corporation｜reversal 5787 → 約定 5780・終値 5785（+0.09%）
+- 約定 3880 Daio Paper Corporation｜reversal 975 → 約定 975・終値 972（-0.31%）
+- 約定 8966 HEIWA REAL ESTATE REIT Inc.｜reversal 119900 → 約定 119000・終値 119600（+0.50%）
+- 約定 4967 Kobayashi Pharmaceutical Co., Ltd.｜reversal 6092 → 約定 6053・終値 6007（-0.76%）
+- 約定 460A Ｇ－ＢＲＡＮＵ｜momentum 1431 → 約定 1431・終値 1361（-4.89%）
+- 約定 9433 KDDI｜momentum 2879 → 約定 2880・終値 2898（+0.63%）
+- 約定 9432 NTT｜reversal 176.2 → 約定 176.2・終値 179（+1.59%）
+- 約定 3407 旭化成｜momentum 1612 → 約定 1613・終値 1611（-0.12%）
+- 約定 7832 バンダイナムコホールディングス｜momentum 7172 → 約定 7196・終値 7275（+1.10%）
+- 約定 4452 花王｜momentum 4122 → 約定 4133・終値 4092（-0.99%）
+- 約定 4568 第一三共｜momentum 2981 → 約定 2981・終値 2931.5（-1.66%）
+- 約定 9020 東日本旅客鉄道｜momentum 4018 → 約定 4018・終値 3997（-0.52%）
+- 約定 9201 日本航空｜momentum 3664 → 約定 3674・終値 3704（+0.82%）
+- 約定 8766 東京海上ホールディングス｜momentum 563.5 → 約定 567・終値 571.3（+0.76%）
+- 約定 4661 オリエンタルランド｜reversal 3526 → 約定 3526・終値 3501（-0.71%）
+- 約定 3382 セブン&アイ・ホールディングス｜reversal 2189 → 約定 2183・終値 2193（+0.46%）
+- 約定 4689 LINEヤフー｜reversal 524.6 → 約定 524.2・終値 534.9（+2.04%）
+- 約定 3197 すかいらーくホールディングス｜momentum 3728 → 約定 3728・終値 3747（+0.51%）
+- 約定 9861 吉野家ホールディングス｜momentum 4938 → 約定 4938・終値 4903（-0.71%）
+- 約定 8804 東京建物｜momentum 3422 → 約定 3422・終値 3406（-0.47%）
+- 約定 3087 ドトール・日レスホールディングス｜momentum 4265 → 約定 4265・終値 4205（-1.41%）
+- 約定 2801 キッコーマン｜momentum 1779.5 → 約定 1779.5・終値 1774.5（-0.28%）
+- 約定 4912 ライオン｜momentum 2357.5 → 約定 2357.5・終値 2377（+0.83%）
+- 約定 9042 Hankyu Hanshin Holdings, Inc.｜momentum 5023 → 約定 5023・終値 5062（+0.78%）
+- 約定 9602 東宝｜momentum 1877 → 約定 1877・終値 1877.5（+0.03%）
+- 約定 2502 アサヒグループホールディングス｜reversal 1791.5 → 約定 1784・終値 1778.5（-0.31%）
+- 約定 3003 ヒューリック｜reversal 1941.5 → 約定 1928.5・終値 1941.5（+0.67%）
+- 約定 9064 ヤマトホールディングス｜reversal 2358 → 約定 2347・終値 2269（-3.32%）
+- 約定 2503 キリンホールディングス｜reversal 3031 → 約定 3030・終値 3023（-0.23%）
+- 約定 9887 松屋フーズホールディングス｜reversal 5320 → 約定 5320・終値 5230（-1.69%）
+- 約定 9936 Ohsho Food Service Corp.｜reversal 2915 → 約定 2909・終値 2880（-1.00%）
+- 約定 2678 ASKUL Corporation｜momentum 1253 → 約定 1260・終値 1258（-0.16%）
+- 約定 3479 TKP Corporation｜momentum 2032 → 約定 2032・終値 2017（-0.74%）
+- 約定 1925 Daiwa House Industry Co., Ltd.｜momentum 2292.5 → 約定 2292.5・終値 2296.5（+0.17%）
+- 約定 7988 Nifco Inc.｜momentum 2548 → 約定 2548・終値 2569.5（+0.84%）
+- 約定 8801 三井不動産｜momentum 1558 → 約定 1558・終値 1563.5（+0.35%）
+- 約定 8179 Royal Holdings Co., Ltd.｜oshime 1686 → 約定 1686・終値 1680（-0.36%）
+- 約定 7504 Kohsoku Corporation｜oshime 5700 → 約定 5700・終値 5740（+0.70%）
+- 約定 8163 SRS HOLDINGS CO.,LTD.｜oshime 2023 → 約定 2023・終値 2053（+1.48%）
+- 約定 150A JSH Co.,Ltd.｜reversal 818 → 約定 812・終値 899（+10.71%）
+- 約定 6184 Kamakura Shinsho, Ltd.｜reversal 554 → 約定 554・終値 553（-0.18%）
+- 不約定: 4434 1960 9166 5401 7203 8795 2809 2670 9890 1928 8253 3864 4919 456A 3661 338A
 ## 模擬テンプレ
 ```
-# base_day 2026-12-18 ／ 提案66件
+# base_day 2026-12-21 ／ 提案105件
 # 使い方: 参戦する0〜3銘柄の行だけをコピーし、｜の後ろに参戦理由を書いてポジション株PJへ送る。
 # 選ばなかった行は送らなくてよい（全行に理由を書く必要はない）。見送りは末尾の1行で足りる。
 # 特定銘柄を理由つきで見送る場合のみ『模擬 見送り {code} ｜{理由}』を送る。
-模擬 4434 kenmo_momentum 逆指値3305 SL3102 単元100 ｜
-模擬 7047 kenmo_momentum 逆指値1299 SL1220.1 単元100 ｜
-模擬 5136 kenmo_momentum 逆指値2614 SL2456.2 単元100 ｜
-模擬 4743 kenmo_momentum 逆指値1596 SL1499.3 単元100 ｜
-模擬 1960 kenmo_newhigh 逆指値1961 SL1842.4 単元100 ｜
-模擬 7261 choruko_reversal 指値991.5 SL970.4 単元100 ｜
-模擬 7956 choruko_reversal 指値2219.5 SL2198 単元100 ｜
-模擬 7545 choruko_reversal 指値1759 SL1726 単元100 ｜
-模擬 3279 choruko_reversal 指値127700 SL119400 単元1 ｜
-模擬 2726 choruko_reversal 指値1350 SL1325 単元100 ｜
-模擬 6412 choruko_reversal 指値1953 SL1921 単元100 ｜
-模擬 3349 choruko_reversal 指値5787 SL5681 単元100 ｜
-模擬 3880 choruko_reversal 指値975 SL961 単元100 ｜
-模擬 8966 choruko_reversal 指値119900 SL116200 単元1 ｜
-模擬 4967 choruko_reversal 指値6092 SL6044 単元100 ｜
-模擬 9166 choruko_reversal 逆指値443 SL401 単元100 ｜
-模擬 460A stf_kakuhen 逆指値1431 SL1344.2 単元100 ｜
-模擬 9433 ai_momentum 逆指値2879 SL2705.3 単元100 ｜
-模擬 9432 ai_reversal 指値176.2 SL172.1 単元100 ｜
-模擬 3407 sr_momentum 逆指値1612 SL1514.3 単元100 ｜
-模擬 7832 sr_momentum 逆指値7172 SL6732.3 単元100 ｜
-模擬 4452 sr_momentum 逆指値4122 SL3870 単元100 ｜
-模擬 4568 sr_momentum 逆指値2981 SL2801.2 単元100 ｜
-模擬 9020 sr_momentum 逆指値4018 SL3772.2 単元100 ｜
-模擬 9201 sr_momentum 逆指値3664 SL3439.5 単元100 ｜
-模擬 8766 sr_momentum 逆指値563.5 SL528.8 単元100 ｜
-模擬 5401 sr_reversal 指値673.7 SL664 単元100 ｜
-模擬 4661 sr_reversal 指値3526 SL3432 単元100 ｜
-模擬 7203 sr_reversal 指値3314 SL3250 単元100 ｜
-模擬 8795 sr_reversal 指値4591 SL4328 単元100 ｜
-模擬 3382 sr_reversal 指値2189 SL2149.5 単元100 ｜
-模擬 4689 sr_reversal 指値524.6 SL502.8 単元100 ｜
-模擬 3197 dm_momentum 逆指値3728 SL3499.6 単元100 ｜
-模擬 9861 dm_momentum 逆指値4938 SL4637 単元100 ｜
-模擬 8804 dm_momentum 逆指値3422 SL3212 単元100 ｜
-模擬 2809 dm_momentum 逆指値4709 SL4421.8 単元100 ｜
-模擬 3087 dm_momentum 逆指値4265 SL4004.4 単元100 ｜
-模擬 2801 dm_momentum 逆指値1779.5 SL1671.8 単元100 ｜
-模擬 2670 dm_momentum 逆指値3275 SL3073.8 単元100 ｜
-模擬 4912 dm_momentum 逆指値2357.5 SL2215.1 単元100 ｜
-模擬 9042 dm_momentum 逆指値5023 SL4712.2 単元100 ｜
-模擬 9602 dm_momentum 逆指値1877 SL1763.4 単元100 ｜
-模擬 2502 dm_reversal 指値1791.5 SL1757.5 単元100 ｜
-模擬 3003 dm_reversal 指値1941.5 SL1916.5 単元100 ｜
-模擬 9064 dm_reversal 指値2358 SL2317.5 単元100 ｜
-模擬 2503 dm_reversal 指値3031 SL2976.5 単元100 ｜
-模擬 9887 dm_reversal 指値5320 SL5260 単元100 ｜
-模擬 9936 dm_reversal 指値2915 SL2881 単元100 ｜
-模擬 2678 granville_tenkan 逆指値1253 SL1176.9 単元100 ｜
-模擬 3479 granville_tenkan 逆指値2032 SL1909.1 単元100 ｜
-模擬 9890 granville_tenkan 逆指値1441 SL1353.6 単元100 ｜
-模擬 1925 granville_tenkan 逆指値2292.5 SL2154 単元100 ｜
-模擬 1928 granville_tenkan 逆指値3219 SL3021.2 単元100 ｜
-模擬 7988 granville_tenkan 逆指値2548 SL2394.2 単元100 ｜
-模擬 8801 granville_tenkan 逆指値1558 SL1463.6 単元100 ｜
-模擬 8253 granville_tenkan 逆指値4738 SL4449 単元100 ｜
-模擬 3864 granville_oshime 指値1246 SL1240.7 単元100 ｜
-模擬 4919 granville_oshime 指値3780 SL3762.4 単元100 ｜
-模擬 456A granville_oshime 指値1852 SL1843.4 単元100 ｜
-模擬 3661 granville_oshime 指値939 SL934.5 単元100 ｜
-模擬 338A granville_oshime 指値3745 SL3729.1 単元100 ｜
-模擬 8179 granville_oshime 指値1686 SL1677.9 単元100 ｜
-模擬 7504 granville_oshime 指値5700 SL5680 単元100 ｜
-模擬 8163 granville_oshime 指値2023 SL2013.5 単元100 ｜
-模擬 150A granville_rebound 指値818 SL676 単元100 ｜
-模擬 6184 granville_rebound 指値554 SL534 単元100 ｜
+模擬 421A kenmo_momentum 逆指値3870 SL3633.1 単元100 ｜
+模擬 3475 kenmo_momentum 逆指値1028 SL965.4 単元100 ｜
+模擬 8704 kenmo_momentum 逆指値1251 SL1175 単元100 ｜
+模擬 135A kenmo_momentum 逆指値3675 SL3449.8 単元100 ｜
+模擬 656A kenmo_momentum 逆指値1212 SL1138.3 単元100 ｜
+模擬 6071 kenmo_momentum 逆指値916 SL860.1 単元100 ｜
+模擬 4377 kenmo_momentum 逆指値2695 SL2532.4 単元100 ｜
+模擬 9556 kenmo_momentum 逆指値1815 SL1705.2 単元100 ｜
+模擬 4053 kenmo_momentum 逆指値602 SL564.9 単元100 ｜
+模擬 3496 kenmo_momentum 逆指値3865 SL3628.4 単元100 ｜
+模擬 8151 kenmo_momentum 逆指値1961 SL1842.4 単元100 ｜
+模擬 4477 kenmo_momentum 逆指値313 SL293.3 単元100 ｜
+模擬 7409 kenmo_momentum 逆指値1310 SL1230.5 単元100 ｜
+模擬 7047 kenmo_momentum 逆指値1368 SL1285 単元100 ｜
+模擬 9560 kenmo_momentum 逆指値1021 SL958.8 単元100 ｜
+模擬 5136 kenmo_momentum 逆指値2725 SL2560.6 単元100 ｜
+模擬 150A kenmo_newhigh 逆指値911 SL855.4 単元100 ｜
+模擬 4188 choruko_reversal 指値1068 SL1016 単元100 ｜
+模擬 3116 choruko_reversal 指値2105.5 SL2037.5 単元100 ｜
+模擬 7564 choruko_reversal 指値4980 SL4880 単元100 ｜
+模擬 8233 choruko_reversal 指値1977.5 SL1925.5 単元100 ｜
+模擬 3291 choruko_reversal 指値1875 SL1852 単元100 ｜
+模擬 6080 choruko_reversal 指値4285 SL4105 単元100 ｜
+模擬 9024 choruko_reversal 指値3492 SL3280 単元100 ｜
+模擬 3349 choruko_reversal 指値5785 SL5681 単元100 ｜
+模擬 2433 choruko_reversal 指値1253.5 SL1223 単元100 ｜
+模擬 7381 choruko_reversal 指値897 SL841 単元100 ｜
+模擬 8304 choruko_reversal 指値2762.5 SL2588 単元100 ｜
+模擬 8544 choruko_reversal 指値1902 SL1809 単元100 ｜
+模擬 7337 choruko_reversal 指値1975.5 SL1859 単元100 ｜
+模擬 8358 choruko_reversal 指値2332 SL2142 単元100 ｜
+模擬 8600 choruko_reversal 指値851 SL811 単元100 ｜
+模擬 7173 choruko_reversal 指値1196.5 SL1125 単元100 ｜
+模擬 8698 choruko_reversal 指値548 SL512 単元100 ｜
+模擬 3994 stf_kakuhen 逆指値6200 SL5827.1 単元100 ｜
+模擬 9434 stf_kakuhen 逆指値249.3 SL234.2 単元100 ｜
+模擬 1961 ai_momentum 逆指値2823 SL2652.7 単元100 ｜
+模擬 4658 ai_momentum 逆指値1716 SL1612.1 単元100 ｜
+模擬 6988 ai_reversal 指値3643 SL3625.4 単元100 ｜
+模擬 2802 ai_reversal 指値4337 SL4031 単元100 ｜
+模擬 9432 ai_reversal 指値179 SL172.1 単元100 ｜
+模擬 6146 ai_reversal 指値47590 SL42500 単元100 ｜
+模擬 6723 ai_reversal 指値2558.5 SL2409 単元100 ｜
+模擬 4307 sr_momentum 逆指値7478 SL7028.4 単元100 ｜
+模擬 7013 sr_momentum 逆指値2697 SL2534.7 単元100 ｜
+模擬 7832 sr_momentum 逆指値7276 SL6838.5 単元100 ｜
+模擬 9983 sr_momentum 逆指値77780 SL73103.8 単元100 ｜
+模擬 9202 sr_momentum 逆指値3519 SL3306.9 単元100 ｜
+模擬 9201 sr_momentum 逆指値3706 SL3482.7 単元100 ｜
+模擬 8952 sr_momentum 逆指値111700 SL104904 単元1 ｜
+模擬 8766 sr_momentum 逆指値573.4 SL538.9 単元100 ｜
+模擬 5401 sr_reversal 指値684.2 SL664 単元100 ｜
+模擬 7267 sr_reversal 指値1848 SL1765 単元100 ｜
+模擬 5367 sr_reversal 指値1096 SL992 単元100 ｜
+模擬 7203 sr_reversal 指値3440 SL3250 単元100 ｜
+模擬 1605 sr_reversal 指値3324 SL3132 単元100 ｜
+模擬 8795 sr_reversal 指値4690 SL4328 単元100 ｜
+模擬 2914 sr_reversal 指値6001 SL5815 単元100 ｜
+模擬 4478 sr_reversal 指値2966 SL2695 単元100 ｜
+模擬 4689 sr_reversal 指値534.9 SL502.8 単元100 ｜
+模擬 3197 dm_momentum 逆指値3748 SL3522.2 単元100 ｜
+模擬 2809 dm_momentum 逆指値4704 SL4420.8 単元100 ｜
+模擬 8113 dm_momentum 逆指値1056.5 SL1041 単元100 ｜
+模擬 8252 dm_momentum 逆指値2892.5 SL2718.5 単元100 ｜
+模擬 2229 dm_momentum 逆指値3396 SL3191.3 単元100 ｜
+模擬 2587 dm_momentum 逆指値5177 SL4865.4 単元100 ｜
+模擬 2670 dm_momentum 逆指値3272 SL3074.7 単元100 ｜
+模擬 9021 dm_momentum 逆指値3255 SL3058.8 単元100 ｜
+模擬 2810 dm_momentum 逆指値4773 SL4485.7 単元100 ｜
+模擬 4912 dm_momentum 逆指値2379.5 SL2236.3 単元100 ｜
+模擬 9042 dm_momentum 逆指値5063 SL4758.3 単元100 ｜
+模擬 3050 dm_reversal 指値1577 SL1551 単元100 ｜
+模擬 8218 dm_reversal 指値3900 SL3865 単元100 ｜
+模擬 3088 dm_reversal 指値2784.5 SL2738 単元100 ｜
+模擬 8194 dm_reversal 指値2704 SL2637 単元100 ｜
+模擬 4406 granville_tenkan 逆指値252 SL235.9 単元100 ｜
+模擬 5411 granville_tenkan 逆指値1835.5 SL1724.9 単元100 ｜
+模擬 1945 granville_tenkan 逆指値2031 SL1908.2 単元100 ｜
+模擬 8803 granville_tenkan 逆指値2365 SL2222.2 単元100 ｜
+模擬 2429 granville_tenkan 逆指値3060 SL2871.7 単元100 ｜
+模擬 6371 granville_tenkan 逆指値2664 SL2503.2 単元100 ｜
+模擬 6473 granville_tenkan 逆指値2203 SL2070.3 単元100 ｜
+模擬 3569 granville_tenkan 逆指値3575 SL3355.8 単元100 ｜
+模擬 7716 granville_tenkan 逆指値1644.5 SL1545.4 単元100 ｜
+模擬 1417 granville_tenkan 逆指値3611 SL3393.4 単元100 ｜
+模擬 1820 granville_tenkan 逆指値6016 SL5654.1 単元100 ｜
+模擬 1925 granville_tenkan 逆指値2299 SL2160.6 単元100 ｜
+模擬 1928 granville_tenkan 逆指値3211 SL3017.4 単元100 ｜
+模擬 7988 granville_tenkan 逆指値2572 SL2417.2 単元100 ｜
+模擬 3231 granville_tenkan 逆指値896.9 SL843 単元100 ｜
+模擬 8253 granville_tenkan 逆指値4811 SL4521.4 単元100 ｜
+模擬 9344 granville_oshime 指値1476 SL1469.4 単元100 ｜
+模擬 3864 granville_oshime 指値1248 SL1242.3 単元100 ｜
+模擬 153A granville_oshime 指値2335 SL2327.3 単元100 ｜
+模擬 6730 granville_oshime 指値1527 SL1519.7 単元100 ｜
+模擬 1762 granville_oshime 指値4385 SL4363.4 単元100 ｜
+模擬 4972 granville_oshime 指値5760 SL5736.4 単元100 ｜
+模擬 4418 granville_oshime 指値1157 SL1152 単元100 ｜
+模擬 6196 granville_oshime 指値1895 SL1830.4 単元100 ｜
+模擬 3932 granville_oshime 指値1518 SL1510.9 単元100 ｜
+模擬 7695 変化点🔔🔔 指値882 SL840 単元100 🔒 ｜
+模擬 4180 変化点🔔 指値1394 SL1222 単元100 🔒 ｜
+模擬 6136 変化点🔔 指値3445 SL3203 単元100 🔒 ｜
+模擬 218A 変化点🔔🔔 指値766 SL630 単元100 🔒 ｜
+模擬 546A 変化点🔔🔔 指値2202 SL2018 単元100 🔒 ｜
 模擬 見送り ｜
 ```
 ## PASS内訳
-- PASS 98件 = 提案 66件（✅即時可49／⏳待機・確認足待ち2／⏸位置不適15／⏸トラップ疑い0） + 常駐観測（提案なし）3件 + 除外 29件（型不一致10（うち十字線0）/材料後出し4/鮮度切れ14/その他1）
-- 除外 4771 F&M Co., Ltd.｜⛔提案なし(材料後出し)
-- 除外 7747 アサヒインテック｜⛔提案なし(手法ブランチ不明)
-- 除外 9007 Odakyu Electric Railway Co., Ltd.｜⛔提案なし(材料後出し)
-- 除外 3397 トリドールホールディングス｜⛔型不一致(既に支持帯以下)
-- 除外 4704 トレンドマイクロ｜⛔提案なし(材料後出し)
-- 除外 3252 JINUSHI Co.,Ltd.｜⛔提案なし(材料後出し)
-- 除外 4417 Global Security Experts Inc.｜⛔型不一致(既に支持帯以下)
-- 除外 6238 FURYU CORP.｜⛔型不一致(既に支持帯以下)
-- 除外 7085 Curves Holdings Co., Ltd.｜⛔型不一致(既に支持帯以下)
-- 除外 8200 Ringer Hut Co., Ltd.｜⛔型不一致(既に支持帯以下)
-- 除外 8153 Mos Food Services, Inc.｜⛔型不一致(既に支持帯以下)
-- 除外 9470 Gakken Holdings Co., Ltd.｜⛔型不一致(既に支持帯以下)
-- 除外 436A CyberSolutions, Inc.｜⛔型不一致(既に支持帯以下)
-- 除外 3182 Oisix Inc.｜⛔型不一致(既に支持帯以下)
-- 除外 7616 Colowide Co., Ltd.｜⛔型不一致(既に支持帯以下)
-- 鮮度切れ: 9303(nom_age 16)／9627(nom_age 11)／7157(nom_age 12)／2229(nom_age 17)／3048(nom_age 11)／2001(nom_age 16)／2432(nom_age 11)／3765(nom_age 12)／2326(nom_age 21)／5133(nom_age 11)／2664(nom_age 19)／9104(nom_age 20)／3377(nom_age 15)／4493(nom_age 20)
+- PASS 152件 = 提案 105件（✅即時可84／⏳待機・確認足待ち2／⏸位置不適19／⏸トラップ疑い0） + 常駐観測（提案なし）15件 + 除外 32件（型不一致5（うち十字線1）/材料後出し10/鮮度切れ17/その他0）
+- 除外 3556 RenetJapanGroup, Inc.｜⛔提案なし(材料後出し)
+- 除外 7685 BuySell Technologies Co., Ltd.｜⛔提案なし(材料後出し)
+- 除外 3498 Kasumigaseki Capital Co., Ltd.｜⛔提案なし(材料後出し)
+- 除外 7261 Mazda Motor Corporation｜⛔提案なし(材料後出し)
+- 除外 7545 Nishimatsuya Chain Co., Ltd.｜⛔提案なし(材料後出し)
+- 除外 4784 GMO internet,Inc.｜⛔提案なし(材料後出し)
+- 除外 3769 GMO Payment Gateway, Inc.｜⛔提案なし(材料後出し)
+- 除外 9166 GENDA Inc.｜⛔型不一致(十字線: トウバ)
+- 除外 6758 ソニーグループ｜⛔型不一致(既に支持帯以下)
+- 除外 3486 Global Link Management Inc.｜⛔提案なし(材料後出し)
+- 除外 3765 Gungho Online Entertainment, Inc.｜⛔提案なし(材料後出し)
+- 除外 8173 Joshin Corporation｜⛔型不一致(既に支持帯以下)
+- 除外 8410 Seven Bank, Ltd.｜⛔型不一致(既に支持帯以下)
+- 除外 3401 Teijin Limited｜⛔型不一致(既に支持帯以下)
+- 除外 593A Tier IV, Inc.｜⛔提案なし(材料後出し)
+- 鮮度切れ（コード(nom_age)）: 8386(11) 8393(11) 9627(12) 8359(11) 8399(11) 4755(12) 7433(18) 8282(14) 9602(11) 141A(13) 9882(11) 2432(12) 8425(17) 456A(11) 9678(16) 4192(14) 5590(12)
 ## 5手法銘柄
-- 3374 Naigai Tec Corporation｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値1,985｜💰19.9万円｜—｜⚠日程不明 📐進捗 上振れ 59.0%
-- 6167 FUJI DIE Co., Ltd.｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値1,168｜💰11.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 63.9%
-- 6998 Nippon Tungsten Co., Ltd.｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値3,045｜💰30.4万円｜—｜⚠日程不明 📐進捗 上振れ 67.5%
-- 6570 Kyowa Corporation Co. Ltd.｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値3,500｜💰35.0万円｜—｜⚠日程不明 📐進捗 上振れ 28.1%
-- 7480 Suzuden Corporation｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値3,750｜💰37.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 6862 Minato Holdings Inc.｜kenmo_momentum｜🚀確変｜💎割安｜FAIL_INSEN｜終値3,080｜💰30.8万円｜—｜⚠日程不明 📐進捗 上振れ 33.9% ⚡材料後出し
-- 4238 Miraial Co., Ltd.｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値2,017｜💰20.2万円｜—｜⚠日程不明 📐進捗 遅れ -30.2%
-- 5027 AnyMind Group Inc.｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値620｜💰6.2万円｜—｜⚠日程不明 📐進捗 上振れ 11.2%
-- 421A Movin' Strategic Career CO.,LTD.｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値3,550｜💰35.5万円｜—｜⚠日程不明
-- 4434 Serverworks Co., Ltd.｜kenmo_momentum｜🚀確変｜⚪妥当｜PASS｜終値3,290｜💰32.9万円｜逆指値3305（上限3338.1） SL3102・乖離+0.5%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/14(残16営業日)
-  > 📌【業態】アマゾンのクラウド「AWS」に特化。インフラ基盤構築、リセール、保守・運用代行。
-  > 📌【いま】終値3,290円・直近5日+10.51%（材料未確認）
+- 3374 Naigai Tec Corporation｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値1,995｜💰19.9万円｜—｜⚠日程不明 📐進捗 上振れ 59.0%
+- 6167 FUJI DIE Co., Ltd.｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値1,190｜💰11.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 63.9%
+- 6998 Nippon Tungsten Co., Ltd.｜kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値3,120｜💰31.2万円｜—｜⚠日程不明 📐進捗 上振れ 67.5%
+- 6570 Kyowa Corporation Co. Ltd.｜granville_rebound/kenmo_momentum｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値3,445｜💰34.5万円｜—｜⚠日程不明 📐進捗 上振れ 28.1%
+- 7480 Suzuden Corporation｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値3,775｜💰37.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 6862 Minato Holdings Inc.｜kenmo_momentum｜🚀確変｜💎割安｜FAIL_UWAHIGE｜終値3,280｜💰32.8万円｜—｜⚠日程不明 📐進捗 上振れ 33.9% ⚡材料後出し
+- 4238 Miraial Co., Ltd.｜kenmo_momentum｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値2,007｜💰20.1万円｜—｜⚠日程不明 📐進捗 遅れ -30.2%
+- 5027 AnyMind Group Inc.｜granville_rebound/kenmo_momentum/changepoint/changepoint🔔｜🚀確変｜⚪妥当｜FAIL_UWAHIGE｜終値650｜💰6.5万円｜—｜⚠日程不明 📐進捗 上振れ 11.2%
+- 421A Movin' Strategic Career CO.,LTD.｜kenmo_momentum｜🚀確変｜⚪妥当｜PASS｜終値3,835｜💰38.4万円｜逆指値3870（上限3908.7） SL3633.1・乖離+0.9%｜✅即時可｜⚠日程不明
+  > 📌【業態】サービス業（人材紹介・転職支援・コンサルティング関連）
+  > 📌【いま】終値3,835円・直近5日+13.63%（材料未確認）
   > 📌【調子】🚀確変（11/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER15.92倍・PEG0.112・52週99.4% ／ 💰単元32.9万円
-  > 📌【戦略】当日高値超えの逆指値3305円で順張り参戦を検討。上限3338.1円・SL3102円目安
-- 3475 Good Com Asset Co.,Ltd.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,027｜💰10.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 6264 Marumae Co., Ltd.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,527｜💰15.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⏰決算 12/25(残5営業日) ⚡材料後出し
-- 8704 TRADERS HOLDINGS CO LTD｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値1,214｜💰12.1万円｜—｜⚠日程不明 📐進捗 上振れ 44.7%
-- 135A VRAIN Solution,Inc.｜kenmo_momentum｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,450｜💰34.5万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 3915 TerraSky Co., Ltd.｜kenmo_momentum｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値2,132｜💰21.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/14(残16営業日) 📐進捗 上振れ 34.3%
-- 212A FIT EASY Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,415｜💰34.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 5537 AlbaLink Co.,Ltd.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値3,145｜💰31.4万円｜—｜⚠日程不明 📐進捗 上振れ 85.9%
-- 6418 Japan Cash Machine Co., Ltd.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,620｜💰16.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 🎯2手法一致 📐進捗 上振れ 37.3% 🎯
-- 4286 CL Holdings Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値1,927｜💰19.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 147A SORACOM,INC.｜kenmo_momentum｜🔥絶好調｜🟡やや割高｜FAIL_INSEN｜終値1,093｜💰10.9万円｜—｜⚠日程不明 📐進捗 上振れ 17.7%
-- 3675 Cross Marketing Group, Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値523｜💰5.2万円｜—｜⚠日程不明 📐進捗 遅れ -80.0%
-- 9211 f-code Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,048｜💰10.5万円｜—｜⚠日程不明
-- 286A EUCALIA Inc.｜kenmo_momentum｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値765｜💰7.7万円｜—｜⚠日程不明 📐進捗 遅れ -62.7%
-- 4377 Ｇ－ワンキャリア｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,577｜💰25.8万円｜—｜⚠日程不明 📐進捗 上振れ 15.9%
-- 146A Columbia Works Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値2,996｜💰30.0万円｜—｜⚠日程不明 📐進捗 遅れ -32.2% ⚡材料後出し
-- 9556 INTLOOP, Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,653｜💰16.5万円｜—｜⚠日程不明 ⚡材料後出し
-- 4771 F&M Co., Ltd.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値3,330｜💰33.3万円｜⛔提案なし(材料後出し)｜⚠日程不明 📐進捗 上振れ 68.0% ⚡材料後出し
-  > 📌【業態】中小企業向け管理等のサービス、士業向け支援サービスを展開。生保記帳代行も。
-  > 📌【いま】終値3,330円・直近5日+8.82%・📌三菱UFJ銀行の法人向けデジタル金融サービス「BizMO」利用企業に「F&M Club for BizMO」を提供へ
-  > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】⚪妥当（4.0/7）— PER14.29倍・PEG0.486・52週99.2% ／ 💰単元33.3万円
-  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
-- 4053 Sun Asterisk, Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値580｜💰5.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 3556 RenetJapanGroup, Inc.｜kenmo_momentum｜⚡好調｜💎割安｜FAIL_INSEN｜終値811｜💰8.1万円｜—｜⚠日程不明 ⚡材料後出し
-- 4058 Toyokumo, Inc.｜kenmo_momentum｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,066｜💰20.7万円｜—｜⚠日程不明 📐進捗 上振れ 16.9%
-- 6387 SAMCO, Inc.｜kenmo_momentum｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値6,950｜💰69.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 558A SQUEEZE Inc.｜kenmo_momentum｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値6,770｜💰67.7万円｜—｜⚠日程不明
-- 7678 ASAKUMA CO.,LTD.｜kenmo_momentum｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値4,765｜💰47.6万円｜—｜⚠日程不明 📐進捗 遅れ -19.9%
-- 7409 AeroEdge Co.,Ltd｜kenmo_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値1,211｜💰12.1万円｜—｜⚠日程不明 📐進捗 遅れ -48.1%
-- 8151 TOYO Corporation｜kenmo_momentum｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,882｜💰18.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 7047 PORT INC.｜kenmo_momentum｜⚡好調｜💎割安｜PASS｜終値1,297｜💰13.0万円｜逆指値1299（上限1312.0） SL1220.1・乖離+0.2%｜⏸位置不適(52週 14.9%)｜⚠日程不明 📐進捗 遅れ -47.3%
-  > 📌【業態】サービス業
-  > 📌【いま】終値1,297円・直近5日+12.10%（材料未確認）
-  > 📌【調子】⚡好調（5/13）— ⚠進捗遅れ・⚠下期依存
-  > 📌【水準】💎割安（7.0/7）— PER5.61倍・PEG0.173・52週14.9% ／ 💰単元13.0万円
-  > 📌【戦略】当日高値超えの逆指値1299円で順張り参戦を検討。上限1312.0円・SL1220.1円目安
-- 9560 PROGRIT, Inc.｜kenmo_momentum｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,007｜💰10.1万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 4441 Tobila Systems, Inc.｜kenmo_momentum｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,436｜💰14.4万円｜—｜⚠日程不明
-- 5136 tripla Co.,Ltd.｜kenmo_momentum｜⚡好調｜⚪妥当｜PASS｜終値2,592｜💰25.9万円｜逆指値2614（上限2640.1） SL2456.2・乖離+0.8%｜✅即時可｜⚠日程不明
-  > 📌【業態】宿泊予約システムや会話ツールのAIチャットボットシステム提供。決済システムも。アジアに拡大。
-  > 📌【いま】終値2,592円・直近5日+2.65%（材料未確認）
-  > 📌【調子】⚡好調（5/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER15.38倍・PEG1.27・52週86.3% ／ 💰単元25.9万円
-  > 📌【戦略】当日高値超えの逆指値2614円で順張り参戦を検討。上限2640.1円・SL2456.2円目安
-- 3798 ULS Group Incorporated｜kenmo_momentum｜✅順調｜💎割安｜FAIL_INSEN｜終値523｜💰5.2万円｜—｜⚠日程不明 📐進捗 遅れ -12.6%
-- 4743 ITFOR Inc.｜kenmo_momentum｜✅順調｜💎割安｜PASS｜終値1,594｜💰15.9万円｜逆指値1596（上限1612.0） SL1499.3・乖離+0.1%｜⏸位置不適(52週 28.4%)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -23.4%
-  > 📌【業態】未取得（次回以降に取得）
-  > 📌【いま】終値1,594円・直近5日+2.05%（材料未確認）
-  > 📌【調子】✅順調（4/13）— ⚠進捗遅れ・⚠下期依存
-  > 📌【水準】💎割安（6.0/7）— PER12.43倍・PEG0.596・52週28.4% ／ 💰単元15.9万円
-  > 📌【戦略】当日高値超えの逆指値1596円で順張り参戦を検討。上限1612.0円・SL1499.3円目安
-- 4259 ExaWizards Inc.｜kenmo_momentum｜取得不可｜⚪妥当｜FAIL_INSEN｜終値531｜💰5.3万円｜—｜⚠日程不明
-- 618A KOMPEITO Inc.｜kenmo_momentum｜取得不可｜⚪妥当｜FAIL_UWAHIGE｜終値1,720｜💰17.2万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 3560 ほぼ日｜kenmo_newhigh｜🔥絶好調｜🔴過熱｜FAIL_INSEN｜終値6,270｜💰62.7万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 1960 Sanyo Engineering & Construction Inc.｜kenmo_newhigh｜⚡好調｜⚪妥当｜PASS｜終値1,960｜💰19.6万円｜逆指値1961（上限1980.6） SL1842.4・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 62.5%
-  > 📌【業態】独立系の電気工事大手。電力・民間・公共に展開。海外工事でも実績。
-  > 📌【いま】終値1,960円・直近5日+11.43%（材料未確認）
-  > 📌【調子】⚡好調（6/13）— 質注意・⚠下期依存
-  > 📌【水準】⚪妥当（4.0/7）— PER9.71倍・PEG0.718・52週100.0% ／ 💰単元19.6万円
-  > 📌【戦略】当日高値超えの逆指値1961円で順張り参戦を検討。上限1980.6円・SL1842.4円目安
-- 4175 ＣＯＬＹ｜kenmo_newhigh｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値2,999｜💰30.0万円｜—｜⚠日程不明
-- 7685 BuySell Technologies Co., Ltd.｜choruko_reversal｜🚀確変｜💎割安｜FAIL_INSEN｜終値1,951｜💰19.5万円｜—｜⚠日程不明
-- 8336 Musashino Bank, Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,200｜💰22.0万円｜—｜⚠日程不明
-- 8346 The Toho Bank, Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値746｜💰7.5万円｜—｜⚠日程不明
-- 3498 Kasumigaseki Capital Co., Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値5,960｜💰59.6万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 5741 UACJ Corporation｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,677｜💰16.8万円｜—｜⚠日程不明 📐進捗 上振れ 12.4%
-- 3186 Nextage Co., Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,456｜💰24.6万円｜—｜📋カルテ窓 01/05(残10営業日)
-- 6474 Nachi-Fujikoshi Corp.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,052｜💰10.5万円｜—｜📋カルテ窓 01/14(残16営業日) 📐進捗 上振れ 57.4%
-- 4188 三菱ケミカルグループ｜choruko_reversal｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,056.5｜💰10.6万円｜—｜⚠日程不明 📐進捗 遅れ -55.9%
-- 6914 OPTEX GROUP Company Limited｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値3,065｜💰30.6万円｜—｜⚠日程不明 📐進捗 上振れ 16.8%
-- 7261 Mazda Motor Corporation｜choruko_reversal｜🔥絶好調｜💎割安｜PASS｜終値991.5｜💰9.9万円｜指値991.5 SL970.4・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】自動車メーカー中堅。輸出比率高い。独自技術に特徴。トヨタと資本提携。
-  > 📌【いま】終値991.5円・直近5日-1.00%（材料未確認）
-  > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】💎割安（7.0/7）— PER6.95倍・PEG0.325・52週5.0% ／ 💰単元9.9万円
-  > 📌【戦略】当日終値991.5円の指値で反転を取りにいく。SL970.4円（直近5日安値）
-- 8386 The Hyakujushi Bank, Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,300｜💰23.0万円｜—｜⚠日程不明
-- 7550 ゼンショーホールディングス｜choruko_reversal｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値12,100｜💰121.0万円｜—｜⚠日程不明
-- 4061 Denka Co., Ltd.｜choruko_reversal｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値3,071｜💰30.7万円｜—｜⚠日程不明 📐進捗 上振れ 71.4%
-- 8393 The Miyazaki Bank, Ltd.｜choruko_reversal｜⚡好調｜💎割安｜FAIL_INSEN｜終値1,998｜💰20.0万円｜—｜⚠日程不明
-- 7956 Pigeon Corporation｜choruko_reversal｜⚡好調｜🟡やや割高｜PASS｜終値2,219.5｜💰22.2万円｜指値2219.5 SL2198・終値指値｜✅即時可｜⚠日程不明 📐進捗 上振れ 19.4%
-  > 📌【業態】育児用品最大手。小物に強み。マタニティ・介護用品や保育事業も。中国が拡大。
-  > 📌【いま】終値2,219.5円・直近5日-2.42%（材料未確認）
-  > 📌【調子】⚡好調（7/13）
-  > 📌【水準】🟡やや割高（2.0/7）— PER27.07倍・PEG2.036・52週71.6% ／ 💰単元22.2万円
-  > 📌【戦略】当日終値2219.5円の指値で反転を取りにいく。SL2198円（直近5日安値）
-- 3116 Toyota Boshoku Corp.｜choruko_reversal｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値2,066.5｜💰20.7万円｜—｜⚠日程不明 📐進捗 遅れ -36.8%
-- 4887 SAWAI GROUP HOLDINGS Co., Ltd.｜choruko_reversal｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値1,524｜💰15.2万円｜—｜⚠日程不明 📐進捗 遅れ -57.3%
-- 7545 Nishimatsuya Chain Co., Ltd.｜choruko_reversal｜⚡好調｜💎割安｜PASS｜終値1,759｜💰17.6万円｜指値1759 SL1726・終値指値｜✅即時可｜⏰決算 12/25(残5営業日) 📐進捗 遅れ -10.2%
-  > 📌【業態】ベビー・子供用品専門店を全国展開。低価格戦略、PB商品充実。EC拡大へ。
-  > 📌【いま】終値1,759円・直近5日-0.57%（材料未確認）
-  > 📌【調子】⚡好調（6/13）— ⚠進捗遅れ
-  > 📌【水準】💎割安（6.0/7）— PER12.51倍・PEG0.543・52週5.9% ／ 💰単元17.6万円
-  > 📌【戦略】当日終値1759円の指値で反転を取りにいく。SL1726円（直近5日安値）
-- 1968 Taihei Dengyo Kaisha, Ltd.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,340｜💰23.4万円｜—｜⚠日程不明 📐進捗 上振れ 11.4%
-- 8919 KATITAS CO. LTD.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,739｜💰27.4万円｜—｜⚠日程不明 📐進捗 上振れ 14.5%
-- 2782 Seria Co., Ltd.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値3,580｜💰35.8万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 20.0%
-- 4633 Sakata Inx Corp.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,472｜💰24.7万円｜—｜⚠日程不明
-- 9069 SENKO Group Holdings Co.Ltd.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,110｜💰21.1万円｜—｜⚠日程不明
-- 9621 CTI Engineering Co., Ltd.｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,205｜💰32.0万円｜—｜⚠日程不明
-- 9536 SAIBU GAS HOLDINGS CO. LTD.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,688｜💰26.9万円｜—｜⚠日程不明
-- 4784 GMO internet,Inc.｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値316｜💰3.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 16.8%
-- 7564 Workman Co., Ltd.｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値4,905｜💰49.0万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 21.4%
-- 6432 Takeuchi Mfg.Co., Ltd.｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値6,900｜💰69.0万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 3769 GMO Payment Gateway, Inc.｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値7,800｜💰78.0万円｜—｜⚠日程不明
-- 8022 Mizuno Corporation｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,870｜💰38.7万円｜—｜⚠日程不明
-- 8233 Takashimaya Company, Limited｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,956.5｜💰19.6万円｜—｜⏰決算 12/25(残5営業日)
-- 6877 Obara Group Incorporated｜choruko_reversal｜⚡好調｜⏸判定不能（時価総額不整合）｜FAIL_INSEN｜終値6,380｜💰—｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 8923 Tosei Corporation｜choruko_reversal｜✅順調｜💎割安｜FAIL_INSEN｜終値1,681｜💰16.8万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 3291 Iida Group Holdings Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜FAIL_INSEN｜終値1,870.5｜💰18.7万円｜—｜⚠日程不明 📐進捗 上振れ 15.2%
-- 4272 Nippon Kayaku Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜FAIL_INSEN｜終値1,856｜💰18.6万円｜—｜⚠日程不明 📐進捗 上振れ 13.1%
-- 3279 Activia Properties, Inc.｜choruko_reversal｜✅順調｜⚪妥当｜PASS｜終値127,700｜💰12.8万円｜指値127700 SL119400・終値指値｜✅即時可｜📋カルテ窓 01/18(残18営業日)
-  > 📌【業態】東急不動産系の複合型リート。都市型商業施設、東京オフィスを重点的に投資。
-  > 📌【いま】終値127,700円・直近5日+6.95%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】⚪妥当（4.2/7）— PER35.15倍・PEG2.1・52週31.4% ／ 💰単元12.8万円
-  > 📌【戦略】当日終値127700円の指値で反転を取りにいく。SL119400円（直近5日安値）
-- 6080 M&A Capital Partners Co. Ltd.｜choruko_reversal｜✅順調｜⚪妥当｜FAIL_INSEN｜終値4,235｜💰42.4万円｜—｜⚠日程不明 ⚡材料後出し
-- 9024 Seibu Holdings, Inc.｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値3,367｜💰33.7万円｜—｜⚠日程不明 📐進捗 上振れ 36.3%
-- 4975 JCU Corporation｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値5,380｜💰53.8万円｜—｜⚠日程不明
-- 9336 Daiei Kankyo Co., Ltd.｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値3,655｜💰36.5万円｜—｜⚠日程不明 📐進捗 上振れ 12.4%
-- 2726 PAL GROUP Holdings Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜PASS｜終値1,350｜💰13.5万円｜指値1350 SL1325・終値指値｜✅即時可｜📋カルテ窓 01/12(残14営業日)
-  > 📌【業態】10-20代向けファッション衣料、雑貨で多ブランド展開。雑貨店「3コインズ」が拡大。
-  > 📌【いま】終値1,350円・直近5日-0.30%（材料未確認）
-  > 📌【調子】✅順調（3/13）— ⚠減速
-  > 📌【水準】🟢値頃（5.0/7）— PER12.30倍・PEG1.47・52週4.4% ／ 💰単元13.5万円
-  > 📌【戦略】当日終値1350円の指値で反転を取りにいく。SL1325円（直近5日安値）
-- 1662 Japan Petroleum Exploration Co., Ltd.｜choruko_reversal｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値1,465｜💰14.7万円｜—｜⚠日程不明 📐進捗 上振れ 38.3% ⚠業績基調が下向き（⚠減速）
-- 6412 Heiwa Holdings Inc.｜choruko_reversal｜✅順調｜⚪妥当｜PASS｜終値1,953｜💰19.5万円｜指値1953 SL1921・終値指値｜✅即時可｜⚠日程不明 📐進捗 遅れ -30.0%
-  > 📌【業態】パチンコ、パチスロ機大手。開発力に定評。傘下にゴルフ場運営のアコーディア、PGM。
-  > 📌【いま】終値1,953円・直近5日-0.26%（材料未確認）
-  > 📌【調子】✅順調（3/13）— ⚠減速・⚠進捗遅れ
-  > 📌【水準】⚪妥当（4.0/7）— PER9.49倍・PEG0.77・52週40.0% ／ 💰単元19.5万円
-  > 📌【戦略】当日終値1953円の指値で反転を取りにいく。SL1921円（直近5日安値）
-- 3349 COSMOS Pharmaceutical Corporation｜choruko_reversal｜✅順調｜🟡やや割高｜PASS｜終値5,787｜💰57.9万円｜指値5787 SL5681・終値指値｜✅即時可｜📋カルテ窓 01/12(残14営業日)
-  > 📌【業態】九州地盤にドラッグストアを展開。郊外型大型店、食品や低価格戦略が強み。
-  > 📌【いま】終値5,787円・直近5日-0.31%（材料未確認）
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】🟡やや割高（2.8/7）— PER14.94倍・PEG6.14・52週7.2% ／ 💰単元57.9万円
-  > 📌【戦略】当日終値5787円の指値で反転を取りにいく。SL5681円（直近5日安値）
-- 3097 The Monogatari Corporation｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値5,200｜💰52.0万円｜—｜⚠日程不明
-- 4776 Cybozu, Inc.｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値2,478｜💰24.8万円｜—｜⚠日程不明 📐進捗 上振れ 15.0%
-- 9303 Sumitomo Warehouse Co., Ltd.｜choruko_reversal｜✅順調｜🟡やや割高｜PASS｜終値3,815｜💰38.1万円｜⛔提案なし(指名鮮度切れ 16営業日)｜⚠日程不明 📐進捗 上振れ 17.0%
-  > 📌【業態】倉庫大手で総合物流を志向。海運子会社売却で物流、不動産賃貸に集中。
-  > 📌【いま】終値3,815円・直近5日+0.79%（材料未確認）
-  > 📌【調子】✅順調（3/13）
-  > 📌【水準】🟡やや割高（2.0/7）— PER16.68倍・PEG9.03・52週38.2% ／ 💰単元38.1万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 16営業日)）
-- 4095 Nihon Parkerizing Co., Ltd.｜choruko_reversal｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値1,800｜💰18.0万円｜—｜⚠日程不明 📐進捗 上振れ 18.1% ⚠業績基調が下向き（⚠減速）
-- 4043 Tokuyama Corporation｜choruko_reversal｜➖横ばい｜⚪妥当｜FAIL_INSEN｜終値3,777｜💰37.8万円｜—｜⚠日程不明 📐進捗 遅れ -16.5%
-- 3099 三越伊勢丹ホールディングス｜choruko_reversal｜➖横ばい｜⚪妥当｜FAIL_INSEN｜終値1,641.5｜💰16.4万円｜—｜⚠日程不明 📐進捗 上振れ 12.6%
-- 3880 Daio Paper Corporation｜choruko_reversal｜🔻悪化｜⚪妥当｜PASS｜終値975｜💰9.8万円｜指値975 SL961・終値指値｜✅即時可｜⚠日程不明 📐進捗 上振れ 41.6% ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】総合製紙大手。家庭用で首位級。新聞用、板紙に強み。北越コーポの持分会社。
-  > 📌【いま】終値975円・直近5日-2.01%（材料未確認）
-  > 📌【調子】🔻悪化（2/13）— 質注意
-  > 📌【水準】⚪妥当（3.0/7）— PER12.53倍・PEG—・52週23.4% ／ 💰単元9.8万円
-  > 📌【戦略】当日終値975円の指値で反転を取りにいく。SL961円（直近5日安値）
-- 4527 Rohto Pharmaceutical Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値2,520｜💰25.2万円｜—｜⚠日程不明
-- 8966 HEIWA REAL ESTATE REIT Inc.｜choruko_reversal｜➖横ばい｜🟡やや割高｜PASS｜終値119,900｜💰12.0万円｜指値119900 SL116200・終値指値｜✅即時可｜📋カルテ窓 01/18(残18営業日)
-  > 📌【業態】東京都区内の中規模オフィスビルや住宅などに投資。運用:平和不動産系。
-  > 📌【いま】終値119,900円・直近5日+3.36%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）
-  > 📌【水準】🟡やや割高（2.8/7）— PER27.65倍・PEG10.6・52週12.5% ／ 💰単元12.0万円
-  > 📌【戦略】当日終値119900円の指値で反転を取りにいく。SL116200円（直近5日安値）
-- 9627 Ain Holdings Inc.｜choruko_reversal｜➖横ばい｜🟡やや割高｜PASS｜終値5,930｜💰59.3万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
-  > 📌【業態】調剤薬局首位。大型店を全国展開。女性向けドラッグストアも。雑貨フランフラン買収。
-  > 📌【いま】終値5,930円・直近5日+5.33%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— 質注意・⚠減速
-  > 📌【水準】🟡やや割高（2.8/7）— PER13.92倍・PEG2.49・52週52.0% ／ 💰単元59.3万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
-- 3038 Kobe Bussan Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値2,806.5｜💰28.1万円｜—｜⚠日程不明
-- 4751 CyberAgent Incorporated｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値1,226｜💰12.3万円｜—｜⚠日程不明 ⚡材料後出し
-- 6463 TPR Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値1,437｜💰14.4万円｜—｜⚠日程不明
-- 9843 ニトリホールディングス｜choruko_reversal｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値3,348｜💰33.5万円｜—｜⚠日程不明
-- 2685 AND ST HD Co.Ltd.｜choruko_reversal｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値2,819｜💰28.2万円｜—｜⚠業績基調が下向き（⚠減速）
-- 2433 Hakuhodo Dy Holdings Incorporated｜choruko_reversal｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値1,241.5｜💰12.4万円｜—｜⚠日程不明 🎯2手法一致 📐進捗 遅れ -16.2% ⚠業績基調が下向き（⚠減速） 🎯
-- 3086 J.フロント リテイリング｜choruko_reversal｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値2,911｜💰29.1万円｜—｜⏰決算 12/25(残5営業日) ⚠業績基調が下向き（⚠減速）
-- 6460 Sega Sammy Holdings Inc.｜choruko_reversal｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値3,180｜💰31.8万円｜—｜⚠日程不明 📐進捗 上振れ 12.6% ⚠業績基調が下向き（⚠減速）
-- 9008 Keio Corporation｜choruko_reversal｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値719.8｜💰7.2万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 4967 Kobayashi Pharmaceutical Co., Ltd.｜choruko_reversal｜🔻悪化｜🟡やや割高｜PASS｜終値6,092｜💰60.9万円｜指値6092 SL6044・終値指値｜✅即時可｜⚠日程不明 📐進捗 遅れ -19.3% ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】芳香剤最大手。家庭用品を製造販売。医薬品・医療機器や健康食品も展開。
-  > 📌【いま】終値6,092円・直近5日-0.68%（材料未確認）
-  > 📌【調子】🔻悪化（0/13）— 質注意・⚠減速・⚠進捗遅れ
-  > 📌【水準】🟡やや割高（2.8/7）— PER45.29倍・PEG—・52週39.8% ／ 💰単元60.9万円
-  > 📌【戦略】当日終値6092円の指値で反転を取りにいく。SL6044円（直近5日安値）
-- 7821 Maeda Kosen Co., Ltd.｜choruko_reversal｜⚠減速｜🟡やや割高｜FAIL_INSEN｜終値1,902｜💰19.0万円｜—｜⚠日程不明 📐進捗 遅れ -18.2% ⚠業績基調が下向き（⚠減速）
-- 4506 Sumitomo Pharma Co.Ltd.｜choruko_reversal｜取得不可｜💎割安｜FAIL_UWAHIGE｜終値1,785.5｜💰17.9万円｜—｜⚠日程不明
-- 7337 Hirogin Holdings, Inc.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値1,927.5｜💰19.3万円｜—｜⚠日程不明 ⚡材料後出し
-- 7381 CCI Group, Inc.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜FAIL_INSEN｜終値881｜💰8.8万円｜—｜⚠日程不明 📐進捗 遅れ -13.8%
-- 7389 Aichi Financial Group, Inc.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値1,358｜💰13.6万円｜—｜⚠日程不明 📐進捗 遅れ -14.5%
-- 8343 Akita Bank, Ltd.｜choruko_reversal｜業績データ取得不可(売上予想非開示)｜💎割安｜FAIL_INSEN｜終値1,154｜💰11.5万円｜—｜⚠日程不明 📐進捗 上振れ 25.2%
-- 5831 Shizuoka Financial Group, Inc.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜FAIL_INSEN｜終値2,803｜💰28.0万円｜—｜⚠日程不明
-- 8304 Aozora Bank, Ltd.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値2,718｜💰27.2万円｜—｜⚠日程不明 📐進捗 上振れ 11.0%
-- 8359 Hachijuni Nagano Bank, Ltd.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜FAIL_INSEN｜終値2,067｜💰20.7万円｜—｜⚠日程不明 📐進捗 上振れ 10.1%
-- 8399 Bank of The Ryukyus, Limited｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値2,254｜💰22.5万円｜—｜⚠日程不明
-- 8544 Keiyo Bank, Ltd.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値1,890｜💰18.9万円｜—｜⚠日程不明 📐進捗 遅れ -16.0%
-- 9166 GENDA Inc.｜choruko_reversal｜取得不可｜💎割安｜PASS_DOJI｜終値434｜💰4.3万円｜逆指値443（上限447.4） SL401・乖離+2.1%｜⏳確認足待ち｜⚠日程不明 ⚠市場に劣後 RS20 -37.6pt
-  > 📌【業態】「GiGO」ブランドを主としたアミューズメント施設の運営。M&Aで成長。
-  > 📌【いま】終値434円・直近5日-20.80%・📌“『モンスターハンターワイルズ』”のぬいぐるみを北米拠点にて展開開始
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】💎割安（6.0/7）— PER—倍・PEG—・52週6.8% ／ 💰単元4.3万円
-  > 📌【戦略】当日高値超えの逆指値443円で順張り参戦を検討。上限447.4円・SL401円目安
-- 7157 Lifenet Insurance Company｜choruko_reversal｜取得不可｜🟢値頃｜PASS｜終値1,151｜💰11.5万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明
-  > 📌【業態】インターネット専業生保の草分け。簡素化、割安な保険料に特色。KDDIと提携。
-  > 📌【いま】終値1,151円・直近5日+0.35%（材料未確認）
-  > 📌【調子】取得不可（None/13）— ⚠減速
-  > 📌【水準】🟢値頃（5.6/7）— PER11.28倍・PEG—・52週2.5% ／ 💰単元11.5万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
-- 8358 Suruga Bank Ltd.｜choruko_reversal｜取得不可｜🟢値頃｜FAIL_INSEN｜終値2,292｜💰22.9万円｜—｜⚠日程不明 📐進捗 上振れ 30.7%
-- 4324 Dentsu Group Inc.｜choruko_reversal｜取得不可｜🟢値頃｜FAIL_INSEN｜終値3,367｜💰33.7万円｜—｜⚠日程不明
-- 6141 DMG MORI CO., LTD.｜choruko_reversal｜取得不可｜🟢値頃｜FAIL_UWAHIGE｜終値2,660.5｜💰26.6万円｜—｜⚠日程不明
-- 8600 TOMONY Holdings, Inc.｜choruko_reversal｜取得不可｜🟢値頃｜FAIL_INSEN｜終値841｜💰8.4万円｜—｜⚠日程不明
-- 7173 Tokyo Kiraboshi Financial Group, Inc.｜choruko_reversal｜取得不可｜⚪妥当｜FAIL_INSEN｜終値1,180｜💰11.8万円｜—｜⚠日程不明
-- 319A Next Generation Technology Group, Inc.｜choruko_reversal｜取得不可｜🟡やや割高｜FAIL_INSEN｜終値18,730｜💰187.3万円｜—｜⚠日程不明
-- 4755 Rakuten Group, Inc.｜choruko_reversal｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_UWAHIGE｜終値578.3｜💰5.8万円｜—｜⚠日程不明
-- 8616 Tokai Tokyo Financial Holdings, Inc.｜choruko_reversal｜業績データ取得不可｜⏸判定不能｜FAIL_INSEN｜終値674｜💰6.7万円｜—｜⚠日程不明
-- 8698 Monex Group, Inc.｜choruko_reversal｜業績データ取得不可(経常益予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値528｜💰5.3万円｜—｜⚠日程不明
-- 3131 Shinden Hightex Corp.｜stf_kakuhen｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値7,960｜💰79.6万円｜—｜⚠日程不明 📐進捗 上振れ 32.9%
-- 9308 乾汽船｜stf_kakuhen｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値2,160｜💰21.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 446A Northsand, Inc.｜stf_kakuhen｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値3,200｜💰32.0万円｜—｜⚠日程不明
-- 460A Ｇ－ＢＲＡＮＵ｜stf_kakuhen｜🔥絶好調｜⚪妥当｜PASS｜終値1,420｜💰14.2万円｜逆指値1431（上限1445.3） SL1344.2・乖離+0.8%｜✅即時可｜⚠日程不明
-  > 📌【業態】中小建設事業者に特化した各種ITサービス提供。建設マッチング、統合型ツール等。
-  > 📌【いま】終値1,420円・直近5日+28.16%（材料未確認）
-  > 📌【調子】🔥絶好調（9/13）
-  > 📌【水準】⚪妥当（4.0/7）— PER15.64倍・PEG0.403・52週93.6% ／ 💰単元14.2万円
-  > 📌【戦略】当日高値超えの逆指値1431円で順張り参戦を検討。上限1445.3円・SL1344.2円目安
-- 3994 マネーフォワード｜stf_kakuhen｜🔥絶好調｜🟡やや割高｜FAIL_UWAHIGE｜終値6,009｜💰60.1万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 5218 オハラ｜stf_kakuhen｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,155｜💰21.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 7747 アサヒインテック｜stf_kakuhen｜⚡好調｜🔴過熱｜PASS｜終値4,094｜💰40.9万円｜⛔提案なし(手法ブランチ不明)｜⚠日程不明 📐進捗 遅れ -35.4%
-  > 📌【業態】医療用器具を製造。カテーテル治療用ガイドワイヤなど。産業用ワイヤも。海外生産。
-  > 📌【いま】終値4,094円・直近5日+0.54%（材料未確認）
-  > 📌【調子】⚡好調（5/13）— ⚠進捗遅れ
-  > 📌【水準】🔴過熱（1.0/7）— PER28.71倍・PEG1.75・52週77.9% ／ 💰単元40.9万円
-  > 📌【戦略】発注対象外（⛔提案なし(手法ブランチ不明)）
-- 9434 ソフトバンク｜stf_kakuhen｜取得不可｜⚪妥当｜FAIL_UWAHIGE｜終値245.9｜💰2.5万円｜—｜⚠日程不明
-## 🔭スキャン由来銘柄（AI特需・SR・内需・アンソロ）
-- 波: 📡エネマネ・計量・❄️冷却・空調・🌐光通信・🔬基板・素材・🏢大型・指数寄与／25MA 上回り率 📡エネマネ・計量 100.0%・❄️冷却・空調 83.3%・🌐光通信 90.9%・🔬基板・素材 85.7%・🏢大型・指数寄与 89.7%
-- 1961 三機工業｜ai_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,760｜💰27.6万円｜—｜⚠日程不明 📐進捗 上振れ 39.8%
-- 1969 Takasago Thermal Engineering Co., Ltd.｜ai_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値4,819｜💰48.2万円｜—｜⚠日程不明 📐進捗 遅れ -20.4%
-- 4063 信越化学工業｜ai_momentum｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値5,638｜💰56.4万円｜—｜⚠日程不明
-- 1980 ダイダン｜ai_momentum｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値3,870｜💰38.7万円｜—｜⚠日程不明 📐進捗 上振れ 52.8%
-- 6505 東洋電機製造｜ai_momentum｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,235｜💰32.4万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 6367 ダイキン工業｜ai_momentum｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値23,285｜💰232.8万円｜—｜⚠日程不明
-- 9433 KDDI｜ai_momentum｜取得不可｜🟢値頃｜PASS｜終値2,878｜💰28.8万円｜逆指値2879（上限2907.8） SL2705.3・乖離+0.0%｜✅即時可｜⚠日程不明
-  > 📌【業態】総合通信会社。携帯「au」ブランド主体にライフデザイン事業。パートナー企業と連携。
-  > 📌【いま】終値2,878円・直近5日+0.58%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】🟢値頃（5.0/7）— PER14.50倍・PEG—・52週61.3% ／ 💰単元28.8万円
-  > 📌【戦略】当日高値超えの逆指値2879円で順張り参戦を検討。上限2907.8円・SL2705.3円目安
-- 6861 キーエンス｜ai_momentum｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_UWAHIGE｜終値15,380｜💰153.8万円｜—｜⚠日程不明
-- 9501 東京電力ホールディングス｜ai_momentum｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値482.9｜💰4.8万円｜—｜⚠日程不明
-- 6834 精工技研｜ai_reversal｜🚀確変｜💎割安｜FAIL_INSEN｜終値4,590｜💰45.9万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 24.0%
-- 4062 イビデン｜ai_reversal｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値6,027｜💰60.3万円｜—｜⚠日程不明 📐進捗 遅れ -20.5%
-- 6857 アドバンテスト｜ai_reversal｜🚀確変｜⚪妥当｜FAIL_UWAHIGE｜終値29,285｜💰292.9万円｜—｜⚠日程不明
-- 8035 東京エレクトロン｜ai_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値8,606｜💰86.1万円｜—｜⚠日程不明
-- 7433 伯東｜ai_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,552｜💰15.5万円｜—｜⚠日程不明
-- 6613 QDレーザ｜ai_reversal｜🔥絶好調｜🔴過熱｜FAIL_INSEN｜終値1,690｜💰16.9万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 11.8%
-- 6779 日本電波工業｜ai_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,907｜💰19.1万円｜—｜⚠日程不明
-- 6762 TDK｜ai_reversal｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値2,602.5｜💰26.0万円｜—｜⚠日程不明
-- 6981 村田製作所｜ai_reversal｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値5,573｜💰55.7万円｜—｜⚠日程不明
-- 7735 SCREENホールディングス｜ai_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値7,897｜💰79.0万円｜—｜⚠日程不明 📐進捗 遅れ -10.4%
-- 6752 パナソニックHD｜ai_reversal｜⚡好調｜💎割安｜FAIL_INSEN｜終値2,949｜💰29.5万円｜—｜⚠日程不明
-- 6758 ソニーグループ｜ai_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値4,084｜💰40.8万円｜—｜⚠日程不明
-- 9960 トーテック｜ai_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値4,445｜💰44.5万円｜—｜⚠日程不明 📐進捗 上振れ 11.8%
-- 6988 日東電工｜ai_reversal｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値3,618｜💰36.2万円｜—｜⚠日程不明
-- 5208 有沢製作所｜ai_reversal｜✅順調｜⚪妥当｜FAIL_INSEN｜終値2,180｜💰21.8万円｜—｜⚠日程不明 📐進捗 上振れ 23.9%
-- 6501 日立製作所｜ai_reversal｜✅順調｜🔴過熱｜FAIL_INSEN｜終値5,689｜💰56.9万円｜—｜⚠日程不明
-- 2802 味の素｜ai_reversal｜➖横ばい｜⚪妥当｜FAIL_INSEN｜終値4,239｜💰42.4万円｜—｜⚠日程不明
-- 9432 NTT｜ai_reversal｜➖横ばい｜🔴過熱｜PASS｜終値176.2｜💰1.8万円｜指値176.2 SL172.1・終値指値｜✅即時可｜⚠日程不明 📐進捗 遅れ -10.3%
-  > 📌【業態】国内通信事業最大手。持ち株会社制で地域電話独占。携帯、光回線高シェア。
-  > 📌【いま】終値176.2円・直近5日+0.28%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— 質注意・⚠進捗遅れ
-  > 📌【水準】🔴過熱（1.0/7）— PER14.33倍・PEG—・52週86.8% ／ 💰単元1.8万円
-  > 📌【戦略】当日終値176.2円の指値で反転を取りにいく。SL172.1円（直近5日安値）
-- 6146 ディスコ｜ai_reversal｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値46,630｜💰466.3万円｜—｜⚠日程不明
-- 6723 ルネサスエレクトロニクス｜ai_reversal｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値2,659.5｜💰26.6万円｜—｜⚠日程不明
-- 9984 ソフトバンクグループ｜ai_reversal｜業績データ取得不可(経常益予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値4,229｜💰42.3万円｜—｜⚠日程不明
-- 3407 旭化成｜sr_momentum｜🔥絶好調｜🟢値頃｜PASS｜終値1,610｜💰16.1万円｜逆指値1612（上限1628.1） SL1514.3・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 15.2%
-  > 📌【業態】総合化学企業。繊維、住宅、化学品、建材、医療、電子部材など事業多数。
-  > 📌【いま】終値1,610円・直近5日+5.02%（材料未確認）
-  > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】🟢値頃（5.0/7）— PER12.41倍・PEG0.544・52週45.2% ／ 💰単元16.1万円
-  > 📌【戦略】当日高値超えの逆指値1612円で順張り参戦を検討。上限1628.1円・SL1514.3円目安
-- 4307 野村総合研究所｜sr_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値7,142｜💰71.4万円｜—｜⚠日程不明 📐進捗 遅れ -31.2%
-- 4502 武田薬品工業｜sr_momentum｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値6,787｜💰67.9万円｜—｜⚠日程不明
-- 7832 バンダイナムコホールディングス｜sr_momentum｜⚡好調｜🔴過熱｜PASS｜終値7,162｜💰71.6万円｜逆指値7172（上限7243.7） SL6732.3・乖離+0.1%｜⏸位置不適(25MA下 -0.05%)｜⚠日程不明 ⚠1単元でリスク枠超過（43,970円）
-  > 📌【業態】総合娯楽企業。玩具で首位級。人気キャラクターやゲーム、映像、娯楽施設など。
-  > 📌【いま】終値7,162円・直近5日+1.04%（材料未確認）
-  > 📌【調子】⚡好調（7/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER28.36倍・PEG1.63・52週90.2% ／ 💰単元71.6万円
-  > 📌【戦略】当日高値超えの逆指値7172円で順張り参戦を検討。上限7243.7円・SL6732.3円目安／⚠1単元リスク43,970円（枠超過）
-- 4452 花王｜sr_momentum｜⚡好調｜🔴過熱｜PASS｜終値4,117｜💰41.2万円｜逆指値4122（上限4163.2） SL3870・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 10.7%
-  > 📌【業態】家庭用品の総合企業。化学品も。トイレタリーで国内トップ。傘下にカネボウ化粧品。
-  > 📌【いま】終値4,117円・直近5日-0.82%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER27.59倍・PEG2.02・52週89.5% ／ 💰単元41.2万円
-  > 📌【戦略】当日高値超えの逆指値4122円で順張り参戦を検討。上限4163.2円・SL3870円目安
-- 4684 オービック｜sr_momentum｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値6,791｜💰67.9万円｜—｜⚠日程不明
-- 1801 大成建設｜sr_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値12,075｜💰120.8万円｜—｜⚠日程不明 📐進捗 上振れ 22.2%
-- 4568 第一三共｜sr_momentum｜✅順調｜🟡やや割高｜PASS｜終値2,975｜💰29.8万円｜逆指値2981（上限3010.8） SL2801.2・乖離+0.2%｜✅即時可｜⚠日程不明 📐進捗 遅れ -18.0%
-  > 📌【業態】国内製薬大手。循環器と感染症に強み。がん新薬で英アストラゼネカと提携。
-  > 📌【いま】終値2,975円・直近5日+1.88%（材料未確認）
-  > 📌【調子】✅順調（4/13）— ⚠進捗遅れ
-  > 📌【水準】🟡やや割高（2.0/7）— PER21.59倍・PEG1.52・52週47.4% ／ 💰単元29.8万円
-  > 📌【戦略】当日高値超えの逆指値2981円で順張り参戦を検討。上限3010.8円・SL2801.2円目安
-- 9020 東日本旅客鉄道｜sr_momentum｜✅順調｜🔴過熱｜PASS｜終値4,004｜💰40.0万円｜逆指値4018（上限4058.2） SL3772.2・乖離+0.3%｜⏸位置不適(25MA下 -0.43%)｜⚠日程不明
-  > 📌【業態】国内最大の鉄道会社。駅ナカ物販事業や不動産賃貸が成長。「Suica」注力。
-  > 📌【いま】終値4,004円・直近5日-0.55%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER17.05倍・PEG2.28・52週78.6% ／ 💰単元40.0万円
-  > 📌【戦略】当日高値超えの逆指値4018円で順張り参戦を検討。上限4058.2円・SL3772.2円目安
-- 8802 三菱地所｜sr_momentum｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値4,153｜💰41.5万円｜—｜⚠日程不明 📐進捗 上振れ 69.2%
-- 9983 ファーストリテイリング｜sr_momentum｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値76,550｜💰765.5万円｜—｜📋カルテ窓 01/14(残16営業日) ⚡材料後出し
-- 9202 ANAホールディングス｜sr_momentum｜🔻悪化｜🔴過熱｜FAIL_INSEN｜終値3,455｜💰34.5万円｜—｜⚠日程不明 📐進捗 上振れ 26.0% ⚠業績基調が下向き（🔻悪化）
-- 9201 日本航空｜sr_momentum｜🔻悪化｜⚪妥当｜PASS｜終値3,650｜💰36.5万円｜逆指値3664（上限3700.6） SL3439.5・乖離+0.4%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】国際線、国内線2位。傘下にLCCジップエア、豪・中国系格安航空。マイレージ事業も。
-  > 📌【いま】終値3,650円・直近5日+2.27%（材料未確認）
-  > 📌【調子】🔻悪化（2/13）— 質注意
-  > 📌【水準】⚪妥当（3.0/7）— PER14.27倍・PEG—・52週90.9% ／ 💰単元36.5万円
-  > 📌【戦略】当日高値超えの逆指値3664円で順張り参戦を検討。上限3700.6円・SL3439.5円目安
-- 1812 鹿島建設｜sr_momentum｜⚠減速｜🟡やや割高｜FAIL_UWAHIGE｜終値4,909｜💰49.1万円｜—｜⚠日程不明 📐進捗 上振れ 25.0% ⚠業績基調が下向き（⚠減速）
-- 8952 ジャパンリアルエステイト投資法人｜sr_momentum｜⚠減速｜🟡やや割高｜FAIL_INSEN｜終値111,800｜💰11.2万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 4716 日本オラクル｜sr_momentum｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値10,925｜💰109.2万円｜—｜⏰決算 12/22(残2営業日)
-- 8309 三井住友トラストグループ｜sr_momentum｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値1,614.5｜💰16.1万円｜—｜⚠日程不明
-- 8766 東京海上ホールディングス｜sr_momentum｜取得不可｜⏸判定不能｜PASS｜終値560.8｜💰5.6万円｜逆指値563.5（上限569.1） SL528.8・乖離+0.5%｜⏸位置不適(25MA下 -3.92%)｜⚠日程不明
-  > 📌【業態】損保で首位級。東京海上日動を主体に生保、金融。海外保険事業を拡大。
-  > 📌【いま】終値560.8円・直近5日-3.91%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】⏸判定不能（None/7）— PER18.88倍・PEG—・52週77.5% ／ 💰単元5.6万円
-  > 📌【戦略】当日高値超えの逆指値563.5円で順張り参戦を検討。上限569.1円・SL528.8円目安
-- 5401 日本製鉄｜sr_reversal｜🔥絶好調｜🟢値頃｜PASS｜終値673.7｜💰6.7万円｜指値673.7 SL664・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】粗鋼生産世界大手・国内首位。技術・高級鋼板に強み。25年USスチール買収。
-  > 📌【いま】終値673.7円・直近5日+0.55%（材料未確認）
+  > 📌【水準】⚪妥当（4.0/7）— PER16.33倍・PEG0.223・52週73.3% ／ 💰単元38.4万円
+  > 📌【戦略】当日高値超えの逆指値3870円で順張り参戦を検討。上限3908.7円・SL3633.1円目安
+- 4434 Serverworks Co., Ltd.｜kenmo_momentum/granville_oshime/kenmo_newhigh｜🚀確変｜⚪妥当｜FAIL_UWAHIGE｜終値3,400｜💰34.0万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/14(残15営業日)
+- 3475 Good Com Asset Co.,Ltd.｜kenmo_momentum｜🔥絶好調｜💎割安｜PASS｜終値1,026｜💰10.3万円｜逆指値1028（上限1038.3） SL965.4・乖離+0.2%｜⏸位置不適(52週 14.6%)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】東京23区内で投資用ワンルームマンション「GENOVIA」展開。家族向けも。ファンド運営。
+  > 📌【いま】終値1,026円・直近5日-3.93%・📌「ＩＲ ＴＶ」に専務取締役 東 真生樹が出演いたしました
+  > 📌【調子】🔥絶好調（10/13）— ⚠減速
+  > 📌【水準】💎割安（6.0/7）— PER9.84倍・PEG0.111・52週14.6% ／ 💰単元10.3万円
+  > 📌【戦略】当日高値超えの逆指値1028円で順張り参戦を検討。上限1038.3円・SL965.4円目安
+- 6264 Marumae Co., Ltd.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,533｜💰15.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⏰決算 12/25(残4営業日)
+- 8704 TRADERS HOLDINGS CO LTD｜kenmo_momentum/changepoint🔔｜🔥絶好調｜💎割安｜PASS｜終値1,246｜💰12.5万円｜逆指値1251（上限1263.5） SL1175・乖離+0.4%｜✅即時可｜⚠日程不明 📐進捗 上振れ 44.7%
+  > 📌【業態】証券・商品（外国為替証拠金取引・金融向けシステム・コンサルティング関連）
+  > 📌【いま】終値1,246円・直近5日+5.95%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）— 🔼進捗先行
+  > 📌【水準】💎割安（6.0/7）— PER5.43倍・PEG0.118・52週59.4% ／ 💰単元12.5万円
+  > 📌【戦略】当日高値超えの逆指値1251円で順張り参戦を検討。上限1263.5円・SL1175円目安
+- 3915 TerraSky Co., Ltd.｜kenmo_momentum｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,245｜💰22.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/14(残15営業日) 📐進捗 上振れ 34.3%
+- 135A VRAIN Solution,Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値3,635｜💰36.4万円｜逆指値3675（上限3711.8） SL3449.8・乖離+1.1%｜✅即時可｜📋カルテ窓 01/14(残15営業日)
+  > 📌【業態】製造業に特化した人工知能(AI)ソリューションの提供。検査システム。DX支援も。
+  > 📌【いま】終値3,635円・直近5日+9.49%（材料未確認）
   > 📌【調子】🔥絶好調（10/13）
-  > 📌【水準】🟢値頃（5.0/7）— PER8.00倍・PEG—・52週76.2% ／ 💰単元6.7万円
-  > 📌【戦略】当日終値673.7円の指値で反転を取りにいく。SL664円（直近5日安値）
-- 6963 ローム｜sr_reversal｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,103｜💰31.0万円｜—｜⚠日程不明 📐進捗 遅れ -54.3%
-- 7267 本田技研工業｜sr_reversal｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,783｜💰17.8万円｜—｜⚠日程不明
-- 4005 住友化学｜sr_reversal｜⚡好調｜💎割安｜FAIL_INSEN｜終値467.6｜💰4.7万円｜—｜⚠日程不明
-- 5367 Nikkato Corporation｜sr_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,068｜💰10.7万円｜—｜⚠日程不明 📐進捗 上振れ 52.0%
-- 4661 オリエンタルランド｜sr_reversal｜⚡好調｜🔴過熱｜PASS｜終値3,526｜💰35.3万円｜指値3526 SL3432・終値指値｜✅即時可｜⚠日程不明 📐進捗 上振れ 18.5%
-  > 📌【業態】東京ディズニーランド・シーを運営。入園者数世界有数。ホテルや商業施設なども。
-  > 📌【いま】終値3,526円・直近5日-3.48%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🔴過熱（0.0/7）— PER43.32倍・PEG2.81・52週75.3% ／ 💰単元35.3万円
-  > 📌【戦略】当日終値3526円の指値で反転を取りにいく。SL3432円（直近5日安値）
-- 7203 トヨタ自動車｜sr_reversal｜✅順調｜🟡やや割高｜PASS｜終値3,314｜💰33.1万円｜指値3314 SL3250・終値指値｜✅即時可｜⚠日程不明 📐進捗 上振れ 31.8%
-  > 📌【業態】世界首位級の自動車メーカー。国内も高シェア。環境技術で優位。提携を加速。
-  > 📌【いま】終値3,314円・直近5日-1.52%（材料未確認）
-  > 📌【調子】✅順調（4/13）— 質注意
-  > 📌【水準】🟡やや割高（2.0/7）— PER10.89倍・PEG—・52週47.8% ／ 💰単元33.1万円
-  > 📌【戦略】当日終値3314円の指値で反転を取りにいく。SL3250円（直近5日安値）
-- 1605 INPEX｜sr_reversal｜⚠減速｜💎割安｜FAIL_INSEN｜終値3,252｜💰32.5万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 8795 T&Dホールディングス｜sr_reversal｜⚠減速｜🟡やや割高｜PASS｜終値4,591｜💰45.9万円｜指値4591 SL4328・終値指値｜✅即時可｜⚠日程不明 📐進捗 上振れ 23.8% ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】中核に個人向け太陽・中小企業向け大同生命。T&Dフィナンシャル生命譲渡へ。
-  > 📌【いま】終値4,591円・直近5日-1.23%（材料未確認）
-  > 📌【調子】⚠減速（3/13）— 質注意
-  > 📌【水準】🟡やや割高（2.0/7）— PER16.10倍・PEG—・52週64.8% ／ 💰単元45.9万円
-  > 📌【戦略】当日終値4591円の指値で反転を取りにいく。SL4328円（直近5日安値）
-- 3382 セブン&アイ・ホールディングス｜sr_reversal｜⚠減速｜🔴過熱｜PASS｜終値2,189｜💰21.9万円｜指値2189 SL2149.5・終値指値｜✅即時可｜📋カルテ窓 01/07(残12営業日) 📐進捗 上振れ 21.4% ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】流通大手。日米セブンイレブンが中核。百貨店売却。スーパー、金融も連結外へ。
-  > 📌【いま】終値2,189円・直近5日-0.59%（材料未確認）
-  > 📌【調子】⚠減速（3/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER17.85倍・PEG5.35・52週62.4% ／ 💰単元21.9万円
-  > 📌【戦略】当日終値2189円の指値で反転を取りにいく。SL2149.5円（直近5日安値）
-- 2914 日本たばこ産業｜sr_reversal｜取得不可｜🟢値頃｜FAIL_INSEN｜終値5,950｜💰59.5万円｜—｜⚠日程不明 ⚡材料後出し
-- 4478 freee K.K.｜sr_reversal｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,855｜💰28.6万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
-- 4689 LINEヤフー｜sr_reversal｜取得不可｜⚪妥当｜PASS｜終値524.6｜💰5.2万円｜指値524.6 SL502.8・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】ソフトバンク系ネットサービス。EC、広告が主体。傘下にヤフー、LINE、PayPay、ZOZOなど。
-  > 📌【いま】終値524.6円・直近5日+2.32%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER—倍・PEG—・52週77.5% ／ 💰単元5.2万円
-  > 📌【戦略】当日終値524.6円の指値で反転を取りにいく。SL502.8円（直近5日安値）
-- 3391 Tsuruha Holdings Inc.｜dm_momentum｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,368｜💰23.7万円｜—｜📋カルテ窓 01/08(残13営業日)
-- 4911 資生堂｜dm_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値4,007｜💰40.1万円｜—｜⚠日程不明
-- 4680 ラウンドワン｜dm_momentum｜🔥絶好調｜🟡やや割高｜FAIL_INSEN｜終値1,509.5｜💰15.1万円｜—｜⚠日程不明
-- 3197 すかいらーくホールディングス｜dm_momentum｜⚡好調｜🔴過熱｜PASS｜終値3,704｜💰37.0万円｜逆指値3728（上限3765.3） SL3499.6・乖離+0.6%｜✅即時可｜⚠日程不明
-  > 📌【業態】ファミレス最大手。「ガスト」が主力。国内重視で強みの郊外から都市部に進出。
-  > 📌【いま】終値3,704円・直近5日+2.41%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🔴過熱（0.0/7）— PER41.11倍・PEG2.9・52週85.2% ／ 💰単元37.0万円
-  > 📌【戦略】当日高値超えの逆指値3728円で順張り参戦を検討。上限3765.3円・SL3499.6円目安
-- 9861 吉野家ホールディングス｜dm_momentum｜⚡好調｜🔴過熱｜PASS｜終値4,919｜💰49.2万円｜逆指値4938（上限4987.4） SL4637・乖離+0.4%｜⏸位置不適(25MA下 -1.26%)｜⚠日程不明 ⚠1単元でリスク枠超過（30,100円）
-  > 📌【業態】牛丼屋老舗。収益柱「吉野家」と「はなまるうどん」を全国展開。ラーメン店も。
-  > 📌【いま】終値4,919円・直近5日-0.83%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🔴過熱（0.0/7）— PER52.84倍・PEG2.91・52週86.2% ／ 💰単元49.2万円
-  > 📌【戦略】当日高値超えの逆指値4938円で順張り参戦を検討。上限4987.4円・SL4637円目安／⚠1単元リスク30,100円（枠超過）
-- 8282 ケーズホールディングス｜dm_momentum｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,735｜💰17.4万円｜—｜⚠日程不明 📐進捗 上振れ 60.4%
-- 8804 東京建物｜dm_momentum｜⚡好調｜⚪妥当｜PASS｜終値3,406｜💰34.1万円｜逆指値3422（上限3456.2） SL3212・乖離+0.5%｜⏸位置不適(52週 25.0%)｜⚠日程不明
-  > 📌【業態】総合不動産。ビル賃貸が主力。マンション分譲やシニア向け住宅、駐車場なども。
-  > 📌【いま】終値3,406円・直近5日+1.13%（材料未確認）
-  > 📌【調子】⚡好調（5/13）
-  > 📌【水準】⚪妥当（4.0/7）— PER10.85倍・PEG1.6・52週25.0% ／ 💰単元34.1万円
-  > 📌【戦略】当日高値超えの逆指値3422円で順張り参戦を検討。上限3456.2円・SL3212円目安
-- 3028 アルペン｜dm_momentum｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,637｜💰26.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 9143 SG Holdings Co., Ltd.｜dm_momentum｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値1,651｜💰16.5万円｜—｜⚠日程不明
-- 2809 キユーピー｜dm_momentum｜⚡好調｜🔴過熱｜PASS｜終値4,697｜💰47.0万円｜逆指値4709（上限4756.1） SL4421.8・乖離+0.3%｜⏸位置不適(25MA下 -3.28%)｜📋カルテ窓 01/14(残16営業日)
-  > 📌【業態】マヨネーズ・ドレッシング最大手。サラダ・惣菜も。医・介護食やファインケミカルにも展開。
-  > 📌【いま】終値4,697円・直近5日-2.75%（材料未確認）
-  > 📌【調子】⚡好調（5/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER24.87倍・PEG3.56・52週72.9% ／ 💰単元47.0万円
-  > 📌【戦略】当日高値超えの逆指値4709円で順張り参戦を検討。上限4756.1円・SL4421.8円目安
-- 3092 ZOZO｜dm_momentum｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値1,172｜💰11.7万円｜—｜⚠日程不明
-- 8113 ユニ・チャーム｜dm_momentum｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値1,049.5｜💰10.5万円｜—｜⚠日程不明
-- 3087 ドトール・日レスホールディングス｜dm_momentum｜✅順調｜🔴過熱｜PASS｜終値4,260｜💰42.6万円｜逆指値4265（上限4307.6） SL4004.4・乖離+0.1%｜✅即時可｜📋カルテ窓 01/14(残16営業日) 📐進捗 上振れ 20.6%
-  > 📌【業態】ドトールと日本レストランが統合。コーヒーやパスタ店に強み。新業態のチェーン化加速。
-  > 📌【いま】終値4,260円・直近5日+2.53%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】🔴過熱（0.0/7）— PER23.25倍・PEG3.76・52週93.2% ／ 💰単元42.6万円
-  > 📌【戦略】当日高値超えの逆指値4265円で順張り参戦を検討。上限4307.6円・SL4004.4円目安
-- 8252 Marui Group Co., Ltd.｜dm_momentum｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,866｜💰28.7万円｜—｜⚠日程不明 📐進捗 上振れ 11.9%
-- 2801 キッコーマン｜dm_momentum｜✅順調｜🔴過熱｜PASS｜終値1,778.5｜💰17.8万円｜逆指値1779.5（上限1797.3） SL1671.8・乖離+0.1%｜⏸位置不適(25MA下 -0.43%)｜⚠日程不明 📐進捗 上振れ 14.0%
-  > 📌【業態】醤油で首位。酒類や食品も展開。北米事業が収益。アジアでデルモンテ商標権。
-  > 📌【いま】終値1,778.5円・直近5日+0.82%（材料未確認）
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】🔴過熱（1.4/7）— PER26.47倍・PEG19.7・52週73.6% ／ 💰単元17.8万円
-  > 📌【戦略】当日高値超えの逆指値1779.5円で順張り参戦を検討。上限1797.3円・SL1671.8円目安
-- 2229 カルビー｜dm_momentum｜✅順調｜🔴過熱｜PASS｜終値3,390｜💰33.9万円｜⛔提案なし(指名鮮度切れ 17営業日)｜⚠日程不明
-  > 📌【業態】スナック菓子首位。ポテトチップス主力、えびせん、シリアル製品も。海外でEコマース拡大。
-  > 📌【いま】終値3,390円・直近5日-0.73%（材料未確認）
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】🔴過熱（0.0/7）— PER23.57倍・PEG—・52週86.8% ／ 💰単元33.9万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 17営業日)）
-- 2269 明治ホールディングス｜dm_momentum｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値4,805｜💰48.0万円｜—｜⚠日程不明
-- 2587 サントリー食品インターナショナル｜dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値5,188｜💰51.9万円｜—｜⚠日程不明
-- 2670 エービーシー・マート｜dm_momentum｜✅順調｜🔴過熱｜PASS｜終値3,261｜💰32.6万円｜逆指値3275（上限3307.8） SL3073.8・乖離+0.4%｜⏸位置不適(25MA下 -0.51%)｜📋カルテ窓 01/06(残11営業日)
-  > 📌【業態】靴小売店「ABCマート」を全国展開。スポーツ、カジュアルが軸。海外出店を強化。
-  > 📌【いま】終値3,261円・直近5日-1.21%（材料未確認）
-  > 📌【調子】✅順調（3/13）
-  > 📌【水準】🔴過熱（0.0/7）— PER16.93倍・PEG4.3・52週87.7% ／ 💰単元32.6万円
-  > 📌【戦略】当日高値超えの逆指値3275円で順張り参戦を検討。上限3307.8円・SL3073.8円目安
-- 2702 日本マクドナルドホールディングス｜dm_momentum｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値9,570｜💰95.7万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 9616 共立メンテナンス｜dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値4,344｜💰43.4万円｜—｜⚠日程不明
-- 9021 西日本旅客鉄道｜dm_momentum｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値3,209｜💰32.1万円｜—｜⚠日程不明
-- 9007 Odakyu Electric Railway Co., Ltd.｜dm_momentum｜➖横ばい｜🔴過熱｜PASS｜終値1,765｜💰17.6万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
-  > 📌【業態】新宿拠点で箱根、江ノ島など観光も強み。複々線で沿線強化。新宿再開発。
-  > 📌【いま】終値1,765円・直近5日-0.45%・📌(November) Monthly Report of Operations (preliminary figures)
-  > 📌【調子】➖横ばい（2/13）— 質注意
-  > 📌【水準】🔴過熱（1.4/7）— PER15.43倍・PEG—・52週68.0% ／ 💰単元17.6万円
-  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
-- 9531 東京ガス｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値6,992｜💰69.9万円｜—｜⚠日程不明
-- 9532 大阪ガス｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値5,980｜💰59.8万円｜—｜⚠日程不明
-- 2875 東洋水産｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値11,290｜💰112.9万円｜—｜⚠日程不明 📐進捗 上振れ 15.7%
-- 2810 ハウス食品グループ本社｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値4,661｜💰46.6万円｜—｜⚠日程不明
-- 7630 壱番屋｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値1,240｜💰12.4万円｜—｜⏰決算 12/25(残5営業日)
-- 4912 ライオン｜dm_momentum｜⚠減速｜⚪妥当｜PASS｜終値2,353.5｜💰23.5万円｜逆指値2357.5（上限2381.1） SL2215.1・乖離+0.2%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】家庭用品大手。歯磨きで国内首位級。薬品「バファリン」に強み。機能性食品も。
-  > 📌【いま】終値2,353.5円・直近5日-1.84%（材料未確認）
-  > 📌【調子】⚠減速（1/13）— 質注意
-  > 📌【水準】⚪妥当（3.0/7）— PER25.53倍・PEG—・52週89.0% ／ 💰単元23.5万円
-  > 📌【戦略】当日高値超えの逆指値2357.5円で順張り参戦を検討。上限2381.1円・SL2215.1円目安
-- 7649 Sugi Holdings Co.,Ltd.｜dm_momentum｜⚠減速｜⚪妥当｜FAIL_UWAHIGE｜終値1,403.5｜💰14.0万円｜—｜📋カルテ窓 01/07(残12営業日) ⚠業績基調が下向き（⚠減速）
-- 9948 アークス｜dm_momentum｜⚠減速｜⚪妥当｜FAIL_UWAHIGE｜終値3,480｜💰34.8万円｜—｜📋カルテ窓 01/07(残12営業日) ⚠業績基調が下向き（⚠減速）
-- 8276 平和堂｜dm_momentum｜⚠減速｜🟡やや割高｜FAIL_INSEN｜終値2,534｜💰25.3万円｜—｜⏰決算 12/24(残4営業日) 📐進捗 遅れ -18.3% ⚠業績基調が下向き（⚠減速）
-- 9042 Hankyu Hanshin Holdings, Inc.｜dm_momentum｜⚠減速｜🔴過熱｜PASS｜終値5,013｜💰50.1万円｜逆指値5023（上限5073.2） SL4712.2・乖離+0.2%｜✅即時可｜⚠日程不明 ⚠1単元でリスク枠超過（31,080円） ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】阪急阪神グループの持株会社。鉄道主軸にホテル、エンタメ等多角。梅田再開発。
-  > 📌【いま】終値5,013円・直近5日-0.06%（材料未確認）
-  > 📌【調子】⚠減速（1/13）— 質注意
-  > 📌【水準】🔴過熱（1.0/7）— PER12.85倍・PEG—・52週87.3% ／ 💰単元50.1万円
-  > 📌【戦略】当日高値超えの逆指値5023円で順張り参戦を検討。上限5073.2円・SL4712.2円目安／⚠1単元リスク31,080円（枠超過）
-- 9602 東宝｜dm_momentum｜⚠減速｜🔴過熱｜PASS｜終値1,872.5｜💰18.7万円｜逆指値1877（上限1895.8） SL1763.4・乖離+0.2%｜✅即時可｜📋カルテ窓 01/14(残16営業日) 📐進捗 遅れ -18.8% ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】阪急系の邦画配給最大手。テレビ放送・動画配信に強み。不動産賃貸高収益。
-  > 📌【いま】終値1,872.5円・直近5日-0.66%（材料未確認）
-  > 📌【調子】⚠減速（0/13）— 質注意・⚠減速・⚠進捗遅れ
-  > 📌【水準】🔴過熱（0.0/7）— PER32.45倍・PEG—・52週90.4% ／ 💰単元18.7万円
-  > 📌【戦略】当日高値超えの逆指値1877円で順張り参戦を検討。上限1895.8円・SL1763.4円目安
-- 7419 Nojima Co.,Ltd.｜dm_reversal｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値1,305｜💰13.1万円｜—｜⚠日程不明 📐進捗 上振れ 31.8%
-- 2730 Edion Corporation｜dm_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値2,553｜💰25.5万円｜—｜⚠日程不明 📐進捗 上振れ 15.4%
-- 3397 トリドールホールディングス｜dm_reversal｜⚡好調｜⚪妥当｜PASS｜終値5,167｜💰51.7万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明 📐進捗 遅れ -38.3%
-  > 📌【業態】低価格うどん店「丸亀製麺」全国展開。海外は多業態でグローバルに出店拡大。
-  > 📌【いま】終値5,167円・直近5日+3.51%（材料未確認）
-  > 📌【調子】⚡好調（7/13）— ⚠進捗遅れ
-  > 📌【水準】⚪妥当（3.0/7）— PER64.91倍・PEG0.888・52週74.9% ／ 💰単元51.7万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 7581 サイゼリヤ｜dm_reversal｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値8,110｜💰81.1万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 2502 アサヒグループホールディングス｜dm_reversal｜⚡好調｜⚪妥当｜PASS｜終値1,791.5｜💰17.9万円｜指値1791.5 SL1757.5・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】ビール事業大手。傘下にアサヒ飲料、カルピス、ニッカなど。欧州ビール事業は再編。
-  > 📌【いま】終値1,791.5円・直近5日-1.75%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】⚪妥当（4.0/7）— PER13.51倍・PEG0.256・52週83.9% ／ 💰単元17.9万円
-  > 📌【戦略】当日終値1791.5円の指値で反転を取りにいく。SL1757.5円（直近5日安値）
-- 3003 ヒューリック｜dm_reversal｜⚡好調｜⚪妥当｜PASS｜終値1,941.5｜💰19.4万円｜指値1941.5 SL1916.5・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】不動産投資会社。都区内に好物件所有、物件多角化へ。私募ファンドも運用。
-  > 📌【いま】終値1,941.5円・直近5日-0.41%（材料未確認）
-  > 📌【調子】⚡好調（6/13）— 質注意
-  > 📌【水準】⚪妥当（4.0/7）— PER11.70倍・PEG1.19・52週67.8% ／ 💰単元19.4万円
-  > 📌【戦略】当日終値1941.5円の指値で反転を取りにいく。SL1916.5円（直近5日安値）
-- 9064 ヤマトホールディングス｜dm_reversal｜⚡好調｜🟡やや割高｜PASS｜終値2,358｜💰23.6万円｜指値2358 SL2317.5・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】宅配便最大手。集配網と配送品質に定評。物流増で生産性の改革を強化。
-  > 📌【いま】終値2,358円・直近5日+0.73%（材料未確認）
-  > 📌【調子】⚡好調（6/13）— ⚠減速・⚠進捗遅れ
-  > 📌【水準】🟡やや割高（2.0/7）— PER46.69倍・PEG0.779・52週94.9% ／ 💰単元23.6万円
-  > 📌【戦略】当日終値2358円の指値で反転を取りにいく。SL2317.5円（直近5日安値）
-- 2503 キリンホールディングス｜dm_reversal｜⚡好調｜🔴過熱｜PASS｜終値3,031｜💰30.3万円｜指値3031 SL2976.5・終値指値｜✅即時可｜⚠日程不明
-  > 📌【業態】ビール大手。ビール類で首位級。医薬品強化し多角化推進。豪、アジアに展開。
-  > 📌【いま】終値3,031円・直近5日-3.26%（材料未確認）
-  > 📌【調子】⚡好調（5/13）
-  > 📌【水準】🔴過熱（1.4/7）— PER14.89倍・PEG1.68・52週77.6% ／ 💰単元30.3万円
-  > 📌【戦略】当日終値3031円の指値で反転を取りにいく。SL2976.5円（直近5日安値）
-- 4927 ポーラ・オルビスホールディングス｜dm_reversal｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値1,412.5｜💰14.1万円｜—｜⚠日程不明 📐進捗 上振れ 24.9%
-- 3563 FOOD & LIFE COMPANIES｜dm_reversal｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値4,935｜💰49.4万円｜—｜⚠日程不明
-- 9887 松屋フーズホールディングス｜dm_reversal｜🔻悪化｜🟡やや割高｜PASS｜終値5,320｜💰53.2万円｜指値5320 SL5260・終値指値｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】「牛めし」「とんかつ」店を首都圏中心に全国展開。鮨やカレー、ラーメン業態も。
-  > 📌【いま】終値5,320円・直近5日+0.38%（材料未確認）
-  > 📌【調子】🔻悪化（3/13）— 質注意
-  > 📌【水準】🟡やや割高（2.8/7）— PER54.79倍・PEG—・52週37.0% ／ 💰単元53.2万円
-  > 📌【戦略】当日終値5320円の指値で反転を取りにいく。SL5260円（直近5日安値）
-- 3050 DCMホールディングス｜dm_reversal｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値1,570｜💰15.7万円｜—｜📋カルテ窓 01/08(残13営業日)
-- 9041 近鉄グループホールディングス｜dm_reversal｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値3,468｜💰34.7万円｜—｜⚠日程不明 📐進捗 上振れ 21.2%
-- 2695 くら寿司｜dm_reversal｜🔻悪化｜🔴過熱｜FAIL_UWAHIGE｜終値1,638｜💰16.4万円｜—｜⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-- 8218 コメリ｜dm_reversal｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値3,875｜💰38.8万円｜—｜⚠日程不明
-- 9022 東海旅客鉄道｜dm_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値4,366｜💰43.7万円｜—｜⚠日程不明 📐進捗 上振れ 12.3%
-- 2002 日清製粉グループ本社｜dm_reversal｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値2,343.5｜💰23.4万円｜—｜⚠日程不明
-- 3088 マツキヨココカラ＆カンパニー｜dm_reversal｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値2,770｜💰27.7万円｜—｜⚠日程不明
-- 7516 コーナン商事｜dm_reversal｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値4,770｜💰47.7万円｜—｜📋カルテ窓 01/12(残14営業日) 📐進捗 上振れ 18.4%
-- 3048 Bic Camera Inc.｜dm_reversal｜⚠減速｜🟡やや割高｜PASS｜終値1,730｜💰17.3万円｜⛔提案なし(指名鮮度切れ 11営業日)｜📋カルテ窓 01/13(残15営業日) ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】家電量販店大手。首都圏駅前に大型店を展開。ネット販売も。傘下にコジマ。
-  > 📌【いま】終値1,730円・直近5日+0.26%（材料未確認）
-  > 📌【調子】⚠減速（1/13）— 質注意
-  > 📌【水準】🟡やや割高（2.0/7）— PER13.97倍・PEG9.23・52週45.4% ／ 💰単元17.3万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
-- 9936 Ohsho Food Service Corp.｜dm_reversal｜⚠減速｜🔴過熱｜PASS｜終値2,915｜💰29.1万円｜指値2915 SL2881・終値指値｜✅即時可｜⚠日程不明 📐進捗 遅れ -29.0% ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】関西地盤で中華店「餃子の王将」をチェーン展開。のれん分けでFC店も。
-  > 📌【いま】終値2,915円・直近5日+0.07%（材料未確認）
-  > 📌【調子】⚠減速（1/13）— 質注意・⚠減速・⚠進捗遅れ
-  > 📌【水準】🔴過熱（1.0/7）— PER26.14倍・PEG—・52週46.4% ／ 💰単元29.1万円
-  > 📌【戦略】当日終値2915円の指値で反転を取りにいく。SL2881円（直近5日安値）
-- 8194 ライフコーポレーション｜dm_reversal｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値2,659｜💰26.6万円｜—｜📋カルテ窓 01/12(残14営業日) ⚠業績基調が下向き（⚠減速）
-- 4704 トレンドマイクロ｜an_momentum｜✅順調｜🔴過熱｜PASS｜終値7,844｜💰78.4万円｜⛔提案なし(材料後出し)｜⚠日程不明 📐進捗 上振れ 12.0% ⚡材料後出し
-  > 📌【業態】法人用ウイルス対策ソフトで国内首位。世界でも高シェア。「ウイルスバスター」が主力。
-  > 📌【いま】終値7,844円・直近5日+1.15%・📌Trend Micro Announces Final Terms of Stock Acquisition Rights to be issued as Stock Options
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】🔴過熱（1.4/7）— PER33.20倍・PEG—・52週74.8% ／ 💰単元78.4万円
-  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
-- 408A iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）｜an_reversal｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値246.3｜💰0.2万円｜—｜⚠日程不明
-## グランビル銘柄
-- 7995 Valqua Ltd.｜granville_tenkan｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値6,440｜💰64.4万円｜—｜⚠日程不明
-- 6315 Towa Corporation｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値2,315｜💰23.1万円｜—｜⚠日程不明
-- 4027 Tayca Corporation｜granville_tenkan｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,444｜💰24.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 63.0%
-- 4587 Peptidream Inc.｜granville_tenkan｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値952｜💰9.5万円｜—｜⚠日程不明 📐進捗 遅れ -40.6%
-- 4406 New Japan Chemical Co., Ltd.｜granville_tenkan｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値247｜💰2.5万円｜—｜⚠日程不明 📐進捗 上振れ 13.9%
-- 5411 JFEホールディングス｜granville_tenkan｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,788.5｜💰17.9万円｜—｜⚠日程不明
-- 6013 Takuma Co., Ltd.｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,405｜💰34.0万円｜—｜⚠日程不明 📐進捗 上振れ 48.5%
-- 2678 ASKUL Corporation｜granville_tenkan｜🔥絶好調｜⚪妥当｜PASS｜終値1,242｜💰12.4万円｜逆指値1253（上限1265.5） SL1176.9・乖離+0.9%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） 📉決算反応日 12/17
-  > 📌【業態】LINEヤフー傘下。オフィス用品宅配サービス先駆。個人向けEC運営。物流事業も。
-  > 📌【いま】終値1,242円・直近5日+1.22%（材料未確認）
-  > 📌【調子】🔥絶好調（9/13）— ⚠進捗遅れ・⚠下期依存
-  > 📌【水準】⚪妥当（4.0/7）— PER27.85倍・PEG0.209・52週48.2% ／ 💰単元12.4万円
-  > 📌【戦略】当日高値超えの逆指値1253円で順張り参戦を検討。上限1265.5円・SL1176.9円目安
-- 3252 JINUSHI Co.,Ltd.｜granville_tenkan｜🔥絶好調｜💎割安｜PASS｜終値2,884｜💰28.8万円｜⛔提案なし(材料後出し)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚡材料後出し
-  > 📌【業態】商業施設を開発、投資家向けに売却。テナント募集に強み。私募リート運用も。
-  > 📌【いま】終値2,884円・直近5日+1.34%・📌個人投資家向けIRセミナー書き起こし記事（Q＆A含む）公開のお知らせ
+  > 📌【水準】⚪妥当（4.0/7）— PER38.34倍・PEG0.651・52週43.6% ／ 💰単元36.4万円
+  > 📌【戦略】当日高値超えの逆指値3675円で順張り参戦を検討。上限3711.8円・SL3449.8円目安
+- 212A FIT EASY Inc.｜kenmo_momentum/stf_kakuhen｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,435｜💰34.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 5537 AlbaLink Co.,Ltd.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値3,150｜💰31.5万円｜—｜⚠日程不明 📐進捗 上振れ 85.9%
+- 6418 Japan Cash Machine Co., Ltd.｜kenmo_momentum/kenmo_newhigh｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,648｜💰16.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 37.3%
+- 656A Allganize Holdings,Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値1,200｜💰12.0万円｜逆指値1212（上限1224.1） SL1138.3・乖離+1.0%｜✅即時可｜⚠日程不明
+  > 📌【業態】法人向けオールインワン生成AI・LLMソリューションの開発・提供を手掛ける。
+  > 📌【いま】終値1,200円・直近5日+14.39%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER24.95倍・PEG0.191・52週54.1% ／ 💰単元12.0万円
+  > 📌【戦略】当日高値超えの逆指値1212円で順張り参戦を検討。上限1224.1円・SL1138.3円目安
+- 4286 CL Holdings Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,946｜💰19.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 147A SORACOM,INC.｜kenmo_momentum/granville_tenkan｜🔥絶好調｜🟡やや割高｜FAIL_UWAHIGE｜終値1,124｜💰11.2万円｜—｜⚠日程不明 📐進捗 上振れ 17.7%
+- 3675 Cross Marketing Group, Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値522｜💰5.2万円｜—｜⚠日程不明 📐進捗 遅れ -80.0%
+- 9211 f-code Inc.｜kenmo_momentum/changepoint/changepoint🔔｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値1,111｜💰11.1万円｜—｜⚠日程不明
+- 286A EUCALIA Inc.｜changepoint/changepoint🔔/kenmo_momentum｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値779｜💰7.8万円｜—｜⚠日程不明 📐進捗 遅れ -62.7%
+- 6071 IBJ, Inc.｜kenmo_momentum｜🔥絶好調｜🟢値頃｜PASS｜終値915｜💰9.2万円｜逆指値916（上限925.2） SL860.1・乖離+0.1%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】婚活サイト、各種婚活サービス展開。アプリ、パーティー等。結婚相談や新生活支援も。
+  > 📌【いま】終値915円・直近5日+1.89%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER13.76倍・PEG0.454・52週61.4% ／ 💰単元9.2万円
+  > 📌【戦略】当日高値超えの逆指値916円で順張り参戦を検討。上限925.2円・SL860.1円目安
+- 4377 Ｇ－ワンキャリア｜stf_kakuhen/granville_oshime/kenmo_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値2,694｜💰26.9万円｜逆指値2695（上限2721.9） SL2532.4・乖離+0.0%｜✅即時可｜⚠日程不明 📐進捗 上振れ 15.9%
+  > 📌【業態】採用支援サービスの提供。就活支援・新卒採用サービス「ワンキャリア」などを展開。
+  > 📌【いま】終値2,694円・直近5日+9.11%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）— ⚠減速
+  > 📌【水準】⚪妥当（3.0/7）— PER23.08倍・PEG0.507・52週95.7% ／ 💰単元26.9万円
+  > 📌【戦略】当日高値超えの逆指値2695円で順張り参戦を検討。上限2721.9円・SL2532.4円目安
+- 146A Columbia Works Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値3,195｜💰31.9万円｜—｜⚠日程不明 📐進捗 遅れ -32.2%
+- 9556 INTLOOP, Inc.｜kenmo_momentum｜🔥絶好調｜💎割安｜PASS｜終値1,787｜💰17.9万円｜逆指値1815（上限1833.2） SL1705.2・乖離+1.6%｜⏸位置不適(52週 13.9%)｜⚠日程不明
+  > 📌【業態】フリーランスを活用したコンサルティング・サービス提供。プロジェクト・マネジメント人材派遣も。
+  > 📌【いま】終値1,787円・直近5日+3.65%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— ⚠減速
+  > 📌【水準】💎割安（7.0/7）— PER6.86倍・PEG0.039・52週13.9% ／ 💰単元17.9万円
+  > 📌【戦略】当日高値超えの逆指値1815円で順張り参戦を検討。上限1833.2円・SL1705.2円目安
+- 4771 F&M Co., Ltd.｜kenmo_momentum/kenmo_newhigh｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,370｜💰33.7万円｜—｜⚠日程不明 📐進捗 上振れ 68.0%
+- 4053 Sun Asterisk, Inc.｜kenmo_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値597｜💰6.0万円｜逆指値602（上限608） SL564.9・乖離+0.8%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】企業のデジタライゼーションを推進するデジタル・クリエイティブスタジオ事業。人材も。
+  > 📌【いま】終値597円・直近5日+4.74%（材料未確認）
   > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】💎割安（7.0/7）— PER7.02倍・PEG0.219・52週25.4% ／ 💰単元28.8万円
+  > 📌【水準】⚪妥当（3.0/7）— PER16.82倍・PEG0.186・52週90.5% ／ 💰単元6.0万円
+  > 📌【戦略】当日高値超えの逆指値602円で順張り参戦を検討。上限608円・SL564.9円目安
+- 1435 robot home Inc.｜kenmo_momentum｜⚡好調｜💎割安｜FAIL_INSEN｜終値180｜💰1.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 24.8%
+- 3556 RenetJapanGroup, Inc.｜kenmo_momentum｜⚡好調｜💎割安｜PASS｜終値837｜💰8.4万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】ネットリユース「NET OFF」・ネットリサイクル「ReNet」運営。自治体連携。海外から人材紹介。
+  > 📌【いま】終値837円・直近5日-1.99%・📌（開示事項の経過）株式会社マックビーヒル就労支援機構の株式取得（完全子会社化）に関するお知らせ
+  > 📌【調子】⚡好調（7/13）— 🔼加速
+  > 📌【水準】💎割安（6.0/7）— PER11.87倍・PEG0.456・52週20.6% ／ 💰単元8.4万円
   > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
-- 6482 Yushin Company｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値720｜💰7.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 8012 Nagase & Co., Ltd.｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,223.5｜💰12.2万円｜—｜⚠日程不明 📐進捗 上振れ 26.1%
-- 8697 Japan Exchange Group, Inc.｜granville_tenkan｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,163｜💰21.6万円｜—｜⚠日程不明 📐進捗 上振れ 24.0%
-- 3402 Toray Industries, Inc.｜granville_tenkan｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,451｜💰14.5万円｜—｜⚠日程不明
-- 1945 Tokyo Energy & Systems Inc.｜granville_tenkan｜⚡好調｜💎割安｜FAIL_INSEN｜終値1,969｜💰19.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 4023 Kureha Corporation｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値4,175｜💰41.8万円｜—｜⚠日程不明
-- 141A TRIAL Holdings.Inc.｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値3,605｜💰36.0万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
-- 7944 Roland Corporation｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値4,035｜💰40.4万円｜—｜⚠日程不明 📐進捗 上振れ 17.4%
-- 9075 Fukuyama Transporting Co., Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値6,530｜💰65.3万円｜—｜⚠日程不明 📐進捗 上振れ 10.4%
-- 8803 Heiwa Real Estate Co., Ltd.｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,362｜💰23.6万円｜—｜⚠日程不明 📐進捗 上振れ 24.6%
-- 1938 NIPPON RIETEC CO., LTD.｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,865｜💰28.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 70.9%
-- 1941 CHUDENKO CORPORATION｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値5,350｜💰53.5万円｜—｜⚠日程不明
-- 6473 JTEKT Corporation｜granville_tenkan｜⚠減速｜🟢値頃｜FAIL_INSEN｜終値2,080｜💰20.8万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 2429 WORLD HOLDINGS CO.,LTD｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,010｜💰30.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 3569 Seiren Co.,Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,515｜💰35.1万円｜—｜⚠日程不明
-- 6371 Tsubakimoto Chain Co.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,616｜💰26.2万円｜—｜⚠日程不明 📐進捗 上振れ 18.4%
-- 3479 TKP Corporation｜granville_tenkan｜⚡好調｜🔴過熱｜PASS｜終値2,031｜💰20.3万円｜逆指値2032（上限2052.3） SL1909.1・乖離+0.0%｜✅即時可｜📋カルテ窓 01/14(残16営業日)
-  > 📌【業態】不動産業
-  > 📌【いま】終値2,031円・直近5日+2.42%（材料未確認）
-  > 📌【調子】⚡好調（6/13）— 質注意
-  > 📌【水準】🔴過熱（1.0/7）— PER18.43倍・PEG2.79・52週59.3% ／ 💰単元20.3万円
-  > 📌【戦略】当日高値超えの逆指値2032円で順張り参戦を検討。上限2052.3円・SL1909.1円目安
-- 4091 Nippon Sanso Holdings Corporation｜granville_tenkan｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値6,250｜💰62.5万円｜—｜⚠日程不明 📐進捗 上振れ 16.9%
-- 3486 Global Link Management Inc.｜granville_tenkan｜⚡好調｜💎割安｜FAIL_INSEN｜終値1,934｜💰19.3万円｜—｜⚠日程不明 📐進捗 遅れ -18.2% ⚡材料後出し
-- 8934 Sun Frontier Fudousan Co., Ltd.｜granville_tenkan｜⚡好調｜💎割安｜FAIL_INSEN｜終値2,300｜💰23.0万円｜—｜⚠日程不明 📐進捗 上振れ 46.5%
-- 2206 Ezaki Glico Co., Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値5,108｜💰51.1万円｜—｜⚠日程不明 📐進捗 遅れ -23.3%
-- 9882 Yellow Hat Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,733｜💰17.3万円｜—｜⚠日程不明 📐進捗 上振れ 14.7%
-- 4888 STELLA PHARMA CORPORATION｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値444｜💰4.4万円｜—｜⚠日程不明 📐進捗 遅れ -38.5%
-- 8103 Meiwa Corporation｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値971｜💰9.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 7716 Nakanishi Inc.｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値1,625｜💰16.2万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 32.2% ⚡材料後出し
-- 9302 MITSUI-SOKO HOLDINGS Co., Ltd.｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値3,258｜💰32.6万円｜—｜⚠日程不明
-- 1417 MIRAIT ONE Corporation｜granville_tenkan｜✅順調｜⚪妥当｜FAIL_INSEN｜終値3,555｜💰35.5万円｜—｜⚠日程不明 📐進捗 上振れ 59.5%
-- 6284 日精エー・エス・ビー機械｜granville_tenkan｜✅順調｜⚪妥当｜FAIL_INSEN｜終値8,620｜💰86.2万円｜—｜⚠日程不明
-- 5423 Tokyo Steel Manufacturing Co., Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値1,629｜💰16.3万円｜—｜⚠日程不明 📐進捗 遅れ -10.5% ⚠業績基調が下向き（🔻悪化）
-- 1820 Nishimatsu Construction Co., Ltd.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値5,879｜💰58.8万円｜—｜⚠日程不明 📐進捗 上振れ 66.1%
-- 9279 GIFT HOLDINGS INC.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,257｜💰22.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 2264 Morinaga Milk Industry Co., Ltd.｜granville_tenkan｜✅順調｜🔴過熱｜FAIL_INSEN｜終値1,217.5｜💰12.2万円｜—｜⚠日程不明
-- 9890 Makiya Co., Ltd.｜granville_tenkan｜✅順調｜⏸判定不能（時価総額不整合）｜PASS｜終値1,440｜💰—｜逆指値1441（上限1455.4） SL1353.6・乖離+0.1%｜⏸位置不適(25MA下 -0.03%)｜⚠日程不明
-  > 📌【業態】総合ディスカウント店「エスポット」を展開。静岡が地盤。食品・業務用スーパーも。
-  > 📌【いま】終値1,440円・直近5日-0.21%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】⏸判定不能（時価総額不整合）（None/7）— PER—倍・PEG—・52週61.4% ／ 💰単元—万円
-  > 📌【戦略】当日高値超えの逆指値1441円で順張り参戦を検討。上限1455.4円・SL1353.6円目安
-- 7239 TACHI-S Co., Ltd.｜granville_tenkan｜✅順調｜🟢値頃｜FAIL_UWAHIGE｜終値2,347｜💰23.5万円｜—｜⚠日程不明
-- 1925 Daiwa House Industry Co., Ltd.｜granville_tenkan｜🔻悪化｜⚪妥当｜PASS｜終値2,291.5｜💰22.9万円｜逆指値2292.5（上限2315.4） SL2154・乖離+0.0%｜⏸位置不適(25MA下 -1.44%／52週 29.1%)｜⚠日程不明 📐進捗 上振れ 33.0% ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】住宅大手。戸建て、マンション、都市開発など。賃貸住宅・商業・物流施設を展開。
-  > 📌【いま】終値2,291.5円・直近5日-1.12%（材料未確認）
-  > 📌【調子】🔻悪化（3/13）— 質注意
-  > 📌【水準】⚪妥当（4.0/7）— PER9.89倍・PEG—・52週29.1% ／ 💰単元22.9万円
-  > 📌【戦略】当日高値超えの逆指値2292.5円で順張り参戦を検討。上限2315.4円・SL2154円目安
-- 1928 積水ハウス｜granville_tenkan｜✅順調｜⚪妥当｜PASS｜終値3,208｜💰32.1万円｜逆指値3219（上限3251.2） SL3021.2・乖離+0.3%｜⏸位置不適(25MA下 -5.78%／52週 9.0%)｜⚠日程不明 ⚠市場に劣後 RS20 -9.3pt 📐進捗 上振れ 10.8%
-  > 📌【業態】プレハブ住宅大手。鉄骨主体、木造も注力。賃貸、マンションや都市開発に積極。
-  > 📌【いま】終値3,208円・直近5日-0.99%（材料未確認）
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】⚪妥当（3.0/7）— PER9.29倍・PEG—・52週9.0% ／ 💰単元32.1万円
-  > 📌【戦略】当日高値超えの逆指値3219円で順張り参戦を検討。上限3251.2円・SL3021.2円目安
-- 7988 Nifco Inc.｜granville_tenkan｜✅順調｜⚪妥当｜PASS｜終値2,541.5｜💰25.4万円｜逆指値2548（上限2573.5） SL2394.2・乖離+0.3%｜✅即時可｜⚠日程不明 📐進捗 上振れ 13.3%
-  > 📌【業態】工業用ファスナー大手。自動車・家電向け樹脂部品。傘下に高級ベッド「シモンズ」。
-  > 📌【いま】終値2,541.5円・直近5日+1.15%（材料未確認）
-  > 📌【調子】✅順調（3/13）— 質注意
-  > 📌【水準】⚪妥当（3.0/7）— PER12.80倍・PEG—・52週69.4% ／ 💰単元25.4万円
-  > 📌【戦略】当日高値超えの逆指値2548円で順張り参戦を検討。上限2573.5円・SL2394.2円目安
-- 9823 Mammy Mart Holdings Corporation｜granville_tenkan｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,012｜💰10.1万円｜—｜⚠日程不明 ⚡材料後出し
-- 3231 Nomura Real Estate Holdings, Inc.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値886.5｜💰8.9万円｜—｜⚠日程不明 📐進捗 遅れ -34.8% ⚡材料後出し
-- 5461 Chubu Steel Plate Co., Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値1,992｜💰19.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -18.7% ⚠業績基調が下向き（🔻悪化）
-- 9003 Sotetsu Holdings, Inc.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,507.5｜💰25.1万円｜—｜⚠日程不明 📐進捗 上振れ 18.6%
-- 1860 Toda Corporation｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値1,502｜💰15.0万円｜—｜⚠日程不明 📐進捗 上振れ 64.9%
-- 9031 Nishi-Nippon Railroad Co., Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値3,022｜💰30.2万円｜—｜⚠日程不明 📐進捗 上振れ 38.4% ⚠業績基調が下向き（🔻悪化）
-- 4041 Nippon Soda Co., Ltd.｜granville_tenkan｜✅順調｜🔴過熱｜FAIL_INSEN｜終値3,975｜💰39.8万円｜—｜⚠日程不明 📐進捗 上振れ 18.8%
-- 8273 Izumi Co., Ltd.｜granville_tenkan｜➖横ばい｜⚪妥当｜FAIL_UWAHIGE｜終値976｜💰9.8万円｜—｜📋カルテ窓 01/12(残14営業日)
-- 8801 三井不動産｜granville_tenkan｜➖横ばい｜⚪妥当｜PASS｜終値1,557｜💰15.6万円｜逆指値1558（上限1573.6） SL1463.6・乖離+0.1%｜⏸位置不適(52週 20.7%)｜⚠日程不明 📐進捗 遅れ -16.9%
-  > 📌【業態】総合不動産、最大手。ビル賃貸が主力。街づくり主体に分譲、ホテル、商施設。
-  > 📌【いま】終値1,557円・直近5日+0.45%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— 質注意・⚠進捗遅れ
-  > 📌【水準】⚪妥当（3.0/7）— PER14.70倍・PEG27.4・52週20.7% ／ 💰単元15.6万円
-  > 📌【戦略】当日高値超えの逆指値1558円で順張り参戦を検討。上限1573.6円・SL1463.6円目安
-- 1982 Hibiya Engineering,Ltd.｜granville_tenkan｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値3,385｜💰33.9万円｜—｜⚠日程不明 📐進捗 上振れ 14.1%
-- 6072 ERTH Group Co.,Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値929｜💰9.3万円｜—｜⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-- 2267 Yakult Honsha Co., Ltd.｜granville_tenkan｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値2,814｜💰28.1万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 2001 NIPPN Corporation｜granville_tenkan｜⚠減速｜🔴過熱｜PASS｜終値2,958｜💰29.6万円｜⛔提案なし(指名鮮度切れ 16営業日)｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
-  > 📌【業態】製粉老舗で業界2位。加工食品、バイオ事業など多角化推進。アジアにも展開。
-  > 📌【いま】終値2,958円・直近5日-2.38%（材料未確認）
-  > 📌【調子】⚠減速（1/13）— 質注意
-  > 📌【水準】🔴過熱（0.0/7）— PER11.54倍・PEG—・52週80.5% ／ 💰単元29.6万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 16営業日)）
-- 7181 JAPAN POST INSURANCE Co., Ltd.｜granville_tenkan｜🔻悪化｜⚪妥当｜FAIL_UWAHIGE｜終値1,726｜💰17.3万円｜—｜⚠日程不明 📐進捗 遅れ -29.9% ⚠業績基調が下向き（🔻悪化）
-- 8253 Credit Saison Co., Ltd.｜granville_tenkan｜取得不可｜💎割安｜PASS｜終値4,732｜💰47.3万円｜逆指値4738（上限4785.4） SL4449・乖離+0.1%｜✅即時可｜⚠日程不明
-  > 📌【業態】信販会社大手。流通系カードで首位。ポイントビジネスに特色。ファイナンス事業も注力。
-  > 📌【いま】終値4,732円・直近5日+2.14%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】💎割安（6.0/7）— PER7.56倍・PEG—・52週75.0% ／ 💰単元47.3万円
-  > 📌【戦略】当日高値超えの逆指値4738円で順張り参戦を検討。上限4785.4円・SL4449円目安
-- 2432 DeNA Co., Ltd.｜granville_tenkan｜取得不可｜🟢値頃｜PASS_DOJI｜終値2,546｜💰25.5万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
-  > 📌【業態】交流サイト「モバゲー」運営。ゲーム課金が収益の柱。AI、医療関連など多角化展開。
-  > 📌【いま】終値2,546円・直近5日-6.71%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】🟢値頃（5.6/7）— PER—倍・PEG—・52週41.7% ／ 💰単元25.5万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
-- 8425 Mizuho Leasing Company, Limited｜granville_tenkan｜業績データ取得不可(売上予想非開示)｜🟢値頃｜FAIL_INSEN｜終値1,367｜💰13.7万円｜—｜⚠日程不明 📐進捗 上振れ 38.6%
-- 5101 Yokohama Rubber Co., Ltd.｜granville_tenkan｜取得不可｜🟢値頃｜FAIL_INSEN｜終値7,415｜💰74.2万円｜—｜⚠日程不明
-- 3765 Gungho Online Entertainment, Inc.｜granville_tenkan｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜PASS｜終値2,712｜💰27.1万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明
-  > 📌【業態】スマホゲーム大手。「パズル&ドラゴンズ」が収益の柱。PCオンライン・家庭用ゲームも。
-  > 📌【いま】終値2,712円・直近5日+1.31%（材料未確認）
-  > 📌【調子】業績データ取得不可(売上予想非開示)（None/13）
-  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週87.9% ／ 💰単元27.1万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
-- 9344 Axis Consulting Corporation｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,402｜💰14.0万円｜—｜⚠日程不明 📐進捗 上振れ 37.9%
-- 4611 Dai Nippon Toryo Company, Limited｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,785｜💰17.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 14.1%
-- 4994 Taisei Lamick Group Head Quarter & Innovation Co.,Ltd.｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,255｜💰32.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 23.9%
-- 3053 Pepper Food Service Co., Ltd.｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値214｜💰2.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 3864 Mitsubishi Paper Mills, Ltd.｜granville_oshime｜🔥絶好調｜⚪妥当｜PASS｜終値1,271｜💰12.7万円｜指値1246 SL1240.7・乖離-2.0%｜✅即時可｜⚠日程不明
-  > 📌【業態】コート紙大手。写真感光材や水処理膜なども。海外売上比率大。王子HD持分。
-  > 📌【いま】終値1,271円・直近5日+4.10%（材料未確認）
-  > 📌【調子】🔥絶好調（8/13）— ⚠進捗遅れ
-  > 📌【水準】⚪妥当（4.2/7）— PER4.02倍・PEG0.0162・52週93.4% ／ 💰単元12.7万円
-  > 📌【戦略】1246円までの押し目を指値で待つ。SL1240.7円（25日線基準）
-- 7846 PILOT Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,074｜💰20.7万円｜—｜⚠日程不明 📐進捗 上振れ 16.6%
-- 8173 Joshin Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値4,230｜💰42.3万円｜—｜⚠日程不明 📐進捗 上振れ 36.2%
-- 7537 Marubun Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,178｜💰21.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 26.0%
-- 9551 METAWATER Co.Ltd.｜granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,940｜💰39.4万円｜—｜⚠日程不明 📐進捗 遅れ -71.7%
-- 4919 Milbon Co., Ltd.｜granville_oshime｜🔥絶好調｜🟡やや割高｜PASS｜終値3,825｜💰38.2万円｜指値3780 SL3762.4・乖離-1.2%｜✅即時可｜⚠日程不明 📐進捗 上振れ 35.7%
-  > 📌【業態】美容院向けヘア化粧品専業で首位。ヘアケア製品や染毛剤など。ECで個人取込。
-  > 📌【いま】終値3,825円・直近5日+1.86%（材料未確認）
-  > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】🟡やや割高（2.8/7）— PER26.02倍・PEG1.1・52週93.5% ／ 💰単元38.2万円
-  > 📌【戦略】3780円までの押し目を指値で待つ。SL3762.4円（25日線基準）
-- 153A Caulis, Inc.｜granville_oshime｜🔥絶好調｜🔴過熱｜FAIL_UWAHIGE｜終値2,715｜💰27.1万円｜—｜⚠日程不明
-- 6730 Axell Corporation｜granville_oshime｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,490｜💰14.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -16.7%
-- 8410 Seven Bank, Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値331.1｜💰3.3万円｜—｜⚠日程不明
-- 4544 H.U.Group Holdings, Inc.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値4,133｜💰41.3万円｜—｜⚠日程不明 ⚡材料後出し
-- 456A Human Made Inc.｜granville_oshime｜⚡好調｜🟡やや割高｜PASS｜終値1,929｜💰19.3万円｜指値1852 SL1843.4・乖離-4.0%｜⏸位置不適(25日線 下向き -2.08%)｜⚠日程不明 📐進捗 上振れ 11.7%
-  > 📌【業態】ストリートファッションなどを主力とするアパレルブランドを展開する。
-  > 📌【いま】終値1,929円・直近5日+7.17%（材料未確認）
-  > 📌【調子】⚡好調（7/13）
-  > 📌【水準】🟡やや割高（2.0/7）— PER47.75倍・PEG2.39・52週79.7% ／ 💰単元19.3万円
-  > 📌【戦略】1852円までの押し目を指値で待つ。SL1843.4円（25日線基準）
-- 4417 Global Security Experts Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値8,410｜💰84.1万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
-  > 📌【業態】情報・通信業（ITコンサルティング・サイバーセキュリティ・情報セキュリティ関連）
-  > 📌【いま】終値8,410円・直近5日-1.06%（材料未確認）
-  > 📌【調子】⚡好調（7/13）— ⚠下期依存
-  > 📌【水準】🔴過熱（1.0/7）— PER63.33倍・PEG1.87・52週95.8% ／ 💰単元84.1万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 1762 Takamatsu Construction Group Co., Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値4,365｜💰43.6万円｜—｜⚠日程不明 📐進捗 上振れ 94.5%
-- 2602 Nisshin OilliO Group, Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値2,093｜💰20.9万円｜—｜⚠日程不明 📐進捗 上振れ 32.3% ⚡材料後出し
-- 7976 Mitsubishi Pencil Co., Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,345｜💰33.5万円｜—｜⚠日程不明 📐進捗 上振れ 20.0%
-- 6238 FURYU CORP.｜granville_oshime｜⚡好調｜🟡やや割高｜PASS｜終値1,703｜💰17.0万円｜⛔型不一致(既に支持帯以下)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -10.1%
-  > 📌【業態】プリントシール機、開発・販売で圧倒的。関連の消耗品や有料アプリ会員が拡大。
-  > 📌【いま】終値1,703円・直近5日+1.07%（材料未確認）
+- 4058 Toyokumo, Inc.｜kenmo_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,121｜💰21.2万円｜—｜⚠日程不明 📐進捗 上振れ 16.9%
+- 6387 SAMCO, Inc.｜kenmo_momentum｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値7,210｜💰72.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 558A SQUEEZE Inc.｜kenmo_momentum｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値6,790｜💰67.9万円｜—｜⚠日程不明
+- 7678 ASAKUMA CO.,LTD.｜granville_oshime/kenmo_momentum/kenmo_newhigh｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,455｜💰44.5万円｜—｜⚠日程不明 📐進捗 遅れ -19.9%
+- 3496 AZOOM CO.,LTD｜kenmo_momentum｜⚡好調｜🟢値頃｜PASS｜終値3,850｜💰38.5万円｜逆指値3865（上限3903.7） SL3628.4・乖離+0.4%｜⏸位置不適(52週 20.0%)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】ビル駐車場のサブリースを展開。月極駐車場ポータルサイト「CarParking」運営も。
+  > 📌【いま】終値3,850円・直近5日+3.08%（材料未確認）
+  > 📌【調子】⚡好調（6/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER17.27倍・PEG0.558・52週20.0% ／ 💰単元38.5万円
+  > 📌【戦略】当日高値超えの逆指値3865円で順張り参戦を検討。上限3903.7円・SL3628.4円目安
+- 8151 TOYO Corporation｜kenmo_momentum/changepoint/changepoint🔔🔔｜⚡好調｜🟢値頃｜PASS｜終値1,960｜💰19.6万円｜逆指値1961（上限1980.6） SL1842.4・乖離+0.1%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】電子計測器専門商社。研究開発用機器が主力。欧米から輸入販売中心。
+  > 📌【いま】終値1,960円・直近5日+6.64%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— ⚠減速
+  > 📌【水準】🟢値頃（5.0/7）— PER11.69倍・PEG0.383・52週56.0% ／ 💰単元19.6万円
+  > 📌【戦略】当日高値超えの逆指値1961円で順張り参戦を検討。上限1980.6円・SL1842.4円目安
+- 4477 BASE, Inc.｜kenmo_momentum｜⚡好調｜⚪妥当｜PASS｜終値309｜💰3.1万円｜逆指値313（上限316.1） SL293.3・乖離+1.3%｜✅即時可｜⚠日程不明
+  > 📌【業態】個人・小規模企業向けECプラットフォーム「BASE」、オンライン決済サービス「PAY.JP」運営。
+  > 📌【いま】終値309円・直近5日+14.87%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— ⚠減速
+  > 📌【水準】⚪妥当（4.0/7）— PER23.77倍・PEG1.015・52週33.5% ／ 💰単元3.1万円
+  > 📌【戦略】当日高値超えの逆指値313円で順張り参戦を検討。上限316.1円・SL293.3円目安
+- 7409 AeroEdge Co.,Ltd｜kenmo_momentum｜⚡好調｜⚪妥当｜PASS｜終値1,302｜💰13.0万円｜逆指値1310（上限1323.1） SL1230.5・乖離+0.6%｜⏸位置不適(52週 20.7%)｜⚠日程不明 📐進捗 遅れ -48.1%
+  > 📌【業態】航空機エンジン部品などの製造・販売やエンジニアリングサービスの提供を手掛ける。
+  > 📌【いま】終値1,302円・直近5日+14.92%（材料未確認）
   > 📌【調子】⚡好調（6/13）— ⚠進捗遅れ
-  > 📌【水準】🟡やや割高（2.0/7）— PER18.04倍・PEG0.853・52週76.8% ／ 💰単元17.0万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 7085 Curves Holdings Co., Ltd.｜granville_oshime｜⚡好調｜🟡やや割高｜PASS｜終値1,036｜💰10.4万円｜⛔型不一致(既に支持帯以下)｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/12(残14営業日)
-  > 📌【業態】女性向けフィットネス施設「カーブス」を運営。欧米でもFC。コシダカHDからスピンオフ上場。
-  > 📌【いま】終値1,036円・直近5日-0.86%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🟡やや割高（2.0/7）— PER16.93倍・PEG1.248・52週79.7% ／ 💰単元10.4万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 2326 Digital Arts Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値7,120｜💰71.2万円｜⛔提案なし(指名鮮度切れ 21営業日)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 18.4%
-  > 📌【業態】有害情報遮断フィルタリングソフトで国内首位。公共・教育機関、企業向け強化。
-  > 📌【いま】終値7,120円・直近5日+13.92%（材料未確認）
-  > 📌【調子】⚡好調（6/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER25.36倍・PEG1.85・52週99.7% ／ 💰単元71.2万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 21営業日)）
-- 4228 Sekisui Kasei Co., Ltd.｜granville_oshime｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値742｜💰7.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚠業績基調が下向き（⚠減速）
-- 7947 FP Corporation｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,240｜💰32.4万円｜—｜⚠日程不明 📐進捗 上振れ 10.5%
-- 3661 m-up holdings, Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値969｜💰9.7万円｜指値939 SL934.5・乖離-3.1%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 10.6%
-  > 📌【業態】アーティストの有料ファンサイト運営と電子チケットが主力。関連EC事業・コンテンツ配信も。
-  > 📌【いま】終値969円・直近5日+4.19%（材料未確認）
+  > 📌【水準】⚪妥当（4.0/7）— PER33.82倍・PEG1.166・52週20.7% ／ 💰単元13.0万円
+  > 📌【戦略】当日高値超えの逆指値1310円で順張り参戦を検討。上限1323.1円・SL1230.5円目安
+- 7047 PORT INC.｜kenmo_momentum｜⚡好調｜💎割安｜PASS｜終値1,350｜💰13.5万円｜逆指値1368（上限1381.7） SL1285・乖離+1.3%｜⏸位置不適(52週 17.9%)｜⚠日程不明 📐進捗 遅れ -47.3%
+  > 📌【業態】サービス業
+  > 📌【いま】終値1,350円・直近5日+11.66%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（7.0/7）— PER5.83倍・PEG0.180・52週17.9% ／ 💰単元13.5万円
+  > 📌【戦略】当日高値超えの逆指値1368円で順張り参戦を検討。上限1381.7円・SL1285円目安
+- 9560 PROGRIT, Inc.｜kenmo_momentum｜⚡好調｜🟢値頃｜PASS｜終値1,020｜💰10.2万円｜逆指値1021（上限1031.2） SL958.8・乖離+0.1%｜✅即時可｜📋カルテ窓 01/14(残15営業日)
+  > 📌【業態】英語コーチングサービス、サブスクリプション型英語学習サービスの提供を手掛ける。
+  > 📌【いま】終値1,020円・直近5日+1.29%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼加速
+  > 📌【水準】🟢値頃（5.0/7）— PER9.70倍・PEG0.607・52週74.9% ／ 💰単元10.2万円
+  > 📌【戦略】当日高値超えの逆指値1021円で順張り参戦を検討。上限1031.2円・SL958.8円目安
+- 4441 Tobila Systems, Inc.｜kenmo_momentum/changepoint🔔🔔/changepoint｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,473｜💰14.7万円｜—｜⚠日程不明
+- 5136 tripla Co.,Ltd.｜changepoint🔔/kenmo_momentum/granville_oshime/changepoint🔔🔔/changepoint/stf_kakuhen｜⚡好調｜⚪妥当｜PASS｜終値2,694｜💰26.9万円｜逆指値2725（上限2752.2） SL2560.6・乖離+1.2%｜✅即時可｜⚠日程不明
+  > 📌【業態】宿泊予約システムや会話ツールのAIチャットボットシステム提供。決済システムも。アジアに拡大。
+  > 📌【いま】終値2,694円・直近5日+4.30%（材料未確認）
   > 📌【調子】⚡好調（5/13）
-  > 📌【水準】🔴過熱（1.4/7）— PER19.34倍・PEG1.85・52週93.3% ／ 💰単元9.7万円
-  > 📌【戦略】939円までの押し目を指値で待つ。SL934.5円（25日線基準）
-- 6533 Orchestra Holdings Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値2,104｜💰21.0万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 338A ZenmuTech,Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値4,195｜💰42.0万円｜指値3745 SL3729.1・乖離-10.7%｜⏳待機: 到達まで乖離-10.7%｜⚠日程不明 📐進捗 遅れ -25.4%
-  > 📌【業態】暗号技術を応用したセキュリティ技術開発・販売など情報漏洩対策を手掛ける。
-  > 📌【いま】終値4,195円・直近5日+11.87%（材料未確認）
-  > 📌【調子】⚡好調（5/13）— 質注意・⚠進捗遅れ
-  > 📌【水準】🔴過熱（1.0/7）— PER37.86倍・PEG3.03・52週58.4% ／ 💰単元42.0万円
-  > 📌【戦略】3745円までの押し目を指値で待つ。SL3729.1円（25日線基準）
-- 4972 Soken Chemical & Engineering Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値5,690｜💰56.9万円｜—｜⚠日程不明
-- 8200 Ringer Hut Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値2,577｜💰25.8万円｜⛔型不一致(既に支持帯以下)｜📋カルテ窓 01/14(残16営業日) 📐進捗 上振れ 11.9%
-  > 📌【業態】長崎ちゃんぽん「リンガーハット」が主力で全国にチェーン展開。とんかつ「浜勝」も。
-  > 📌【いま】終値2,577円・直近5日+2.51%（材料未確認）
-  > 📌【調子】⚡好調（5/13）
-  > 📌【水準】🔴過熱（1.0/7）— PER55.66倍・PEG2.01・52週81.7% ／ 💰単元25.8万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 8153 Mos Food Services, Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値4,830｜💰48.3万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
-  > 📌【業態】ファストフード大手。FC中心「モスバーガー」展開。商品開発力に定評。ダスキンと提携。
-  > 📌【いま】終値4,830円・直近5日+1.68%（材料未確認）
-  > 📌【調子】⚡好調（5/13）— 質注意・⚠下期依存
-  > 📌【水準】🔴過熱（0.0/7）— PER42.44倍・PEG—・52週82.5% ／ 💰単元48.3万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 8179 Royal Holdings Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値1,704｜💰17.0万円｜指値1686 SL1677.9・乖離-1.1%｜✅即時可｜⚠日程不明 📐進捗 遅れ -10.8%
-  > 📌【業態】外食老舗。「ロイヤルホスト」・「てんや」展開。主力のホテル運営や機内食など多角化。
-  > 📌【いま】終値1,704円・直近5日+1.01%（材料未確認）
-  > 📌【調子】⚡好調（5/13）— ⚠減速・⚠進捗遅れ
-  > 📌【水準】🔴過熱（0.0/7）— PER29.48倍・PEG2.643・52週88.0% ／ 💰単元17.0万円
-  > 📌【戦略】1686円までの押し目を指値で待つ。SL1677.9円（25日線基準）
-- 9470 Gakken Holdings Co., Ltd.｜granville_oshime｜✅順調｜🟢値頃｜PASS｜終値1,079｜💰10.8万円｜⛔型不一致(既に支持帯以下)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-  > 📌【業態】教育関連出版大手。学習参考書や図鑑で首位。高齢者施設、保育園も。
-  > 📌【いま】終値1,079円・直近5日-0.19%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】🟢値頃（5.0/7）— PER10.24倍・PEG0.671・52週69.3% ／ 💰単元10.8万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 4418 Japan Data Science Consortium Co Ltd.｜granville_oshime｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値1,092｜💰10.9万円｜—｜⚠日程不明 📐進捗 上振れ 74.9% ⚠業績基調が下向き（⚠減速）
-- 436A CyberSolutions, Inc.｜granville_oshime｜✅順調｜⚪妥当｜PASS｜終値1,557｜💰15.6万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
-  > 📌【業態】法人向けクラウドメールサービス等コミュニケーションツールやサイバーセキュリティ事業を展開。
-  > 📌【いま】終値1,557円・直近5日+1.70%（材料未確認）
-  > 📌【調子】✅順調（4/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER20.65倍・PEG1.02・52週46.8% ／ 💰単元15.6万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 9678 Kanamoto Co., Ltd.｜granville_oshime｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値5,720｜💰57.2万円｜—｜⚠日程不明
-- 9889 JBCC Holdings Inc.｜granville_oshime｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,190｜💰21.9万円｜—｜⚠日程不明
-- 3399 Maruchiyo Yamaokaya Corporation｜granville_oshime｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値4,385｜💰43.9万円｜—｜⚠日程不明
-- 3762 TechMatrix Corporation｜granville_oshime｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値3,180｜💰31.8万円｜—｜⚠日程不明
-- 4343 AEON Fantasy Co.,LTD.｜granville_oshime｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値3,550｜💰35.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/13(残15営業日) 📐進捗 上振れ 31.8%
-- 7504 Kohsoku Corporation｜granville_oshime｜✅順調｜🔴過熱｜PASS｜終値5,800｜💰58.0万円｜指値5700 SL5680・乖離-1.7%｜✅即時可｜⚠日程不明 📐進捗 上振れ 24.4%
-  > 📌【業態】食品軽包装資材商社。食品加工業向け中心。東北・北関東地盤。M&Aで拡大。
-  > 📌【いま】終値5,800円・直近5日+0.17%（材料未確認）
-  > 📌【調子】✅順調（4/13）— 質注意
-  > 📌【水準】🔴過熱（0.0/7）— PER28.03倍・PEG6.93・52週89.3% ／ 💰単元58.0万円
-  > 📌【戦略】5700円までの押し目を指値で待つ。SL5680円（25日線基準）
-- 7128 UNISOL Holdings Corporation｜granville_oshime｜✅順調｜🔴過熱｜FAIL_INSEN｜終値2,947｜💰29.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 15.7%
-- 5133 Terilogy Holdings Corporation｜granville_oshime｜➖横ばい｜⚪妥当｜PASS｜終値407｜💰4.1万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
-  > 📌【業態】通信機器や情報セキュリティ品を輸入販売。企業システム構築と最新技術発掘に強み。
-  > 📌【いま】終値407円・直近5日+11.20%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— ⚠減速・⚠進捗遅れ
-  > 📌【水準】⚪妥当（3.0/7）— PER15.78倍・PEG1.75・52週40.5% ／ 💰単元4.1万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
-- 6196 Strike Group Co., Ltd.｜granville_oshime｜➖横ばい｜⚪妥当｜FAIL_UWAHIGE｜終値1,997｜💰20.0万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 8255 Axial Retailing, Inc.｜granville_oshime｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値1,411｜💰14.1万円｜—｜⚠日程不明 📐進捗 上振れ 16.7%
-- 9824 Senshu Electric Co., Ltd.｜granville_oshime｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値7,100｜💰71.0万円｜—｜⚠日程不明
-- 2004 Showa Sangyo Co., Ltd.｜granville_oshime｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値3,965｜💰39.6万円｜—｜⚠日程不明
-- 2664 Cawachi Limited｜granville_oshime｜🔻悪化｜🔴過熱｜PASS｜終値4,140｜💰41.4万円｜⛔提案なし(指名鮮度切れ 19営業日)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 13.0% ⚠業績基調が下向き（🔻悪化）
-  > 📌【業態】北関東・東北にドラッグチェーン展開。超大型店に注力。調剤、雑貨、食品販売大。
-  > 📌【いま】終値4,140円・直近5日-1.55%（材料未確認）
-  > 📌【調子】🔻悪化（2/13）— 質注意
-  > 📌【水準】🔴過熱（0.0/7）— PER30.09倍・PEG—・52週90.3% ／ 💰単元41.4万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 19営業日)）
-- 8163 SRS HOLDINGS CO.,LTD.｜granville_oshime｜➖横ばい｜🔴過熱｜PASS｜終値2,075｜💰20.8万円｜指値2023 SL2013.5・乖離-2.5%｜✅即時可｜⚠日程不明 📐進捗 遅れ -24.8%
-  > 📌【業態】関西の外食中堅。ファミレス「和食さと」主力に「さん天」「にぎり長次郎」など。
-  > 📌【いま】終値2,075円・直近5日+4.32%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— 質注意・⚠進捗遅れ・⚠下期依存
-  > 📌【水準】🔴過熱（0.0/7）— PER34.30倍・PEG—・52週92.1% ／ 💰単元20.8万円
-  > 📌【戦略】2023円までの押し目を指値で待つ。SL2013.5円（25日線基準）
-- 3182 Oisix Inc.｜granville_oshime｜取得不可｜🟢値頃｜PASS｜終値1,730｜💰17.3万円｜⛔型不一致(既に支持帯以下)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-  > 📌【業態】有機野菜・青果物、加工品をネット販売。移動店舗、直納強化。傘下にシダックス。
-  > 📌【いま】終値1,730円・直近5日+2.43%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】🟢値頃（5.0/7）— PER10.15倍・PEG—・52週66.3% ／ 💰単元17.3万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 3932 Akatsuki, Inc.｜granville_oshime｜取得不可｜🟢値頃｜FAIL_INSEN｜終値1,527｜💰15.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 4933 I-ne CO., LTD.｜granville_oshime｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,244｜💰22.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-- 7616 Colowide Co., Ltd.｜granville_oshime｜取得不可｜⚪妥当｜PASS｜終値2,450｜💰24.5万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
-  > 📌【業態】外食大手。居酒屋中心に直営展開。傘下にレインズ、アトム、カッパクリエ、大戸屋など。
-  > 📌【いま】終値2,450円・直近5日+2.04%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER123.74倍・PEG—・52週87.7% ／ 💰単元24.5万円
-  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
-- 7360 ONDECK Co., Ltd.｜granville_rebound｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値882｜💰8.8万円｜—｜📋カルテ窓 01/13(残15営業日) 📐進捗 遅れ -17.6%
-- 4616 Kawakami Paint Mfg.Co.,Ltd.｜granville_rebound｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値992｜💰9.9万円｜—｜📋カルテ窓 01/14(残16営業日)
-- 3753 FLIGHT SOLUTIONS Inc.｜granville_rebound｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値216｜💰2.2万円｜—｜⚠日程不明 📐進捗 遅れ -10.9%
-- 3696 CERES INC.｜granville_rebound｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,820｜💰18.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 22.2%
-- 8050 SEIKO GROUP CORPORATION｜granville_rebound｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値8,024｜💰80.2万円｜—｜⚠日程不明 📐進捗 上振れ 17.2%
-- 150A JSH Co.,Ltd.｜granville_rebound｜🔥絶好調｜⚪妥当｜PASS｜終値818｜💰8.2万円｜指値818 SL676・終値指値｜✅即時可｜⚠日程不明
+  > 📌【水準】⚪妥当（3.0/7）— PER15.99倍・PEG1.316・52週92.9% ／ 💰単元26.9万円
+  > 📌【戦略】当日高値超えの逆指値2725円で順張り参戦を検討。上限2752.2円・SL2560.6円目安
+- 3798 ULS Group Incorporated｜kenmo_momentum｜✅順調｜💎割安｜FAIL_UWAHIGE｜終値544｜💰5.4万円｜—｜⚠日程不明 📐進捗 遅れ -12.6%
+- 4743 ITFOR Inc.｜kenmo_momentum/changepoint🔔/changepoint｜✅順調｜💎割安｜FAIL_INSEN｜終値1,600｜💰16.0万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -23.4%
+- 277A WAO Holdings Inc.｜kenmo_momentum｜✅順調｜🟢値頃｜FAIL_UWAHIGE｜終値1,635｜💰16.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/14(残15営業日)
+- 4259 ExaWizards Inc.｜kenmo_momentum｜取得不可｜⚪妥当｜FAIL_UWAHIGE｜終値547｜💰5.5万円｜—｜⚠日程不明
+- 618A KOMPEITO Inc.｜kenmo_momentum｜取得不可｜⚪妥当｜FAIL_INSEN｜終値1,719｜💰17.2万円｜—｜📋カルテ窓 01/14(残15営業日)
+- 3560 ほぼ日｜kenmo_newhigh｜🔥絶好調｜🔴過熱｜FAIL_INSEN｜終値6,460｜💰64.6万円｜—｜📋カルテ窓 01/13(残14営業日)
+- 150A JSH Co.,Ltd.｜granville_rebound/kenmo_newhigh｜🔥絶好調｜⚪妥当｜PASS｜終値899｜💰9.0万円｜逆指値911（上限920.1） SL855.4・乖離+1.3%｜✅即時可｜⚠日程不明
   > 📌【業態】障がい者雇用支援の農園や訪問看護・診療サービスなどを手掛ける。
-  > 📌【いま】終値818円・直近5日+19.77%（材料未確認）
+  > 📌【いま】終値899円・直近5日+31.63%（材料未確認）
   > 📌【調子】🔥絶好調（9/13）— ⚠進捗遅れ
-  > 📌【水準】⚪妥当（4.0/7）— PER14.33倍・PEG0.0257・52週86.9% ／ 💰単元8.2万円
-  > 📌【戦略】当日終値818円の指値で反転を取りにいく。SL676円（直近5日安値）
-- 4431 Smaregi, Inc.｜granville_rebound｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,065｜💰30.6万円｜—｜⚠日程不明 📐進捗 上振れ 10.7%
-- 9104 Mitsui O.S.K.Lines,Ltd.｜granville_rebound｜⚡好調｜💎割安｜PASS｜終値6,695｜💰67.0万円｜⛔提案なし(指名鮮度切れ 20営業日)｜⚠日程不明 📐進捗 遅れ -11.1%
-  > 📌【業態】海運大手。鉄鉱石、タンカー、LNG船、不定期便強み。コンテナ船は統合。環境に注力。
-  > 📌【いま】終値6,695円・直近5日+1.01%（材料未確認）
-  > 📌【調子】⚡好調（7/13）— ⚠進捗遅れ
-  > 📌【水準】💎割安（6.0/7）— PER7.67倍・PEG0.113・52週68.8% ／ 💰単元67.0万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 20営業日)）
-- 3377 BIKE-O & Co., Ltd.｜granville_rebound｜⚡好調｜🟢値頃｜PASS｜終値427｜💰4.3万円｜⛔提案なし(指名鮮度切れ 15営業日)｜📋カルテ窓 01/13(残15営業日) 📐進捗 上振れ 12.1%
-  > 📌【業態】中古バイク買い取り最大手。専門店「バイク王」で買い取り・小売を全国展開。
-  > 📌【いま】終値427円・直近5日-1.61%（材料未確認）
-  > 📌【調子】⚡好調（7/13）— ⚠減速
-  > 📌【水準】🟢値頃（5.6/7）— PER8.15倍・PEG0.21・52週53.1% ／ 💰単元4.3万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 15営業日)）
-- 4937 Waqoo Inc.｜granville_rebound｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,035｜💰20.4万円｜—｜⚠日程不明
-- 6184 Kamakura Shinsho, Ltd.｜granville_rebound｜⚡好調｜⚪妥当｜PASS｜終値554｜💰5.5万円｜指値554 SL534・終値指値｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
-  > 📌【業態】ネットで葬儀や仏壇、お墓を中心としたサイト運営。出版も。介護、相続サイト拡大。
-  > 📌【いま】終値554円・直近5日+3.17%（材料未確認）
-  > 📌【調子】⚡好調（7/13）— ⚠下期依存
-  > 📌【水準】⚪妥当（4.0/7）— PER20.75倍・PEG0.46・52週53.9% ／ 💰単元5.5万円
-  > 📌【戦略】当日終値554円の指値で反転を取りにいく。SL534円（直近5日安値）
-- 7083 AHC Group Inc｜granville_rebound｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,060｜💰10.6万円｜—｜📋カルテ窓 01/15(残17営業日) 📐進捗 遅れ -19.7%
-- 6638 Mimaki Engineering Co., Ltd.｜granville_rebound｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,960｜💰19.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 20.3%
-- 4052 Ficha Inc.｜granville_rebound｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値568｜💰5.7万円｜—｜⚠日程不明 📐進捗 上振れ 32.0%
-- 4840 TriIs Incorporated｜granville_rebound｜🔻悪化｜🟡やや割高｜FAIL_UWAHIGE｜終値721｜💰7.2万円｜—｜⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-- 3843 FreeBit Co., Ltd.｜granville_rebound｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,841｜💰18.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚡材料後出し
-- 4849 en Inc.｜granville_rebound｜⚠減速｜⏸判定不能（時価総額不整合）｜FAIL_UWAHIGE｜終値1,637｜💰—｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 99.1% ⚠業績基調が下向き（⚠減速）
-- 8070 Tokyo Sangyo Co., Ltd.｜granville_rebound｜🔻悪化｜⚪妥当｜FAIL_INSEN｜終値1,255｜💰12.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚠業績基調が下向き（🔻悪化）
-- 3845 I-Freek Mobile Inc.｜granville_rebound｜🔻悪化｜⚪妥当｜FAIL_UWAHIGE｜終値282｜💰2.8万円｜—｜⚠日程不明 📐進捗 遅れ -10.6% ⚠業績基調が下向き（🔻悪化）
-- 4192 SpiderPlus & Co.｜granville_rebound｜取得不可｜💎割安｜FAIL_INSEN｜終値276｜💰2.8万円｜—｜⚠日程不明
-- 3077 Horiifoodservice Co., Ltd.｜granville_rebound｜判定保留(変則決算)｜🟢値頃｜FAIL_INSEN｜終値1,004｜💰10.0万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 8541 Ehime Bank, Ltd.｜granville_rebound｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,568｜💰25.7万円｜—｜⚠日程不明 📐進捗 上振れ 58.2%
-## 変化点銘柄
-- 265A Hmcomm Inc.｜changepoint🔔🔔｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値573｜💰5.7万円｜—｜⚠日程不明 📐進捗 上振れ 13.2%
-- 7695 Reform Technology, Inc.｜changepoint🔔｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値852｜💰8.5万円｜—｜⚠日程不明 📐進捗 上振れ 11.2%
-- 6254 Nomura Micro Science Co., Ltd.｜changepoint｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値2,479｜💰24.8万円｜—｜⚠日程不明
-- 6866 Hioki E.E. Corporation｜changepoint｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値8,930｜💰89.3万円｜—｜⚠日程不明 📐進捗 上振れ 10.5%
-- 4187 Osaka Organic Chemical Industry Ltd.｜changepoint🔔🔔｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値5,180｜💰51.8万円｜—｜📋カルテ窓 01/07(残12営業日)
-- 7318 Serendip Holdings Co.,Ltd.｜changepoint｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値852｜💰8.5万円｜—｜⚠日程不明
-- 4368 Fuso Chemical Co.,Ltd.｜changepoint🔔｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,931｜💰29.3万円｜—｜⚠日程不明
-- 6136 OSG CORP｜changepoint🔔｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,378｜💰33.8万円｜—｜📋カルテ窓 01/13(残15営業日)
-- 8084 Ryoden Corporation｜changepoint🔔｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,278｜💰22.8万円｜—｜⚠日程不明 📐進捗 上振れ 34.7%
-- 9218 メンタルヘルステクノロジーズ｜changepoint🔔｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値793｜💰7.9万円｜—｜⚠日程不明
-- 5590 NETSTARS Co.,Ltd.｜changepoint🔔｜⚡好調｜💎割安｜FAIL_INSEN｜終値633｜💰6.3万円｜—｜⚠日程不明
-- 593A Tier IV, Inc.｜changepoint🔔🔔｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,646｜💰16.5万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
-- 6597 HPC SYSTEMS Inc.｜changepoint｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,730｜💰27.3万円｜—｜⚠日程不明 📐進捗 遅れ -48.9%
-- 4071 Plus Alpha Consulting Co.,Ltd.｜changepoint🔔｜✅順調｜⚪妥当｜FAIL_INSEN｜終値1,901｜💰19.0万円｜—｜⚠日程不明
-- 4493 Cyber Security Cloud, Inc.｜changepoint｜➖横ばい｜🟡やや割高｜PASS｜終値2,601｜💰26.0万円｜⛔提案なし(指名鮮度切れ 20営業日)｜⚠日程不明
-  > 📌【業態】人工知能(AI)技術を活用したサイバーセキュリティサービスの開発・提供を手掛ける。
-  > 📌【いま】終値2,601円・直近5日+32.70%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— 質注意・⚠減速
-  > 📌【水準】🟡やや割高（2.0/7）— PER33.52倍・PEG36.6・52週39.1% ／ 💰単元26.0万円
-  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 20営業日)）
-- 546A Miraini Holdings Co., Ltd.｜changepoint🔔｜業績データ取得不可(売上予想非開示)｜💎割安｜FAIL_INSEN｜終値2,153｜💰21.5万円｜—｜⚠日程不明
-- 4375 Safie Inc.｜changepoint🔔｜取得不可｜🟢値頃｜FAIL_INSEN｜終値693｜💰6.9万円｜—｜⚠日程不明
-- 3993 PKSHA Technology Inc.｜changepoint🔔｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,901｜💰29.0万円｜—｜⚠日程不明
-## 📡常駐観測（sr_universe のみ）
-- 5020 ENEOSホールディングス｜sr_universe｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値1,174.5｜💰11.7万円｜—｜⚠日程不明 📐進捗 上振れ 65.3%
-- 6594 ニデック｜sr_universe｜🔥絶好調｜⚪妥当｜PASS｜終値2,105｜💰21.1万円｜📡常駐観測（提案なし）｜⚠日程不明 ⚡材料後出し
-  > 📌【業態】精密小型モーター大手。HDD用で世界首位。車載用など中大型に積極。
-  > 📌【いま】終値2,105円・直近5日+22.03%・📌Notice Regarding Non-Compliance with Material Standards under the Food Sanitation Act for Subsidiary Ice Maker Pump Components
+  > 📌【水準】⚪妥当（4.0/7）— PER15.74倍・PEG0.028・52週98.1% ／ 💰単元9.0万円
+  > 📌【戦略】当日高値超えの逆指値911円で順張り参戦を検討。上限920.1円・SL855.4円目安
+- 1960 Sanyo Engineering & Construction Inc.｜kenmo_newhigh｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,940｜💰19.4万円｜—｜⚠日程不明 📐進捗 上振れ 62.5%
+- 4175 ＣＯＬＹ｜kenmo_newhigh｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値2,970｜💰29.7万円｜—｜⚠日程不明
+- 7685 BuySell Technologies Co., Ltd.｜choruko_reversal｜🚀確変｜💎割安｜PASS｜終値1,979｜💰19.8万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】出張買取を中心に多様なリユース商材の買取や販売。高額品などシニア向け強み。
+  > 📌【いま】終値1,979円・直近5日-1.69%・🔁自己株式の取得に係る事項の決定に関するお知らせ
+  > 📌【調子】🚀確変（11/13）
+  > 📌【水準】💎割安（7.0/7）— PER12.49倍・PEG0.158・52週7.4% ／ 💰単元19.8万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 8346 The Toho Bank, Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値746｜💰7.5万円｜—｜⚠日程不明
+- 3498 Kasumigaseki Capital Co., Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜PASS｜終値6,000｜💰60.0万円｜⛔提案なし(材料後出し)｜📋カルテ窓 01/14(残15営業日) ⚡材料後出し
+  > 📌【業態】不動産コンサル業。再生可能エネ発電施設、投資用不動産の開発、投資家に売却。
+  > 📌【いま】終値6,000円・直近5日-2.91%・📌Notice Concerning Launch of Hotel Renovation Project in Chicago, U.S.A.
+  > 📌【調子】🔥絶好調（9/13）
+  > 📌【水準】💎割安（7.0/7）— PER6.14倍・PEG0.157・52週15.9% ／ 💰単元60.0万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 5741 UACJ Corporation｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値1,686｜💰16.9万円｜—｜⚠日程不明 📐進捗 上振れ 12.4%
+- 3186 Nextage Co., Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値2,505｜💰25.1万円｜—｜—
+- 4188 三菱ケミカルグループ｜sr_universe/choruko_reversal｜🔥絶好調｜🟢値頃｜PASS｜終値1,068｜💰10.7万円｜指値1068（終値指値） SL1016｜✅即時可｜⚠日程不明 📐進捗 遅れ -55.9%
+  > 📌【業態】総合化学最大手。エチレン生産は最大。傘下に日本酸素HDなど。製薬は売却。
+  > 📌【いま】終値1,068円・直近5日+2.40%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）— ⚠進捗遅れ
+  > 📌【水準】🟢値頃（5.0/7）— PER10.01倍・PEG0.000・52週48.3% ／ 💰単元10.7万円
+  > 📌【戦略】当日終値1068円の指値で反転を取りにいく。SL1016円（直近5日安値）
+- 7261 Mazda Motor Corporation｜choruko_reversal｜🔥絶好調｜💎割安｜PASS｜終値1,013.5｜💰10.1万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】自動車メーカー中堅。輸出比率高い。独自技術に特徴。トヨタと資本提携。
+  > 📌【いま】終値1,013.5円・直近5日-2.50%・📌Corporate Governance Report
+  > 📌【調子】🔥絶好調（8/13）— 🔼加速
+  > 📌【水準】💎割安（7.0/7）— PER7.11倍・PEG0.333・52週10.2% ／ 💰単元10.1万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 8386 The Hyakujushi Bank, Ltd.｜choruko_reversal｜🔥絶好調｜💎割安｜PASS｜終値2,322｜💰23.2万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
+  > 📌【業態】香川地盤の地銀で県内首位。大阪や岡山などに展開。大企業取引が多い。
+  > 📌【いま】終値2,322円・直近5日-0.68%（材料未確認）
   > 📌【調子】🔥絶好調（8/13）
-  > 📌【水準】⚪妥当（4.0/7）— PER15.08倍・PEG0.104・52週41.0% ／ 💰単元21.1万円
+  > 📌【水準】💎割安（6.0/7）— PER10.51倍・PEG0.310・52週41.1% ／ 💰単元23.2万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 7550 ゼンショーホールディングス｜dm_momentum/choruko_reversal/dm_reversal｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値11,630｜💰116.3万円｜—｜⚠日程不明
+- 8393 The Miyazaki Bank, Ltd.｜choruko_reversal｜⚡好調｜💎割安｜PASS｜終値2,005｜💰20.1万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
+  > 📌【業態】宮崎地盤の地銀中位。県指定金融機関。農業、医療、介護向け融資攻勢。
+  > 📌【いま】終値2,005円・直近5日+0.10%（材料未確認）
+  > 📌【調子】⚡好調（7/13）
+  > 📌【水準】💎割安（6.0/7）— PER9.90倍・PEG0.420・52週42.1% ／ 💰単元20.1万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 7956 Pigeon Corporation｜choruko_reversal｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値2,207｜💰22.1万円｜—｜⚠日程不明 📐進捗 上振れ 19.4%
+- 3116 Toyota Boshoku Corp.｜choruko_reversal/sr_universe/sr_momentum｜⚡好調｜💎割安｜PASS｜終値2,105.5｜💰21.1万円｜指値2105.5（終値指値） SL2037.5｜✅即時可｜⚠日程不明 📐進捗 遅れ -36.8% 🧭SR ⑥外需シクリカル
+  > 📌【業態】トヨタ系。アラコ、タカニチと合併。自動車シートとエアフィルターで国内首位。
+  > 📌【いま】終値2,105.5円・直近5日+0.00%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（7.0/7）— PER7.38倍・PEG0.349・52週10.4% ／ 💰単元21.1万円
+  > 📌【戦略】当日終値2105.5円の指値で反転を取りにいく。SL2037.5円（直近5日安値）
+- 4887 SAWAI GROUP HOLDINGS Co., Ltd.｜choruko_reversal｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値1,542｜💰15.4万円｜—｜⚠日程不明 📐進捗 遅れ -57.3%
+- 7545 Nishimatsuya Chain Co., Ltd.｜choruko_reversal｜⚡好調｜💎割安｜PASS｜終値1,769｜💰17.7万円｜⛔提案なし(材料後出し)｜⏰決算 12/25(残4営業日) 📐進捗 遅れ -10.2% ⚡材料後出し
+  > 📌【業態】ベビー・子供用品専門店を全国展開。低価格戦略、PB商品充実。EC拡大へ。
+  > 📌【いま】終値1,769円・直近5日-1.12%・📌Monthly Sales Reports for December 2026, FY2/2027
+  > 📌【調子】⚡好調（6/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（6.0/7）— PER12.58倍・PEG0.546・52週7.7% ／ 💰単元17.7万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 8919 KATITAS CO. LTD.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,754｜💰27.5万円｜—｜⚠日程不明 📐進捗 上振れ 14.5%
+- 2782 Seria Co., Ltd.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値3,585｜💰35.9万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 20.0%
+- 9069 SENKO Group Holdings Co.Ltd.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,098｜💰21.0万円｜—｜⚠日程不明
+- 9621 CTI Engineering Co., Ltd.｜granville_oshime/choruko_reversal/granville_rebound｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,220｜💰32.2万円｜—｜⚠日程不明
+- 9536 SAIBU GAS HOLDINGS CO. LTD.｜choruko_reversal｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値2,646｜💰26.5万円｜—｜⚠日程不明
+- 4784 GMO internet,Inc.｜choruko_reversal｜⚡好調｜⚪妥当｜PASS｜終値344｜💰3.4万円｜⛔提案なし(材料後出し)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 16.8% ⚡材料後出し
+  > 📌【業態】GMOグループ再編でネットインフラ事業が主力に。ネット広告代理やネットメディアも継続。
+  > 📌【いま】終値344円・直近5日+7.17%・📌（開示事項の変更）連結子会社（タイにおけるデジタルアセット事業）の異動（株式譲渡）に関するお知らせ
+  > 📌【調子】⚡好調（5/13）— ⚠減速
+  > 📌【水準】⚪妥当（4.2/7）— PER17.73倍・PEG1.960・52週5.1% ／ 💰単元3.4万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 7564 Workman Co., Ltd.｜choruko_reversal｜⚡好調｜⚪妥当｜PASS｜終値4,980｜💰49.8万円｜指値4980（終値指値） SL4880｜✅即時可｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 21.4%
+  > 📌【業態】作業服・関連用品の専門チェーン最大手。FCが軸。PB商品、女性向け等を拡大。
+  > 📌【いま】終値4,980円・直近5日-2.35%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.2/7）— PER18.20倍・PEG1.952・52週4.1% ／ 💰単元49.8万円
+  > 📌【戦略】当日終値4980円の指値で反転を取りにいく。SL4880円（直近5日安値）
+- 3769 GMO Payment Gateway, Inc.｜choruko_reversal｜⚡好調｜⚪妥当｜PASS｜終値7,956｜💰79.6万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】GMO系のカード決済代行会社。ECサイト向けに与信処理代行。送金サービスも。
+  > 📌【いま】終値7,956円・直近5日+5.41%・📌コーポレート・ガバナンスに関する報告書 2026/12/21
+  > 📌【調子】⚡好調（5/13）— 🔼加速
+  > 📌【水準】⚪妥当（3.0/7）— PER22.55倍・PEG1.976・52週30.0% ／ 💰単元79.6万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 8022 Mizuno Corporation｜choruko_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,885｜💰38.9万円｜—｜⚠日程不明
+- 8233 Takashimaya Company, Limited｜choruko_reversal｜⚡好調｜⚪妥当｜PASS｜終値1,977.5｜💰19.8万円｜指値1977.5（終値指値） SL1925.5｜✅即時可｜⏰決算 12/25(残4営業日)
+  > 📌【業態】老舗百貨店で東京、大阪等全国展開。アジア・中国でも展開。SC開発に定評。
+  > 📌【いま】終値1,977.5円・直近5日-4.35%（材料未確認）
+  > 📌【調子】⚡好調（5/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER15.25倍・PEG2.779・52週36.0% ／ 💰単元19.8万円
+  > 📌【戦略】当日終値1977.5円の指値で反転を取りにいく。SL1925.5円（直近5日安値）
+- 6877 Obara Group Incorporated｜choruko_reversal｜⚡好調｜⏸判定不能（時価総額不整合）｜FAIL_INSEN｜終値6,450｜💰64.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 8923 Tosei Corporation｜granville_oshime/choruko_reversal｜✅順調｜💎割安｜FAIL_INSEN｜終値1,664｜💰16.6万円｜—｜📋カルテ窓 01/13(残14営業日)
+- 3291 Iida Group Holdings Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜PASS｜終値1,875｜💰18.8万円｜指値1875（終値指値） SL1852｜✅即時可｜⚠日程不明 📐進捗 上振れ 15.2%
+  > 📌【業態】低価格の戸建分譲住宅など手掛ける6社が経営統合。全国シェア3割。マンションも。
+  > 📌【いま】終値1,875円・直近5日-2.93%（材料未確認）
+  > 📌【調子】✅順調（4/13）— 🔼進捗先行
+  > 📌【水準】🟢値頃（5.6/7）— PER7.91倍・PEG1.281・52週2.4% ／ 💰単元18.8万円
+  > 📌【戦略】当日終値1875円の指値で反転を取りにいく。SL1852円（直近5日安値）
+- 4272 Nippon Kayaku Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜FAIL_UWAHIGE｜終値1,872｜💰18.7万円｜—｜⚠日程不明 📐進捗 上振れ 13.1%
+- 3279 Activia Properties, Inc.｜choruko_reversal｜✅順調｜⚪妥当｜FAIL_INSEN｜終値126,900｜💰12.7万円｜—｜📋カルテ窓 01/18(残17営業日) ⚡材料後出し
+- 6080 M&A Capital Partners Co. Ltd.｜granville_oshime/choruko_reversal/changepoint🔔/changepoint｜✅順調｜⚪妥当｜PASS｜終値4,285｜💰42.9万円｜指値4285（終値指値） SL4105｜✅即時可｜⚠日程不明
+  > 📌【業態】独立系の中小向けM&A仲介サービス会社。事業売却・買収、事業承継に強み。
+  > 📌【いま】終値4,285円・直近5日-0.35%（材料未確認）
+  > 📌【調子】✅順調（4/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER15.86倍・PEG1.116・52週76.0% ／ 💰単元42.9万円
+  > 📌【戦略】当日終値4285円の指値で反転を取りにいく。SL4105円（直近5日安値）
+- 9336 Daiei Kankyo Co., Ltd.｜choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値3,640｜💰36.4万円｜—｜⚠日程不明 📐進捗 上振れ 12.4%
+- 9024 Seibu Holdings, Inc.｜choruko_reversal｜✅順調｜🔴過熱｜PASS｜終値3,492｜💰34.9万円｜指値3492（終値指値） SL3280｜✅即時可｜⚠日程不明 📐進捗 上振れ 36.3%
+  > 📌【業態】東京・埼玉地盤の鉄道とプリンスホテルが主軸。都内の大型開発で不動産活発。
+  > 📌【いま】終値3,492円・直近5日-4.75%（材料未確認）
+  > 📌【調子】✅順調（4/13）— 🔼進捗先行
+  > 📌【水準】🔴過熱（1.4/7）— PER34.17倍・PEG7.185・52週41.6% ／ 💰単元34.9万円
+  > 📌【戦略】当日終値3492円の指値で反転を取りにいく。SL3280円（直近5日安値）
+- 2726 PAL GROUP Holdings Co., Ltd.｜choruko_reversal｜✅順調｜🟢値頃｜FAIL_UWAHIGE｜終値1,350｜💰13.5万円｜—｜📋カルテ窓 01/12(残13営業日)
+- 6412 Heiwa Holdings Inc.｜choruko_reversal｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,951｜💰19.5万円｜—｜⚠日程不明 📐進捗 遅れ -30.0%
+- 3349 COSMOS Pharmaceutical Corporation｜choruko_reversal｜✅順調｜🟡やや割高｜PASS｜終値5,785｜💰57.9万円｜指値5785（終値指値） SL5681｜✅即時可｜📋カルテ窓 01/12(残13営業日)
+  > 📌【業態】九州地盤にドラッグストアを展開。郊外型大型店、食品や低価格戦略が強み。
+  > 📌【いま】終値5,785円・直近5日-2.61%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🟡やや割高（2.8/7）— PER14.93倍・PEG6.135・52週7.1% ／ 💰単元57.9万円
+  > 📌【戦略】当日終値5785円の指値で反転を取りにいく。SL5681円（直近5日安値）
+- 3097 The Monogatari Corporation｜granville_oshime/choruko_reversal｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値5,210｜💰52.1万円｜—｜⚠日程不明
+- 4776 Cybozu, Inc.｜choruko_reversal/granville_rebound｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,532｜💰25.3万円｜—｜⚠日程不明 📐進捗 上振れ 15.0%
+- 3099 三越伊勢丹ホールディングス｜dm_reversal/choruko_reversal｜➖横ばい｜⚪妥当｜FAIL_INSEN｜終値1,652.5｜💰16.5万円｜—｜⚠日程不明 📐進捗 上振れ 12.6%
+- 3880 Daio Paper Corporation｜choruko_reversal｜🔻悪化｜⚪妥当｜FAIL_INSEN｜終値972｜💰9.7万円｜—｜⚠日程不明 📐進捗 上振れ 41.6%
+- 4527 Rohto Pharmaceutical Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値2,513.5｜💰25.1万円｜—｜⚠日程不明
+- 8966 HEIWA REAL ESTATE REIT Inc.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値119,600｜💰12.0万円｜—｜📋カルテ窓 01/18(残17営業日)
+- 3038 Kobe Bussan Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値2,787.5｜💰27.9万円｜—｜⚠日程不明
+- 4751 CyberAgent Incorporated｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値1,236.5｜💰12.4万円｜—｜⚠日程不明
+- 6463 TPR Co., Ltd.｜choruko_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値1,442｜💰14.4万円｜—｜⚠日程不明
+- 9627 Ain Holdings Inc.｜choruko_reversal｜➖横ばい｜🔴過熱｜PASS｜終値5,970｜💰59.7万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明
+  > 📌【業態】調剤薬局首位。大型店を全国展開。女性向けドラッグストアも。雑貨フランフラン買収。
+  > 📌【いま】終値5,970円・直近5日-0.17%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）— ⚠減速
+  > 📌【水準】🔴過熱（1.4/7）— PER14.01倍・PEG2.511・52週54.0% ／ 💰単元59.7万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
+- 9843 ニトリホールディングス｜sr_momentum/dm_momentum/sr_universe/dm_reversal/sr_reversal/choruko_reversal｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値3,302｜💰33.0万円｜—｜⚠日程不明
+- 2685 AND ST HD Co.Ltd.｜choruko_reversal｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値2,818｜💰28.2万円｜—｜⏰決算 12/28(残5営業日)
+- 2433 Hakuhodo Dy Holdings Incorporated｜choruko_reversal/granville_rebound｜⚠減速｜🔴過熱｜PASS｜終値1,253.5｜💰12.5万円｜指値1253.5（終値指値） SL1223｜✅即時可｜⚠日程不明 📐進捗 遅れ -16.2% ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】広告業界2位。傘下に博報堂、大広、読売広告社。M&Aで海外展開を加速。
+  > 📌【いま】終値1,253.5円・直近5日-3.98%（材料未確認）
+  > 📌【調子】⚠減速（1/13）— ⚠進捗遅れ
+  > 📌【水準】🔴過熱（1.4/7）— PER17.31倍・PEG8.493・52週51.9% ／ 💰単元12.5万円
+  > 📌【戦略】当日終値1253.5円の指値で反転を取りにいく。SL1223円（直近5日安値）
+- 3086 J.フロント リテイリング｜dm_reversal/granville_rebound/choruko_reversal｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値2,920.5｜💰29.2万円｜—｜⏰決算 12/25(残4営業日)
+- 6460 Sega Sammy Holdings Inc.｜choruko_reversal｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値3,211｜💰32.1万円｜—｜⚠日程不明 📐進捗 上振れ 12.6%
+- 9008 Keio Corporation｜choruko_reversal｜⚠減速｜⚪妥当｜FAIL_UWAHIGE｜終値719.8｜💰7.2万円｜—｜⚠日程不明
+- 4967 Kobayashi Pharmaceutical Co., Ltd.｜choruko_reversal/granville_rebound｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値6,007｜💰60.1万円｜—｜⚠日程不明 📐進捗 遅れ -19.3%
+- 7821 Maeda Kosen Co., Ltd.｜choruko_reversal｜⚠減速｜🟡やや割高｜FAIL_UWAHIGE｜終値1,910｜💰19.1万円｜—｜⚠日程不明 📐進捗 遅れ -18.2%
+- 4506 Sumitomo Pharma Co.Ltd.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値1,775｜💰17.8万円｜—｜⚠日程不明
+- 7381 CCI Group, Inc.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜PASS｜終値897｜💰9.0万円｜指値897（終値指値） SL841｜✅即時可｜⚠日程不明 📐進捗 遅れ -13.8%
+  > 📌【業態】石川県を地盤。北國銀行を中核に総合金融サービス。富山県も重点。
+  > 📌【いま】終値897円・直近5日+0.00%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上/経常欠損)（—/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（7.0/7）— PER10.38倍・PEG0.304・52週26.5% ／ 💰単元9.0万円
+  > 📌【戦略】当日終値897円の指値で反転を取りにいく。SL841円（直近5日安値）
+- 7389 Aichi Financial Group, Inc.｜choruko_reversal｜取得不可｜💎割安｜FAIL_INSEN｜終値1,347｜💰13.5万円｜—｜⚠日程不明 📐進捗 遅れ -14.5%
+- 5831 Shizuoka Financial Group, Inc.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜FAIL_UWAHIGE｜終値2,843｜💰28.4万円｜—｜⚠日程不明
+- 8304 Aozora Bank, Ltd.｜choruko_reversal｜取得不可｜💎割安｜PASS｜終値2,762.5｜💰27.6万円｜指値2762.5（終値指値） SL2588｜✅即時可｜⚠日程不明 📐進捗 上振れ 11.0%
+  > 📌【業態】旧日債銀。不動産融資、金融商品販売などが中心。GMOとネット銀行。
+  > 📌【いま】終値2,762.5円・直近5日+0.16%（材料未確認）
+  > 📌【調子】取得不可（—/13）— 🔼進捗先行
+  > 📌【水準】💎割安（6.0/7）— PER14.17倍・PEG0.392・52週29.3% ／ 💰単元27.6万円
+  > 📌【戦略】当日終値2762.5円の指値で反転を取りにいく。SL2588円（直近5日安値）
+- 8359 Hachijuni Nagano Bank, Ltd.｜choruko_reversal｜業績データ取得不可(売上/経常欠損)｜💎割安｜PASS｜終値2,085｜💰20.9万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明 📐進捗 上振れ 10.1%
+  > 📌【業態】長野地盤の地銀上位。県全域にシェア圧倒的。堅実経営。長野銀と合併。
+  > 📌【いま】終値2,085円・直近5日+0.99%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上/経常欠損)（—/13）— 🔼進捗先行
+  > 📌【水準】💎割安（6.0/7）— PER11.82倍・PEG0.257・52週34.2% ／ 💰単元20.9万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 8399 Bank of The Ryukyus, Limited｜choruko_reversal｜取得不可｜💎割安｜PASS｜終値2,275｜💰22.8万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明
+  > 📌【業態】沖縄地盤の地銀大手。地域密着型で預金、融資県内首位。信託業務も併営。
+  > 📌【いま】終値2,275円・直近5日+0.93%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】💎割安（6.0/7）— PER9.34倍・PEG0.663・52週29.3% ／ 💰単元22.8万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 8544 Keiyo Bank, Ltd.｜choruko_reversal｜取得不可｜💎割安｜PASS｜終値1,902｜💰19.0万円｜指値1902（終値指値） SL1809｜✅即時可｜⚠日程不明 📐進捗 遅れ -16.0%
+  > 📌【業態】千葉地盤の第2地銀。住宅ローン等の個人取引に強み。りそな銀と提携。
+  > 📌【いま】終値1,902円・直近5日-1.25%（材料未確認）
+  > 📌【調子】取得不可（—/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（6.0/7）— PER11.04倍・PEG0.337・52週21.7% ／ 💰単元19.0万円
+  > 📌【戦略】当日終値1902円の指値で反転を取りにいく。SL1809円（直近5日安値）
+- 7337 Hirogin Holdings, Inc.｜choruko_reversal｜取得不可｜🟢値頃｜PASS｜終値1,975.5｜💰19.8万円｜指値1975.5（終値指値） SL1859｜✅即時可｜⚠日程不明
+  > 📌【業態】広島銀中核の総合金融サービス。岡山、山口、愛媛も地盤。リテール強化、多角化。
+  > 📌【いま】終値1,975.5円・直近5日-0.23%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.6/7）— PER10.35倍・PEG0.314・52週44.8% ／ 💰単元19.8万円
+  > 📌【戦略】当日終値1975.5円の指値で反転を取りにいく。SL1859円（直近5日安値）
+- 8358 Suruga Bank Ltd.｜choruko_reversal｜取得不可｜🟢値頃｜PASS｜終値2,332｜💰23.3万円｜指値2332（終値指値） SL2142｜✅即時可｜⚠日程不明 📐進捗 上振れ 30.7%
+  > 📌【業態】静岡・神奈川が地盤。個人ローンが主力。シェアハウス関連融資債権は譲渡。
+  > 📌【いま】終値2,332円・直近5日-0.30%（材料未確認）
+  > 📌【調子】取得不可（—/13）— 🔼進捗先行
+  > 📌【水準】🟢値頃（5.6/7）— PER8.79倍・PEG0.152・52週47.4% ／ 💰単元23.3万円
+  > 📌【戦略】当日終値2332円の指値で反転を取りにいく。SL2142円（直近5日安値）
+- 4324 Dentsu Group Inc.｜choruko_reversal｜取得不可｜🟢値頃｜FAIL_UWAHIGE｜終値3,439｜💰34.4万円｜—｜⚠日程不明
+- 8600 TOMONY Holdings, Inc.｜choruko_reversal｜取得不可｜🟢値頃｜PASS｜終値851｜💰8.5万円｜指値851（終値指値） SL811｜✅即時可｜⚠日程不明
+  > 📌【業態】傘下に香川銀と徳島大正銀。大阪や東京等店舗広域化。中小企業に注力。
+  > 📌【いま】終値851円・直近5日+0.71%・🔁自己株式の取得状況及び取得終了に関するお知らせ
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER8.89倍・PEG0.821・52週19.5% ／ 💰単元8.5万円
+  > 📌【戦略】当日終値851円の指値で反転を取りにいく。SL811円（直近5日安値）
+- 9166 GENDA Inc.｜choruko_reversal｜取得不可｜🟢値頃｜PASS_DOJI｜終値451｜💰4.5万円｜⛔型不一致(十字線: トウバ)｜⚠日程不明
+  > 📌【業態】「GiGO」ブランドを主としたアミューズメント施設の運営。M&Aで成長。
+  > 📌【いま】終値451円・直近5日-22.38%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER—倍・PEG—・52週10.4% ／ 💰単元4.5万円
+  > 📌【戦略】発注対象外（⛔型不一致(十字線: トウバ)）
+- 7173 Tokyo Kiraboshi Financial Group, Inc.｜choruko_reversal｜取得不可｜⚪妥当｜PASS｜終値1,196.5｜💰12.0万円｜指値1196.5（終値指値） SL1125｜✅即時可｜⚠日程不明
+  > 📌【業態】八千代銀、都民銀、新銀行東京が合併。個人、中小企業など地域金融に強み。
+  > 📌【いま】終値1,196.5円・直近5日-1.12%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER8.72倍・PEG—・52週15.0% ／ 💰単元12.0万円
+  > 📌【戦略】当日終値1196.5円の指値で反転を取りにいく。SL1125円（直近5日安値）
+- 319A Next Generation Technology Group, Inc.｜choruko_reversal｜取得不可｜🟡やや割高｜FAIL_UWAHIGE｜終値20,070｜💰200.7万円｜—｜⚠日程不明
+- 4755 Rakuten Group, Inc.｜choruko_reversal｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜PASS｜終値606｜💰6.1万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明
+  > 📌【業態】ネット通販大手。金融、旅行、電子書籍、携帯電話、通信インフラなど幅広く展開。
+  > 📌【いま】終値606円・直近5日+5.46%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上予想非開示)（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週19.0% ／ 💰単元6.1万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
+- 8616 Tokai Tokyo Financial Holdings, Inc.｜choruko_reversal｜業績データ取得不可｜⏸判定不能｜FAIL_UWAHIGE｜終値680｜💰6.8万円｜—｜⚠日程不明
+- 8698 Monex Group, Inc.｜choruko_reversal｜業績データ取得不可(経常益予想非開示)｜⏸判定不能｜PASS｜終値548｜💰5.5万円｜指値548（終値指値） SL512｜✅即時可｜⚠日程不明
+  > 📌【業態】ネット証券。米など海外でも。国内証券はNTTドコモ傘下に。子会社にコインチェック。
+  > 📌【いま】終値548円・直近5日+3.98%（材料未確認）
+  > 📌【調子】業績データ取得不可(経常益予想非開示)（—/13）— ⚠減速
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週13.3% ／ 💰単元5.5万円
+  > 📌【戦略】当日終値548円の指値で反転を取りにいく。SL512円（直近5日安値）
+- 3131 Shinden Hightex Corp.｜granville_rebound/ai_reversal/stf_kakuhen/granville_oshime/ai_momentum｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値7,670｜💰76.7万円｜—｜⚠日程不明 📐進捗 上振れ 32.9%
+- 9308 乾汽船｜stf_kakuhen/granville_oshime/changepoint🔔/changepoint｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値2,163｜💰21.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 446A Northsand, Inc.｜granville_oshime/stf_kakuhen｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値3,300｜💰33.0万円｜—｜⚠日程不明
+- 460A Ｇ－ＢＲＡＮＵ｜stf_kakuhen｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値1,361｜💰13.6万円｜—｜⚠日程不明
+- 3994 マネーフォワード｜stf_kakuhen/changepoint🔔🔔/changepoint🔔/changepoint/sr_reversal/sr_universe/granville_rebound｜🔥絶好調｜🟡やや割高｜PASS｜終値6,166｜💰61.7万円｜逆指値6200（上限6262） SL5827.1・乖離+0.6%｜⏸位置不適(25MA下 -4.1%)｜📋カルテ窓 01/14(残15営業日) ⚠1単元でリスク枠超過（37,290円） ⚠市場に劣後 RS20 -8.8pt
+  > 📌【業態】クラウド会計中心の法人向けバックオフィスSaaS事業が柱。個人向け家計簿アプリも。
+  > 📌【いま】終値6,166円・直近5日+5.69%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）— 赤字企業(経常赤字)
+  > 📌【水準】🟡やや割高（2.8/7）— PER—倍・PEG—・52週64.6% ／ 💰単元61.7万円
+  > 📌【戦略】当日高値超えの逆指値6200円で順張り参戦を検討。上限6262円・SL5827.1円目安／⚠1単元リスク37,290円（枠超過）
+- 5218 オハラ｜stf_kakuhen｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,120｜💰21.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 7747 アサヒインテック｜stf_kakuhen｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,080｜💰40.8万円｜—｜⚠日程不明 📐進捗 遅れ -35.4%
+- 9434 ソフトバンク｜ai_reversal/stf_kakuhen/sr_universe/granville_tenkan/ai_momentum/sr_momentum/dm_momentum｜取得不可｜⚪妥当｜PASS｜終値249.2｜💰2.5万円｜逆指値249.3（上限251.8） SL234.2・乖離+0.0%｜✅即時可｜⚠日程不明 🤖AI特需 🏢大型・指数寄与/投資通信 🧭SR ②ソフト・情報通信 🏠内需 🚃鉄道・通信・公益
+  > 📌【業態】ソフトバンクグループの中核。携帯・固定通信ネットワーク基盤にICTソリューションを提供。
+  > 📌【いま】終値249.2円・直近5日+1.88%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER19.94倍・PEG—・52週92.6% ／ 💰単元2.5万円
+  > 📌【戦略】当日高値超えの逆指値249.3円で順張り参戦を検討。上限251.8円・SL234.2円目安
+## 🔭スキャン由来銘柄（AI特需・SR・内需・アンソロ）
+- 波: 📡エネマネ・計量・❄️冷却・空調・🌐光通信・🔬基板・素材・🏢大型・指数寄与（①-S3 ai_scan 2026-12-21）
+- 1961 三機工業｜ai_momentum｜🔥絶好調｜💎割安｜PASS｜終値2,821｜💰28.2万円｜逆指値2823（上限2851.2） SL2652.7・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 39.8%
+  > 📌【業態】三井系。設備工事大手。プラントなど総合エンジニアリング。搬送、環境関連に強み。
+  > 📌【いま】終値2,821円・直近5日+8.50%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— 🔼進捗先行
+  > 📌【水準】💎割安（6.0/7）— PER13.28倍・PEG0.504・52週67.1% ／ 💰単元28.2万円
+  > 📌【戦略】当日高値超えの逆指値2823円で順張り参戦を検討。上限2851.2円・SL2652.7円目安
+- 1969 Takasago Thermal Engineering Co., Ltd.｜granville_tenkan/ai_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値4,919｜💰49.2万円｜—｜⚠日程不明 📐進捗 遅れ -20.4% 🤖AI特需 ❄️冷却・空調/下流
+- 4063 信越化学工業｜ai_momentum/ai_reversal/sr_universe｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値5,643｜💰56.4万円｜—｜⚠日程不明
+- 1980 ダイダン｜ai_momentum｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値3,930｜💰39.3万円｜—｜⚠日程不明 📐進捗 上振れ 52.8% 🤖AI特需 ❄️冷却・空調/下流
+- 4658 日本空調サービス｜ai_momentum｜⚡好調｜🔴過熱｜PASS｜終値1,714｜💰17.1万円｜逆指値1716（上限1733.2） SL1612.1・乖離+0.1%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 17.2% 🤖AI特需 ❄️冷却・空調/下流
+  > 📌【業態】独立系の建設設備メンテ大手。空調に強み。リニューアル中心に工事も。アジア進出。
+  > 📌【いま】終値1,714円・直近5日+3.07%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼進捗先行
+  > 📌【水準】🔴過熱（1.4/7）— PER15.28倍・PEG1.586・52週95.8% ／ 💰単元17.1万円
+  > 📌【戦略】当日高値超えの逆指値1716円で順張り参戦を検討。上限1733.2円・SL1612.1円目安
+- 6367 ダイキン工業｜ai_momentum/sr_universe/sr_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値23,405｜💰234.1万円｜—｜⚠日程不明
+- 1982 Hibiya Engineering,Ltd.｜granville_tenkan/ai_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値3,465｜💰34.6万円｜—｜⚠日程不明 📐進捗 上振れ 14.1% 🤖AI特需 ❄️冷却・空調/下流
+- 6701 NEC｜ai_momentum/an_momentum｜業績データ取得不可(経常益予想非開示)｜🟢値頃｜FAIL_UWAHIGE｜終値5,706｜💰57.1万円｜—｜⚠日程不明 🤖AI特需 🏢大型・指数寄与/電機SI 🧬アンソロ 🤝②提携・採用層
+- 9433 KDDI｜sr_universe/ai_momentum/sr_momentum/dm_momentum｜取得不可｜🟢値頃｜FAIL_UWAHIGE｜終値2,898｜💰29.0万円｜—｜⚠日程不明
+- 6861 キーエンス｜ai_momentum｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値15,605｜💰156.1万円｜—｜⚠日程不明
+- 9501 東京電力ホールディングス｜sr_universe/ai_momentum/dm_momentum/sr_momentum｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値474.4｜💰4.7万円｜—｜⚠日程不明
+- 4062 イビデン｜ai_reversal/sr_reversal/an_reversal/sr_universe｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値5,950｜💰59.5万円｜—｜⚠日程不明 📐進捗 遅れ -20.5%
+- 6857 アドバンテスト｜ai_reversal/sr_universe/sr_reversal/an_reversal｜🚀確変｜⚪妥当｜FAIL_INSEN｜終値29,975｜💰299.8万円｜—｜⚠日程不明
+- 8035 東京エレクトロン｜ai_reversal/sr_universe｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値8,545｜💰85.5万円｜—｜⚠日程不明
+- 7433 伯東｜ai_reversal｜🔥絶好調｜💎割安｜PASS｜終値1,569｜💰15.7万円｜⛔提案なし(指名鮮度切れ 18営業日)｜⚠日程不明
+  > 📌【業態】エレクトロニクス商社。半導体製造装置に強み。工業薬品製造も併営。海外開拓。
+  > 📌【いま】終値1,569円・直近5日+2.89%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）
+  > 📌【水準】💎割安（6.0/7）— PER13.85倍・PEG0.256・52週43.8% ／ 💰単元15.7万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 18営業日)）
+- 6613 QDレーザ｜ai_reversal｜🔥絶好調｜🔴過熱｜FAIL_UWAHIGE｜終値1,777｜💰17.8万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 11.8%
+- 6762 TDK｜ai_reversal/sr_reversal/sr_universe｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値2,614｜💰26.1万円｜—｜⚠日程不明
+- 6981 村田製作所｜ai_reversal/sr_reversal/sr_universe｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値5,608｜💰56.1万円｜—｜⚠日程不明
+- 7735 SCREENホールディングス｜ai_reversal/sr_universe｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値7,644｜💰76.4万円｜—｜⚠日程不明 📐進捗 遅れ -10.4%
+- 6758 ソニーグループ｜ai_reversal｜⚡好調｜⚪妥当｜PASS｜終値4,200｜💰42.0万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明 🤖AI特需 🏢大型・指数寄与/電機SI
+  > 📌【業態】AV機器世界大手。映画、ゲーム、音楽を展開。画像センサー等デバイス事業拡大。
+  > 📌【いま】終値4,200円・直近5日+0.53%（材料未確認）
+  > 📌【調子】⚡好調（7/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER18.40倍・PEG0.598・52週76.1% ／ 💰単元42.0万円
+  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
+- 9960 トーテック｜ai_reversal/granville_tenkan/granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値4,405｜💰44.0万円｜—｜⚠日程不明 📐進捗 上振れ 11.8% 🤖AI特需 ❄️冷却・空調/下流
+- 6988 日東電工｜ai_reversal｜⚡好調｜🟡やや割高｜PASS｜終値3,648｜💰36.5万円｜指値3643 SL3625.4・乖離-0.1%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明 🤖AI特需 🏢大型・指数寄与/素材部品
+  > 📌【業態】テープ、フィルムの総合材料メーカー。液晶・半導体、医療用など。ニッチ商品で高シェア。
+  > 📌【いま】終値3,648円・直近5日+0.86%（材料未確認）
+  > 📌【調子】⚡好調（5/13）
+  > 📌【水準】🟡やや割高（2.0/7）— PER16.90倍・PEG2.081・52週74.1% ／ 💰単元36.5万円
+  > 📌【戦略】3643円までの押し目を指値で待つ。SL3625.4円（25日線基準）
+- 6501 日立製作所｜ai_reversal/sr_universe/granville_tenkan｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値5,899｜💰59.0万円｜—｜⚠日程不明
+- 2802 味の素｜ai_reversal/sr_reversal/dm_reversal/sr_universe｜➖横ばい｜⚪妥当｜PASS｜終値4,337｜💰43.4万円｜指値4337（終値指値） SL4031｜✅即時可｜⚠日程不明 ⚠1単元でリスク枠超過（30,600円） ℹ相対強い RS20 7.1pt
+  > 📌【業態】総合食品会社で調味料首位。冷凍食、医薬品、飼料や電子材など多角展開。
+  > 📌【いま】終値4,337円・直近5日+2.97%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER30.52倍・PEG—・52週34.8% ／ 💰単元43.4万円
+  > 📌【戦略】当日終値4337円の指値で反転を取りにいく。SL4031円（直近5日安値）／⚠1単元リスク30,600円（枠超過）
+- 9432 NTT｜ai_reversal/sr_universe｜➖横ばい｜🔴過熱｜PASS｜終値179｜💰1.8万円｜指値179（終値指値） SL172.1｜✅即時可｜⚠日程不明 📐進捗 遅れ -10.3%
+  > 📌【業態】国内通信事業最大手。持ち株会社制で地域電話独占。携帯、光回線高シェア。
+  > 📌【いま】終値179円・直近5日+1.36%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）— ⚠進捗遅れ
+  > 📌【水準】🔴過熱（1.0/7）— PER14.55倍・PEG—・52週94.1% ／ 💰単元1.8万円
+  > 📌【戦略】当日終値179円の指値で反転を取りにいく。SL172.1円（直近5日安値）
+- 6146 ディスコ｜ai_reversal/sr_universe｜取得不可｜⏸判定不能｜PASS｜終値47,590｜💰475.9万円｜指値47590（終値指値） SL42500｜✅即時可｜⚠日程不明 ⚠1単元でリスク枠超過（509,000円） ℹ相対強い RS20 8.6pt
+  > 📌【業態】半導体、電子部品の研削・切断・研磨装置で世界トップ。砥石等の消耗品も。
+  > 📌【いま】終値47,590円・直近5日+7.21%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週19.1% ／ 💰単元475.9万円
+  > 📌【戦略】当日終値47590円の指値で反転を取りにいく。SL42500円（直近5日安値）／⚠1単元リスク509,000円（枠超過）
+- 6723 ルネサスエレクトロニクス｜ai_reversal/sr_universe｜取得不可｜⏸判定不能｜PASS｜終値2,558.5｜💰25.6万円｜指値2558.5（終値指値） SL2409｜✅即時可｜⚠日程不明
+  > 📌【業態】半導体大手。ルネサスとNECエレが統合。車載マイコン世界トップ級。FA、インフラ向けも。
+  > 📌【いま】終値2,558.5円・直近5日-8.13%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週14.9% ／ 💰単元25.6万円
+  > 📌【戦略】当日終値2558.5円の指値で反転を取りにいく。SL2409円（直近5日安値）
+- 9984 ソフトバンクグループ｜ai_reversal/sr_universe｜業績データ取得不可(経常益予想非開示)｜⏸判定不能｜FAIL_UWAHIGE｜終値4,520｜💰45.2万円｜—｜⚠日程不明
+- 3407 旭化成｜sr_universe/sr_momentum｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,611｜💰16.1万円｜—｜⚠日程不明 📐進捗 上振れ 15.2%
+- 4307 野村総合研究所｜sr_universe/an_momentum/sr_momentum｜🔥絶好調｜⚪妥当｜PASS｜終値7,430｜💰74.3万円｜逆指値7478（上限7552.8） SL7028.4・乖離+0.6%｜✅即時可｜⚠日程不明 📐進捗 遅れ -31.2% ⚠1単元でリスク枠超過（44,960円）
+  > 📌【業態】システム構築大手。コンサル・開発・運営と一貫。金融、流通に強み。野村証券系。
+  > 📌【いま】終値7,430円・直近5日+5.14%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— ⚠進捗遅れ
+  > 📌【水準】⚪妥当（3.0/7）— PER33.54倍・PEG0.160・52週94.5% ／ 💰単元74.3万円
+  > 📌【戦略】当日高値超えの逆指値7478円で順張り参戦を検討。上限7552.8円・SL7028.4円目安／⚠1単元リスク44,960円（枠超過）
+- 7013 IHI｜sr_universe/sr_momentum｜⚡好調｜🟢値頃｜PASS｜終値2,684.5｜💰26.8万円｜逆指値2697（上限2724） SL2534.7・乖離+0.5%｜⏸位置不適(52週 22.0%)｜⚠日程不明 📐進捗 上振れ 10.8% 🧭SR ⑧テーマ（空運・高配当・REIT・防衛）
+  > 📌【業態】総合重機大手。航空エンジン首位。ボイラー、車用ターボに強み。造船はJMUへ統合。
+  > 📌【いま】終値2,684.5円・直近5日+3.25%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 🔼進捗先行
+  > 📌【水準】🟢値頃（5.0/7）— PER15.39倍・PEG0.383・52週22.0% ／ 💰単元26.8万円
+  > 📌【戦略】当日高値超えの逆指値2697円で順張り参戦を検討。上限2724円・SL2534.7円目安
+- 4502 武田薬品工業｜sr_universe/sr_momentum｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値6,861｜💰68.6万円｜—｜⚠日程不明
+- 7832 バンダイナムコホールディングス｜sr_momentum/sr_universe/sr_reversal｜⚡好調｜🔴過熱｜PASS｜終値7,275｜💰72.8万円｜逆指値7276（上限7348.8） SL6838.5・乖離+0.0%｜✅即時可｜⚠日程不明 ⚠1単元でリスク枠超過（43,750円）
+  > 📌【業態】総合娯楽企業。玩具で首位級。人気キャラクターやゲーム、映像、娯楽施設など。
+  > 📌【いま】終値7,275円・直近5日+1.08%（材料未確認）
+  > 📌【調子】⚡好調（7/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER28.81倍・PEG1.659・52週93.0% ／ 💰単元72.8万円
+  > 📌【戦略】当日高値超えの逆指値7276円で順張り参戦を検討。上限7348.8円・SL6838.5円目安／⚠1単元リスク43,750円（枠超過）
+- 4452 花王｜sr_universe/dm_momentum/sr_momentum/dm_reversal/sr_reversal｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,092｜💰40.9万円｜—｜⚠日程不明 📐進捗 上振れ 10.7% 🏠内需 🥫食品・日用品 🧭SR ④内需ディフェンシブ
+- 4684 オービック｜sr_universe/sr_momentum｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値6,898｜💰69.0万円｜—｜⚠日程不明
+- 1801 大成建設｜sr_universe/sr_momentum｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値12,275｜💰122.8万円｜—｜⚠日程不明 📐進捗 上振れ 22.2%
+- 4568 第一三共｜granville_tenkan/sr_universe/sr_momentum｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値2,931.5｜💰29.3万円｜—｜⚠日程不明 📐進捗 遅れ -18.0% 🧭SR ④内需ディフェンシブ
+- 9020 東日本旅客鉄道｜sr_universe/dm_reversal/sr_reversal/dm_momentum/sr_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値3,997｜💰40.0万円｜—｜⚠日程不明 🏠内需 🚃鉄道・通信・公益 🧭SR ④内需ディフェンシブ
+- 8802 三菱地所｜sr_universe/dm_momentum/sr_momentum｜✅順調｜⚪妥当｜FAIL_INSEN｜終値4,130｜💰41.3万円｜—｜⚠日程不明 📐進捗 上振れ 69.2%
+- 9983 ファーストリテイリング｜sr_universe/dm_momentum/sr_momentum/sr_reversal/dm_reversal｜✅順調｜🔴過熱｜PASS｜終値77,580｜💰775.8万円｜逆指値77780（上限78557.8） SL73103.8・乖離+0.3%｜⏸位置不適(25MA下 -4.1%)｜📋カルテ窓 01/14(残15営業日) ⚠1単元でリスク枠超過（467,620円） ⚠市場に劣後 RS20 -12.1pt
+  > 📌【業態】SPA大手で世界3位。「ユニクロ」を世界展開。アジア成長。「ジーユー」「セオリー」なども。
+  > 📌【いま】終値77,580円・直近5日+0.04%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER42.51倍・PEG4.402・52週65.9% ／ 💰単元775.8万円
+  > 📌【戦略】当日高値超えの逆指値77780円で順張り参戦を検討。上限78557.8円・SL73103.8円目安／⚠1単元リスク467,620円（枠超過）
+- 9202 ANAホールディングス｜sr_universe/sr_reversal/sr_momentum｜🔻悪化｜🔴過熱｜PASS｜終値3,518｜💰35.2万円｜逆指値3519（上限3554.2） SL3306.9・乖離+0.0%｜✅即時可｜⚠日程不明 📐進捗 上振れ 26.0% ⚠業績基調が下向き（🔻悪化）
+  > 📌【業態】国内線、国際線で首位。アジア近距離路線に強み。傘下にピーチ、ウイングス。
+  > 📌【いま】終値3,518円・直近5日+1.06%（材料未確認）
+  > 📌【調子】🔻悪化（3/13）— 🔼進捗先行
+  > 📌【水準】🔴過熱（0.0/7）— PER15.20倍・PEG—・52週93.7% ／ 💰単元35.2万円
+  > 📌【戦略】当日高値超えの逆指値3519円で順張り参戦を検討。上限3554.2円・SL3306.9円目安
+- 9201 日本航空｜sr_universe/sr_momentum｜🔻悪化｜⚪妥当｜PASS｜終値3,704｜💰37.0万円｜逆指値3706（上限3743.1） SL3482.7・乖離+0.1%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（🔻悪化）
+  > 📌【業態】国際線、国内線2位。傘下にLCCジップエア、豪・中国系格安航空。マイレージ事業も。
+  > 📌【いま】終値3,704円・直近5日+0.68%（材料未確認）
+  > 📌【調子】🔻悪化（2/13）— 🔼加速
+  > 📌【水準】⚪妥当（3.0/7）— PER14.48倍・PEG—・52週94.9% ／ 💰単元37.0万円
+  > 📌【戦略】当日高値超えの逆指値3706円で順張り参戦を検討。上限3743.1円・SL3482.7円目安
+- 1812 鹿島建設｜sr_universe/sr_momentum｜⚠減速｜🟡やや割高｜FAIL_UWAHIGE｜終値4,987｜💰49.9万円｜—｜⚠日程不明 📐進捗 上振れ 25.0%
+- 8952 ジャパンリアルエステイト投資法人｜sr_universe/sr_momentum｜⚠減速｜🟡やや割高｜PASS｜終値111,500｜💰11.2万円｜逆指値111700（上限112817） SL104904・乖離+0.2%｜⏸位置不適(52週 29.6%)｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】三菱地所系不動産投資法人。都心の大型オフィス中心に運用。
+  > 📌【いま】終値111,500円・直近5日+1.83%（材料未確認）
+  > 📌【調子】⚠減速（1/13）
+  > 📌【水準】🟡やや割高（2.8/7）— PER44.28倍・PEG—・52週29.6% ／ 💰単元11.2万円
+  > 📌【戦略】当日高値超えの逆指値111700円で順張り参戦を検討。上限112817円・SL104904円目安
+- 4716 日本オラクル｜sr_reversal/sr_universe/sr_momentum｜取得不可｜⏸判定不能｜FAIL_UWAHIGE｜終値11,150｜💰111.5万円｜—｜🚨決算直前 12/22(残1営業日) 🧭SR ②ソフト・情報通信
+- 8309 三井住友トラストグループ｜sr_universe/sr_momentum｜取得不可｜⏸判定不能｜FAIL_UWAHIGE｜終値1,624.5｜💰16.2万円｜—｜⚠日程不明
+- 8766 東京海上ホールディングス｜sr_reversal/sr_universe/sr_momentum｜取得不可｜⏸判定不能｜PASS｜終値571.3｜💰5.7万円｜逆指値573.4（上限579.1） SL538.9・乖離+0.4%｜⏸位置不適(25MA下 -1.95%)｜⚠日程不明 ⚠市場に劣後 RS20 -7.5pt
+  > 📌【業態】損保で首位級。東京海上日動を主体に生保、金融。海外保険事業を拡大。
+  > 📌【いま】終値571.3円・直近5日+2.86%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER19.24倍・PEG—・52週81.8% ／ 💰単元5.7万円
+  > 📌【戦略】当日高値超えの逆指値573.4円で順張り参戦を検討。上限579.1円・SL538.9円目安
+- 5401 日本製鉄｜sr_universe/granville_tenkan/sr_reversal｜🔥絶好調｜🟢値頃｜PASS｜終値684.2｜💰6.8万円｜指値684.2（終値指値） SL664｜✅即時可｜⚠日程不明
+  > 📌【業態】粗鋼生産世界大手・国内首位。技術・高級鋼板に強み。25年USスチール買収。
+  > 📌【いま】終値684.2円・直近5日+0.56%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER8.13倍・PEG—・52週81.8% ／ 💰単元6.8万円
+  > 📌【戦略】当日終値684.2円の指値で反転を取りにいく。SL664円（直近5日安値）
+- 6963 ローム｜sr_reversal/sr_universe｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値3,201｜💰32.0万円｜—｜⚠日程不明 📐進捗 遅れ -54.3%
+- 7267 本田技研工業｜sr_universe/sr_reversal｜🔥絶好調｜⚪妥当｜PASS｜終値1,848｜💰18.5万円｜指値1848（終値指値） SL1765｜✅即時可｜⚠日程不明
+  > 📌【業態】2輪で世界首位、4輪も世界上位。米で高収益。小型ジェット拡大。脱エンジンへ舵。
+  > 📌【いま】終値1,848円・直近5日-0.35%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— 赤字→黒字転換
+  > 📌【水準】⚪妥当（4.0/7）— PER14.39倍・PEG0.049・52週86.1% ／ 💰単元18.5万円
+  > 📌【戦略】当日終値1848円の指値で反転を取りにいく。SL1765円（直近5日安値）
+- 4005 住友化学｜granville_tenkan/sr_reversal/sr_universe｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値472.5｜💰4.7万円｜—｜⚠日程不明
+- 5367 Nikkato Corporation｜granville_rebound/sr_reversal/sr_universe｜⚡好調｜🟢値頃｜PASS｜終値1,096｜💰11.0万円｜指値1096（終値指値） SL992｜✅即時可｜⚠日程不明 📐進捗 上振れ 52.0% ℹ相対強い RS20 17.7pt
+  > 📌【業態】工業用セラミックス中堅。耐摩耗・耐熱など高付加価値品に強み。エンジニアリングも。
+  > 📌【いま】終値1,096円・直近5日+9.49%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 🔼進捗先行
+  > 📌【水準】🟢値頃（5.0/7）— PER14.57倍・PEG1.160・52週33.2% ／ 💰単元11.0万円
+  > 📌【戦略】当日終値1096円の指値で反転を取りにいく。SL992円（直近5日安値）
+- 4661 オリエンタルランド｜sr_universe/dm_reversal/sr_reversal｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値3,501｜💰35.0万円｜—｜⚠日程不明 📐進捗 上振れ 18.5%
+- 7203 トヨタ自動車｜sr_universe/sr_reversal｜✅順調｜🟡やや割高｜PASS｜終値3,440｜💰34.4万円｜指値3440（終値指値） SL3250｜✅即時可｜⚠日程不明 📐進捗 上振れ 31.8%
+  > 📌【業態】世界首位級の自動車メーカー。国内も高シェア。環境技術で優位。提携を加速。
+  > 📌【いま】終値3,440円・直近5日-0.29%（材料未確認）
+  > 📌【調子】✅順調（4/13）— 🔼進捗先行
+  > 📌【水準】🟡やや割高（2.0/7）— PER11.30倍・PEG—・52週57.4% ／ 💰単元34.4万円
+  > 📌【戦略】当日終値3440円の指値で反転を取りにいく。SL3250円（直近5日安値）
+- 1605 INPEX｜sr_reversal/sr_universe｜⚠減速｜💎割安｜PASS｜終値3,324｜💰33.2万円｜指値3324（終値指値） SL3132｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（⚠減速） ⚠バリュートラップ疑い
+  > 📌【業態】資源開発最大手。原油・ガス開発生産。政府が黄金株保有。豪でLNG。
+  > 📌【いま】終値3,324円・直近5日+1.81%（材料未確認）
+  > 📌【調子】⚠減速（3/13）
+  > 📌【水準】💎割安（6.0/7）— PER6.80倍・PEG0.955・52週15.7% ／ 💰単元33.2万円
+  > 📌【戦略】当日終値3324円の指値で反転を取りにいく。SL3132円（直近5日安値）
+- 3382 セブン&アイ・ホールディングス｜sr_universe/dm_reversal/sr_reversal｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値2,193｜💰21.9万円｜—｜📋カルテ窓 01/07(残11営業日) 📐進捗 上振れ 21.4% 🏠内需 🏬総合小売・百貨店 🧭SR ④内需ディフェンシブ
+- 8795 T&Dホールディングス｜sr_universe/granville_tenkan/sr_reversal｜⚠減速｜🔴過熱｜PASS｜終値4,690｜💰46.9万円｜指値4690（終値指値） SL4328｜✅即時可｜⚠日程不明 📐進捗 上振れ 23.8% ⚠業績基調が下向き（⚠減速） ⚠1単元でリスク枠超過（36,200円）
+  > 📌【業態】中核に個人向け太陽・中小企業向け大同生命。T&Dフィナンシャル生命譲渡へ。
+  > 📌【いま】終値4,690円・直近5日+2.11%（材料未確認）
+  > 📌【調子】⚠減速（3/13）— 🔼進捗先行
+  > 📌【水準】🔴過熱（1.0/7）— PER16.45倍・PEG—・52週69.7% ／ 💰単元46.9万円
+  > 📌【戦略】当日終値4690円の指値で反転を取りにいく。SL4328円（直近5日安値）／⚠1単元リスク36,200円（枠超過）
+- 2914 日本たばこ産業｜sr_reversal/dm_reversal/sr_universe｜取得不可｜🟢値頃｜PASS｜終値6,001｜💰60.0万円｜指値6001（終値指値） SL5815｜✅即時可｜⚠日程不明 ℹ相対強い RS20 7.5pt
+  > 📌【業態】たばこ製造を独占。M&Aで海外たばこ。加熱式も注力。医薬・食品なども。
+  > 📌【いま】終値6,001円・直近5日-2.85%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.6/7）— PER—倍・PEG—・52週31.2% ／ 💰単元60.0万円
+  > 📌【戦略】当日終値6001円の指値で反転を取りにいく。SL5815円（直近5日安値）
+- 4478 freee K.K.｜changepoint/changepoint🔔/changepoint🔔🔔/sr_reversal/sr_universe/granville_rebound｜取得不可｜⚪妥当｜PASS｜終値2,966｜💰29.7万円｜指値2966（終値指値） SL2695｜✅即時可｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
+  > 📌【業態】スモールビジネス向けクラウドERPサービスの提供。会計や会社設立、開業支援など。
+  > 📌【いま】終値2,966円・直近5日+9.29%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER—倍・PEG—・52週37.1% ／ 💰単元29.7万円
+  > 📌【戦略】当日終値2966円の指値で反転を取りにいく。SL2695円（直近5日安値）
+- 4689 LINEヤフー｜sr_universe/sr_reversal｜取得不可｜⚪妥当｜PASS｜終値534.9｜💰5.3万円｜指値534.9（終値指値） SL502.8｜✅即時可｜⚠日程不明
+  > 📌【業態】ソフトバンク系ネットサービス。EC、広告が主体。傘下にヤフー、LINE、PayPay、ZOZOなど。
+  > 📌【いま】終値534.9円・直近5日+3.30%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER—倍・PEG—・52週82.5% ／ 💰単元5.3万円
+  > 📌【戦略】当日終値534.9円の指値で反転を取りにいく。SL502.8円（直近5日安値）
+- 8058 三菱商事｜sr_universe/sr_reversal｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_UWAHIGE｜終値5,097｜💰51.0万円｜—｜⚠日程不明 🧭SR ⑥外需シクリカル
+- 3391 Tsuruha Holdings Inc.｜granville_tenkan/dm_reversal/dm_momentum｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,373.5｜💰23.7万円｜—｜📋カルテ窓 01/08(残12営業日)
+- 4680 ラウンドワン｜dm_momentum｜🔥絶好調｜🟡やや割高｜FAIL_INSEN｜終値1,508.5｜💰15.1万円｜—｜⚠日程不明
+- 3197 すかいらーくホールディングス｜dm_momentum｜⚡好調｜🔴過熱｜PASS｜終値3,747｜💰37.5万円｜逆指値3748（上限3785.5） SL3522.2・乖離+0.0%｜✅即時可｜⚠日程不明 ⚠市場に劣後 RS20 -5.2pt
+  > 📌【業態】ファミレス最大手。「ガスト」が主力。国内重視で強みの郊外から都市部に進出。
+  > 📌【いま】終値3,747円・直近5日+0.94%（材料未確認）
+  > 📌【調子】⚡好調（6/13）
+  > 📌【水準】🔴過熱（0.0/7）— PER41.59倍・PEG2.937・52週88.6% ／ 💰単元37.5万円
+  > 📌【戦略】当日高値超えの逆指値3748円で順張り参戦を検討。上限3785.5円・SL3522.2円目安
+- 9861 吉野家ホールディングス｜dm_momentum/granville_oshime/dm_reversal｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,903｜💰49.0万円｜—｜⚠日程不明 🏠内需 🍜外食
+- 8282 ケーズホールディングス｜dm_momentum｜⚡好調｜🟢値頃｜PASS｜終値1,742.5｜💰17.4万円｜⛔提案なし(指名鮮度切れ 14営業日)｜⚠日程不明 📐進捗 上振れ 60.4%
+  > 📌【業態】北関東地盤の家電量販大手。デンコードーなど買収で全国。現金値引きに特徴。
+  > 📌【いま】終値1,742.5円・直近5日-1.64%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼進捗先行
+  > 📌【水準】🟢値頃（5.0/7）— PER13.47倍・PEG1.410・52週27.3% ／ 💰単元17.4万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 14営業日)）
+- 8804 東京建物｜dm_momentum｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,406｜💰34.1万円｜—｜⚠日程不明
+- 3028 アルペン｜dm_momentum｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値2,632｜💰26.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 2809 キユーピー｜dm_momentum/dm_reversal｜⚡好調｜🔴過熱｜PASS｜終値4,703｜💰47.0万円｜逆指値4704（上限4751） SL4420.8・乖離+0.0%｜⏸位置不適(25MA下 -3.03%)｜📋カルテ窓 01/14(残15営業日) ⚠市場に劣後 RS20 -9.6pt
+  > 📌【業態】マヨネーズ・ドレッシング最大手。サラダ・惣菜も。医・介護食やファインケミカルにも展開。
+  > 📌【いま】終値4,703円・直近5日-3.57%（材料未確認）
+  > 📌【調子】⚡好調（5/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER24.90倍・PEG3.565・52週73.4% ／ 💰単元47.0万円
+  > 📌【戦略】当日高値超えの逆指値4704円で順張り参戦を検討。上限4751円・SL4420.8円目安
+- 3092 ZOZO｜dm_reversal/dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値1,152.5｜💰11.5万円｜—｜⚠日程不明
+- 8113 ユニ・チャーム｜dm_reversal/dm_momentum｜✅順調｜🔴過熱｜PASS_DOJI｜終値1,049｜💰10.5万円｜逆指値1056.5（上限1067.1） SL1041・乖離+0.7%｜⏳確認足待ち｜⚠日程不明 ⚠市場に劣後 RS20 -9.8pt
+  > 📌【業態】衛生用品大手。生理用品、紙おむつで首位。ペットケア用品も。アジアに強み。
+  > 📌【いま】終値1,049円・直近5日-5.02%（材料未確認）
+  > 📌【調子】✅順調（4/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER25.77倍・PEG3.348・52週58.8% ／ 💰単元10.5万円
+  > 📌【戦略】当日高値超えの逆指値1056.5円で順張り参戦を検討。上限1067.1円・SL1041円目安
+- 3087 ドトール・日レスホールディングス｜dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値4,205｜💰42.0万円｜—｜📋カルテ窓 01/14(残15営業日) 📐進捗 上振れ 20.6%
+- 8252 Marui Group Co., Ltd.｜granville_tenkan/dm_momentum｜✅順調｜🟡やや割高｜PASS｜終値2,892｜💰28.9万円｜逆指値2892.5（上限2921.4） SL2718.5・乖離+0.0%｜✅即時可｜⚠日程不明 📐進捗 上振れ 11.9% ⚠市場に劣後 RS20 -5.9pt
+  > 📌【業態】首都圏の若者向け百貨店をテナント店に転換。自社カードの割賦販売に強み。
+  > 📌【いま】終値2,892円・直近5日+0.98%（材料未確認）
+  > 📌【調子】✅順調（3/13）— 🔼加速
+  > 📌【水準】🟡やや割高（2.0/7）— PER17.06倍・PEG5.390・52週38.2% ／ 💰単元28.9万円
+  > 📌【戦略】当日高値超えの逆指値2892.5円で順張り参戦を検討。上限2921.4円・SL2718.5円目安
+- 2801 キッコーマン｜dm_momentum/dm_reversal｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値1,774.5｜💰17.7万円｜—｜⚠日程不明 📐進捗 上振れ 14.0%
+- 2229 カルビー｜dm_momentum/dm_reversal｜✅順調｜🔴過熱｜PASS｜終値3,395｜💰34.0万円｜逆指値3396（上限3430） SL3191.3・乖離+0.0%｜✅即時可｜⚠日程不明 🏠内需 🥫食品・日用品
+  > 📌【業態】スナック菓子首位。ポテトチップス主力、えびせん、シリアル製品も。海外でEコマース拡大。
+  > 📌【いま】終値3,395円・直近5日-1.37%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🔴過熱（0.0/7）— PER23.61倍・PEG—・52週87.5% ／ 💰単元34.0万円
+  > 📌【戦略】当日高値超えの逆指値3396円で順張り参戦を検討。上限3430円・SL3191.3円目安
+- 2269 明治ホールディングス｜dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値4,748｜💰47.5万円｜—｜⚠日程不明
+- 2587 サントリー食品インターナショナル｜dm_momentum/dm_reversal｜✅順調｜🔴過熱｜PASS｜終値5,174｜💰51.7万円｜逆指値5177（上限5228.8） SL4865.4・乖離+0.1%｜⏸位置不適(25MA下 -2.31%)｜⚠日程不明 🏠内需 🥫食品・日用品 ⚠1単元でリスク枠超過（31,160円） ⚠市場に劣後 RS20 -7.4pt
+  > 📌【業態】サントリーHDの中核。清涼飲料大手。缶コーヒーや茶飲料に強み。海外へ積極展開。
+  > 📌【いま】終値5,174円・直近5日-2.17%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🔴過熱（0.0/7）— PER19.38倍・PEG—・52週77.5% ／ 💰単元51.7万円
+  > 📌【戦略】当日高値超えの逆指値5177円で順張り参戦を検討。上限5228.8円・SL4865.4円目安／⚠1単元リスク31,160円（枠超過）
+- 2670 エービーシー・マート｜dm_momentum/dm_reversal｜✅順調｜🔴過熱｜PASS｜終値3,261｜💰32.6万円｜逆指値3272（上限3304.7） SL3074.7・乖離+0.3%｜⏸位置不適(25MA下 -0.52%)｜📋カルテ窓 01/06(残10営業日) 🏠内需 👕専門店・100均・家電・HC ⚠市場に劣後 RS20 -7.0pt
+  > 📌【業態】靴小売店「ABCマート」を全国展開。スポーツ、カジュアルが軸。海外出店を強化。
+  > 📌【いま】終値3,261円・直近5日-1.00%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🔴過熱（0.0/7）— PER16.93倍・PEG4.300・52週87.7% ／ 💰単元32.6万円
+  > 📌【戦略】当日高値超えの逆指値3272円で順張り参戦を検討。上限3304.7円・SL3074.7円目安
+- 2702 日本マクドナルドホールディングス｜dm_momentum｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値9,575｜💰95.8万円｜—｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
+- 9616 共立メンテナンス｜dm_momentum｜✅順調｜🔴過熱｜FAIL_INSEN｜終値4,291｜💰42.9万円｜—｜⚠日程不明
+- 9021 西日本旅客鉄道｜dm_reversal/dm_momentum｜➖横ばい｜🟡やや割高｜PASS｜終値3,247｜💰32.5万円｜逆指値3255（上限3287.6） SL3058.8・乖離+0.2%｜⏸位置不適(25MA下 -0.42%)｜⚠日程不明 ⚠市場に劣後 RS20 -8.1pt
+  > 📌【業態】北陸、近畿、中国に鉄道を展開。関西圏、山陽新幹線と北陸新幹線が主力。
+  > 📌【いま】終値3,247円・直近5日-1.28%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）— ⚠減速
+  > 📌【水準】🟡やや割高（2.0/7）— PER12.42倍・PEG—・52週73.9% ／ 💰単元32.5万円
+  > 📌【戦略】当日高値超えの逆指値3255円で順張り参戦を検討。上限3287.6円・SL3058.8円目安
+- 9531 東京ガス｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値6,981｜💰69.8万円｜—｜⚠日程不明
+- 9532 大阪ガス｜dm_momentum/dm_reversal｜➖横ばい｜🔴過熱｜FAIL_UWAHIGE｜終値5,980｜💰59.8万円｜—｜⚠日程不明 🏠内需 🚃鉄道・通信・公益
+- 2875 東洋水産｜dm_momentum｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値11,225｜💰112.2万円｜—｜⚠日程不明 📐進捗 上振れ 15.7%
+- 2810 ハウス食品グループ本社｜dm_momentum/dm_reversal｜➖横ばい｜🔴過熱｜PASS｜終値4,772｜💰47.7万円｜逆指値4773（上限4820.7） SL4485.7・乖離+0.0%｜⏸位置不適(25MA下 -1.22%)｜⚠日程不明 🏠内需 🥫食品・日用品 ⚠市場に劣後 RS20 -8.1pt
+  > 📌【業態】カレー、シチュー用ルウでトップ。飲料、健康食品も。乳酸菌事業を拡大。米国で豆腐。
+  > 📌【いま】終値4,772円・直近5日+3.74%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）— 🔼加速
+  > 📌【水準】🔴過熱（0.0/7）— PER24.36倍・PEG—・52週85.2% ／ 💰単元47.7万円
+  > 📌【戦略】当日高値超えの逆指値4773円で順張り参戦を検討。上限4820.7円・SL4485.7円目安
+- 4912 ライオン｜dm_momentum｜⚠減速｜⚪妥当｜PASS｜終値2,377｜💰23.8万円｜逆指値2379.5（上限2403.3） SL2236.3・乖離+0.1%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】家庭用品大手。歯磨きで国内首位級。薬品「バファリン」に強み。機能性食品も。
+  > 📌【いま】終値2,377円・直近5日-2.58%（材料未確認）
+  > 📌【調子】⚠減速（1/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER25.78倍・PEG—・52週91.4% ／ 💰単元23.8万円
+  > 📌【戦略】当日高値超えの逆指値2379.5円で順張り参戦を検討。上限2403.3円・SL2236.3円目安
+- 7649 Sugi Holdings Co.,Ltd.｜granville_tenkan/dm_momentum｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値1,387｜💰13.9万円｜—｜📋カルテ窓 01/07(残11営業日)
+- 9948 アークス｜dm_momentum/dm_reversal｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値3,440｜💰34.4万円｜—｜📋カルテ窓 01/07(残11営業日)
+- 8276 平和堂｜dm_momentum｜⚠減速｜🟡やや割高｜FAIL_INSEN｜終値2,516｜💰25.2万円｜—｜⏰決算 12/24(残3営業日) 📐進捗 遅れ -18.3%
+- 9042 Hankyu Hanshin Holdings, Inc.｜granville_tenkan/dm_momentum｜⚠減速｜🔴過熱｜PASS｜終値5,062｜💰50.6万円｜逆指値5063（上限5113.6） SL4758.3・乖離+0.0%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（⚠減速） ⚠1単元でリスク枠超過（30,470円）
+  > 📌【業態】阪急阪神グループの持株会社。鉄道主軸にホテル、エンタメ等多角。梅田再開発。
+  > 📌【いま】終値5,062円・直近5日-1.06%（材料未確認）
+  > 📌【調子】⚠減速（1/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER12.98倍・PEG—・52週91.0% ／ 💰単元50.6万円
+  > 📌【戦略】当日高値超えの逆指値5063円で順張り参戦を検討。上限5113.6円・SL4758.3円目安／⚠1単元リスク30,470円（枠超過）
+- 9602 東宝｜dm_momentum｜⚠減速｜🔴過熱｜PASS｜終値1,877.5｜💰18.8万円｜⛔提案なし(指名鮮度切れ 11営業日)｜📋カルテ窓 01/14(残15営業日) 📐進捗 遅れ -18.8% ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】阪急系の邦画配給最大手。テレビ放送・動画配信に強み。不動産賃貸高収益。
+  > 📌【いま】終値1,877.5円・直近5日-0.61%（材料未確認）
+  > 📌【調子】⚠減速（0/13）— ⚠減速
+  > 📌【水準】🔴過熱（0.0/7）— PER32.54倍・PEG—・52週91.0% ／ 💰単元18.8万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 7419 Nojima Co.,Ltd.｜granville_tenkan/dm_reversal｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値1,307｜💰13.1万円｜—｜⚠日程不明 📐進捗 上振れ 31.8%
+- 2730 Edion Corporation｜granville_tenkan/granville_oshime/dm_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値2,519｜💰25.2万円｜—｜⚠日程不明 📐進捗 上振れ 15.4%
+- 3397 トリドールホールディングス｜dm_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値5,129｜💰51.3万円｜—｜⚠日程不明 📐進捗 遅れ -38.3%
+- 7581 サイゼリヤ｜dm_reversal｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値8,070｜💰80.7万円｜—｜📋カルテ窓 01/13(残14営業日)
+- 2502 アサヒグループホールディングス｜dm_reversal｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,778.5｜💰17.8万円｜—｜⚠日程不明 🏠内需 🥫食品・日用品
+- 3003 ヒューリック｜dm_reversal｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値1,941.5｜💰19.4万円｜—｜⚠日程不明 🏠内需 🏠住宅・不動産
+- 9064 ヤマトホールディングス｜dm_reversal｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値2,269｜💰22.7万円｜—｜⚠日程不明
+- 2503 キリンホールディングス｜dm_reversal｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値3,023｜💰30.2万円｜—｜⚠日程不明 ⚡材料後出し
+- 4927 ポーラ・オルビスホールディングス｜dm_reversal/granville_oshime/granville_tenkan｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値1,405.5｜💰14.1万円｜—｜⚠日程不明 📐進捗 上振れ 24.9%
+- 3563 FOOD & LIFE COMPANIES｜dm_reversal｜✅順調｜⚪妥当｜FAIL_INSEN｜終値4,802｜💰48.0万円｜—｜⚠日程不明
+- 9887 松屋フーズホールディングス｜dm_reversal｜🔻悪化｜🟡やや割高｜FAIL_INSEN｜終値5,230｜💰52.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 3050 DCMホールディングス｜dm_reversal｜✅順調｜🔴過熱｜PASS｜終値1,577｜💰15.8万円｜指値1577（終値指値） SL1551｜✅即時可｜📋カルテ窓 01/08(残12営業日)
+  > 📌【業態】ホームセンター大手。ホーマック、カーマ、ダイキが経営統合。PB商品に強み。ケーヨーを傘下。
+  > 📌【いま】終値1,577円・直近5日-2.77%（材料未確認）
+  > 📌【調子】✅順調（3/13）
+  > 📌【水準】🔴過熱（1.4/7）— PER12.38倍・PEG14.914・52週50.6% ／ 💰単元15.8万円
+  > 📌【戦略】当日終値1577円の指値で反転を取りにいく。SL1551円（直近5日安値）
+- 9041 近鉄グループホールディングス｜dm_reversal｜✅順調｜🔴過熱｜FAIL_INSEN｜終値3,451｜💰34.5万円｜—｜⚠日程不明 📐進捗 上振れ 21.2%
+- 8218 コメリ｜dm_reversal/granville_oshime｜➖横ばい｜🟡やや割高｜PASS｜終値3,900｜💰39.0万円｜指値3900（終値指値） SL3865｜✅即時可｜⚠日程不明
+  > 📌【業態】ホームセンター大手。園芸・金物品が主体。小型店と大型店組み合わせ全国展開。
+  > 📌【いま】終値3,900円・直近5日-3.70%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）
+  > 📌【水準】🟡やや割高（2.0/7）— PER11.90倍・PEG5.513・52週70.3% ／ 💰単元39.0万円
+  > 📌【戦略】当日終値3900円の指値で反転を取りにいく。SL3865円（直近5日安値）
+- 9022 東海旅客鉄道｜dm_reversal｜➖横ばい｜🟡やや割高｜FAIL_UWAHIGE｜終値4,404｜💰44.0万円｜—｜⚠日程不明 📐進捗 上振れ 12.3% 🏠内需 🚃鉄道・通信・公益
+- 2002 日清製粉グループ本社｜dm_reversal｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値2,340｜💰23.4万円｜—｜⚠日程不明
+- 3088 マツキヨココカラ＆カンパニー｜dm_reversal｜➖横ばい｜🔴過熱｜PASS｜終値2,784.5｜💰27.8万円｜指値2784.5（終値指値） SL2738｜✅即時可｜⚠日程不明
+  > 📌【業態】都市型ドラッグストアの代表格。化粧品に強み。PB注力。ココカラファインと経営統合。
+  > 📌【いま】終値2,784.5円・直近5日-3.98%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）
+  > 📌【水準】🔴過熱（1.0/7）— PER18.49倍・PEG10.099・52週69.9% ／ 💰単元27.8万円
+  > 📌【戦略】当日終値2784.5円の指値で反転を取りにいく。SL2738円（直近5日安値）
+- 3048 Bic Camera Inc.｜granville_oshime/dm_reversal｜⚠減速｜🟡やや割高｜FAIL_INSEN｜終値1,733｜💰17.3万円｜—｜📋カルテ窓 01/13(残14営業日)
+- 9936 Ohsho Food Service Corp.｜granville_tenkan/dm_reversal｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値2,880｜💰28.8万円｜—｜⚠日程不明 📐進捗 遅れ -29.0%
+- 8194 ライフコーポレーション｜dm_reversal｜⚠減速｜🔴過熱｜PASS｜終値2,704｜💰27.0万円｜指値2704（終値指値） SL2637｜✅即時可｜📋カルテ窓 01/12(残13営業日) ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】食品スーパー大手。首都圏・近畿地方で積極的に展開。三菱商事の持分法。
+  > 📌【いま】終値2,704円・直近5日-2.66%（材料未確認）
+  > 📌【調子】⚠減速（0/13）
+  > 📌【水準】🔴過熱（1.4/7）— PER12.31倍・PEG3.576・52週74.5% ／ 💰単元27.0万円
+  > 📌【戦略】当日終値2704円の指値で反転を取りにいく。SL2637円（直近5日安値）
+- 4704 トレンドマイクロ｜an_momentum/an_reversal｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値8,069｜💰80.7万円｜—｜⚠日程不明 📐進捗 上振れ 12.0%
+## グランビル銘柄
+- 7995 Valqua Ltd.｜granville_tenkan｜🚀確変｜🟢値頃｜FAIL_INSEN｜終値6,480｜💰64.8万円｜—｜⚠日程不明
+- 6315 Towa Corporation｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値2,397｜💰24.0万円｜—｜⚠日程不明
+- 4027 Tayca Corporation｜granville_tenkan/granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,422｜💰24.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 63.0%
+- 4587 Peptidream Inc.｜granville_tenkan｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値948｜💰9.5万円｜—｜⚠日程不明 📐進捗 遅れ -40.6% ⚡材料後出し
+- 4406 New Japan Chemical Co., Ltd.｜granville_tenkan｜🔥絶好調｜💎割安｜PASS｜終値250｜💰2.5万円｜逆指値252（上限254.5） SL235.9・乖離+0.8%｜✅即時可｜⚠日程不明 📐進捗 上振れ 13.9%
+  > 📌【業態】オレオケミカル総合メーカー。機能性樹脂原料や医薬中間体等。アルコール、水素添加に強。
+  > 📌【いま】終値250円・直近5日+3.31%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）— 🔼加速
+  > 📌【水準】💎割安（6.0/7）— PER6.22倍・PEG0.017・52週55.9% ／ 💰単元2.5万円
+  > 📌【戦略】当日高値超えの逆指値252円で順張り参戦を検討。上限254.5円・SL235.9円目安
+- 5411 JFEホールディングス｜sr_universe/granville_tenkan｜🔥絶好調｜💎割安｜PASS｜終値1,835｜💰18.4万円｜逆指値1835.5（上限1853.9） SL1724.9・乖離+0.0%｜✅即時可｜⚠日程不明
+  > 📌【業態】川崎製鉄とNKKが統合。粗鋼生産国内シェア高。商社、エンジニアリング事業なども。
+  > 📌【いま】終値1,835円・直近5日-0.49%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）— 🔼加速
+  > 📌【水準】💎割安（6.0/7）— PER8.98倍・PEG0.101・52週36.4% ／ 💰単元18.4万円
+  > 📌【戦略】当日高値超えの逆指値1835.5円で順張り参戦を検討。上限1853.9円・SL1724.9円目安
+- 6013 Takuma Co., Ltd.｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値3,465｜💰34.6万円｜—｜⚠日程不明 📐進捗 上振れ 48.5%
+- 2678 ASKUL Corporation｜granville_tenkan｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値1,258｜💰12.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 6482 Yushin Company｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値735｜💰7.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 8012 Nagase & Co., Ltd.｜granville_tenkan｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,235｜💰12.3万円｜—｜⚠日程不明 📐進捗 上振れ 26.1%
+- 8697 Japan Exchange Group, Inc.｜changepoint🔔/changepoint/granville_tenkan｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,213｜💰22.1万円｜—｜⚠日程不明 📐進捗 上振れ 24.0%
+- 1945 Tokyo Energy & Systems Inc.｜granville_tenkan｜⚡好調｜💎割安｜PASS｜終値2,023｜💰20.2万円｜逆指値2031（上限2051.3） SL1908.2・乖離+0.4%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】発電所の関連設備エンジニアリング。東電関連が中心。再生可能エネ機器設備も。
+  > 📌【いま】終値2,023円・直近5日+3.64%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— ⚠進捗遅れ
+  > 📌【水準】💎割安（6.0/7）— PER12.90倍・PEG0.359・52週36.0% ／ 💰単元20.2万円
+  > 📌【戦略】当日高値超えの逆指値2031円で順張り参戦を検討。上限2051.3円・SL1908.2円目安
+- 4023 Kureha Corporation｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値4,235｜💰42.4万円｜—｜⚠日程不明
+- 141A TRIAL Holdings.Inc.｜granville_tenkan｜⚡好調｜🟢値頃｜PASS｜終値3,800｜💰38.0万円｜⛔提案なし(指名鮮度切れ 13営業日)｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明
+  > 📌【業態】九州地盤でディスカウント店を運営。店舗用デバイス開発・販売も。西友を買収。
+  > 📌【いま】終値3,800円・直近5日+2.29%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— ⚠減速
+  > 📌【水準】🟢値頃（5.0/7）— PER14.24倍・PEG0.342・52週55.4% ／ 💰単元38.0万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 13営業日)）
+- 7944 Roland Corporation｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値4,035｜💰40.4万円｜—｜⚠日程不明 📐進捗 上振れ 17.4%
+- 9075 Fukuyama Transporting Co., Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値6,600｜💰66.0万円｜—｜⚠日程不明 📐進捗 上振れ 10.4%
+- 8803 Heiwa Real Estate Co., Ltd.｜granville_tenkan｜⚡好調｜🟡やや割高｜PASS｜終値2,362｜💰23.6万円｜逆指値2365（上限2388.7） SL2222.2・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 24.6% ⚠市場に劣後 RS20 -6.0pt
+  > 📌【業態】各地の証券取引所賃貸が収益源。一般賃貸、マンション分譲なども。REIT強化。
+  > 📌【いま】終値2,362円・直近5日-1.79%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 🔼進捗先行
+  > 📌【水準】🟡やや割高（2.0/7）— PER13.57倍・PEG88.049・52週50.7% ／ 💰単元23.6万円
+  > 📌【戦略】当日高値超えの逆指値2365円で順張り参戦を検討。上限2388.7円・SL2222.2円目安
+- 1941 CHUDENKO CORPORATION｜granville_tenkan｜⚡好調｜🟢値頃｜FAIL_UWAHIGE｜終値5,390｜💰53.9万円｜—｜⚠日程不明
+- 2429 WORLD HOLDINGS CO.,LTD｜granville_tenkan/granville_oshime｜⚡好調｜⚪妥当｜PASS｜終値3,050｜💰30.5万円｜逆指値3060（上限3090.6） SL2871.7・乖離+0.3%｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】九州地盤に製造派遣・請負。自動車向け主力。マンション開発販売、携帯ショップも。
+  > 📌【いま】終値3,050円・直近5日+1.33%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— 🔼加速
+  > 📌【水準】⚪妥当（4.2/7）— PER7.48倍・PEG0.737・52週87.4% ／ 💰単元30.5万円
+  > 📌【戦略】当日高値超えの逆指値3060円で順張り参戦を検討。上限3090.6円・SL2871.7円目安
+- 6371 Tsubakimoto Chain Co.｜granville_tenkan｜⚡好調｜⚪妥当｜PASS｜終値2,655｜💰26.6万円｜逆指値2664（上限2690.6） SL2503.2・乖離+0.3%｜✅即時可｜⚠日程不明 📐進捗 上振れ 18.4%
+  > 📌【業態】自動車・産業用チェーン世界首位。搬送・保管システム装置も展開。モビリティに注力。
+  > 📌【いま】終値2,655円・直近5日+1.72%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.0/7）— PER12.16倍・PEG0.944・52週72.7% ／ 💰単元26.6万円
+  > 📌【戦略】当日高値超えの逆指値2664円で順張り参戦を検討。上限2690.6円・SL2503.2円目安
+- 6473 JTEKT Corporation｜granville_tenkan｜⚠減速｜⚪妥当｜PASS｜終値2,202.5｜💰22.0万円｜逆指値2203（上限2225） SL2070.3・乖離+0.0%｜✅即時可｜⚠日程不明 ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】ベアリング大手、光洋精工と豊田工機が合併。ステアリング、工作機械にも強み。
+  > 📌【いま】終値2,202.5円・直近5日+3.19%（材料未確認）
+  > 📌【調子】⚠減速（6/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER14.03倍・PEG0.090・52週91.4% ／ 💰単元22.0万円
+  > 📌【戦略】当日高値超えの逆指値2203円で順張り参戦を検討。上限2225円・SL2070.3円目安
+- 3569 Seiren Co.,Ltd.｜granville_tenkan/granville_oshime｜⚡好調｜⚪妥当｜PASS｜終値3,565｜💰35.6万円｜逆指値3575（上限3610.8） SL3355.8・乖離+0.3%｜✅即時可｜⚠日程不明
+  > 📌【業態】総合繊維会社。染色技術に強み。車用シート・エアバッグ材が主力。化粧品育成。
+  > 📌【いま】終値3,565円・直近5日+0.85%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— 🔼加速
+  > 📌【水準】⚪妥当（3.0/7）— PER11.81倍・PEG0.868・52週80.3% ／ 💰単元35.6万円
+  > 📌【戦略】当日高値超えの逆指値3575円で順張り参戦を検討。上限3610.8円・SL3355.8円目安
+- 3479 TKP Corporation｜granville_oshime/granville_tenkan｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値2,017｜💰20.2万円｜—｜📋カルテ窓 01/14(残15営業日)
+- 3486 Global Link Management Inc.｜granville_tenkan｜⚡好調｜💎割安｜PASS｜終値1,961｜💰19.6万円｜⛔提案なし(材料後出し)｜⚠日程不明 📐進捗 遅れ -18.2% ⚡材料後出し
+  > 📌【業態】東京23区の駅近に投資用マンション「アルテシモ」の企画・開発・販売。不動産ファンドも。(不動産業)
+  > 📌【いま】終値1,961円・直近5日-1.26%・📌販売用不動産の仕入に関するお知らせ－東京都墨田区
+  > 📌【調子】⚡好調（5/13）— ⚠減速
+  > 📌【水準】💎割安（7.0/7）— PER5.44倍・PEG0.291・52週37.5% ／ 💰単元19.6万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 2206 Ezaki Glico Co., Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値5,112｜💰51.1万円｜—｜⚠日程不明 📐進捗 遅れ -23.3%
+- 9882 Yellow Hat Ltd.｜granville_tenkan｜⚡好調｜⚪妥当｜PASS｜終値1,742｜💰17.4万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明 📐進捗 上振れ 14.7%
+  > 📌【業態】カー用品販売大手。直営店販売とFC向け卸売りが軸。バイク・自転車販売も。
+  > 📌【いま】終値1,742円・直近5日-1.86%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（3.0/7）— PER11.93倍・PEG2.419・52週63.1% ／ 💰単元17.4万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 4888 STELLA PHARMA CORPORATION｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値450｜💰4.5万円｜—｜⚠日程不明 📐進捗 遅れ -38.5%
+- 8103 Meiwa Corporation｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値965｜💰9.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 7716 Nakanishi Inc.｜granville_tenkan/granville_oshime｜⚡好調｜🟡やや割高｜PASS｜終値1,640｜💰16.4万円｜逆指値1644.5（上限1660.9） SL1545.4・乖離+0.3%｜✅即時可｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 📐進捗 上振れ 32.2%
+  > 📌【業態】高速回転機器メーカー。歯科用で世界トップクラス。産業用も。海外比率高い。
+  > 📌【いま】終値1,640円・直近5日+0.80%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— 🔼進捗先行
+  > 📌【水準】🟡やや割高（2.0/7）— PER19.81倍・PEG1.575・52週82.7% ／ 💰単元16.4万円
+  > 📌【戦略】当日高値超えの逆指値1644.5円で順張り参戦を検討。上限1660.9円・SL1545.4円目安
+- 9302 MITSUI-SOKO HOLDINGS Co., Ltd.｜granville_tenkan｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値3,232｜💰32.3万円｜—｜⚠日程不明
+- 9828 Genki Global Dining Concepts Corp｜granville_tenkan｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値3,195｜💰31.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8）
+- 1417 MIRAIT ONE Corporation｜granville_tenkan｜✅順調｜⚪妥当｜PASS｜終値3,606｜💰36.1万円｜逆指値3611（上限3647.1） SL3393.4・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 59.5%
+  > 📌【業態】通信工事大手。NTT向け大。西武建設、国際航業を買収。インフラ、デジタル化も。
+  > 📌【いま】終値3,606円・直近5日+1.21%（材料未確認）
+  > 📌【調子】✅順調（4/13）— 🔼加速
+  > 📌【水準】⚪妥当（4.0/7）— PER12.32倍・PEG1.292・52週45.0% ／ 💰単元36.1万円
+  > 📌【戦略】当日高値超えの逆指値3611円で順張り参戦を検討。上限3647.1円・SL3393.4円目安
+- 6284 日精エー・エス・ビー機械｜changepoint🔔/granville_tenkan｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値8,950｜💰89.5万円｜—｜⚠日程不明
+- 1820 Nishimatsu Construction Co., Ltd.｜granville_tenkan｜✅順調｜🟡やや割高｜PASS｜終値6,012｜💰60.1万円｜逆指値6016（上限6076.2） SL5654.1・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 66.1% ⚠1単元でリスク枠超過（36,190円）
+  > 📌【業態】総合建設会社。ダム・トンネルなど土木に強み。開発事業強化。伊藤忠の持分法。
+  > 📌【いま】終値6,012円・直近5日+2.65%（材料未確認）
+  > 📌【調子】✅順調（4/13）— 🔼進捗先行
+  > 📌【水準】🟡やや割高（2.0/7）— PER11.04倍・PEG4.908・52週52.1% ／ 💰単元60.1万円
+  > 📌【戦略】当日高値超えの逆指値6016円で順張り参戦を検討。上限6076.2円・SL5654.1円目安／⚠1単元リスク36,190円（枠超過）
+- 417A BLUE ZONES HOLDINGS CO. LTD.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_INSEN｜終値1,939.5｜💰19.4万円｜—｜⚠日程不明
+- 9890 Makiya Co., Ltd.｜granville_tenkan｜✅順調｜⏸判定不能（時価総額不整合）｜FAIL_INSEN｜終値1,428｜💰14.3万円｜—｜⚠日程不明
+- 7239 TACHI-S Co., Ltd.｜granville_tenkan｜✅順調｜🟢値頃｜FAIL_INSEN｜終値2,360｜💰23.6万円｜—｜⚠日程不明
+- 1925 Daiwa House Industry Co., Ltd.｜granville_tenkan/sr_universe｜🔻悪化｜⚪妥当｜PASS｜終値2,296.5｜💰23.0万円｜逆指値2299（上限2322） SL2160.6・乖離+0.1%｜⏸位置不適(25MA下 -1.09%／52週 29.7%)｜⚠日程不明 📐進捗 上振れ 33.0% ⚠業績基調が下向き（🔻悪化） ⚠市場に劣後 RS20 -7.1pt
+  > 📌【業態】住宅大手。戸建て、マンション、都市開発など。賃貸住宅・商業・物流施設を展開。
+  > 📌【いま】終値2,296.5円・直近5日-1.88%（材料未確認）
+  > 📌【調子】🔻悪化（3/13）— 🔼加速
+  > 📌【水準】⚪妥当（4.0/7）— PER9.92倍・PEG—・52週29.7% ／ 💰単元23.0万円
+  > 📌【戦略】当日高値超えの逆指値2299円で順張り参戦を検討。上限2322円・SL2160.6円目安
+- 1928 積水ハウス｜granville_tenkan/sr_universe｜✅順調｜⚪妥当｜PASS｜終値3,204｜💰32.0万円｜逆指値3211（上限3243.1） SL3017.4・乖離+0.2%｜⏸位置不適(25MA下 -5.44%／52週 8.5%)｜⚠日程不明 📐進捗 上振れ 10.8% ⚠市場に劣後 RS20 -13.1pt
+  > 📌【業態】プレハブ住宅大手。鉄骨主体、木造も注力。賃貸、マンションや都市開発に積極。
+  > 📌【いま】終値3,204円・直近5日-3.14%（材料未確認）
+  > 📌【調子】✅順調（3/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（3.0/7）— PER9.27倍・PEG—・52週8.5% ／ 💰単元32.0万円
+  > 📌【戦略】当日高値超えの逆指値3211円で順張り参戦を検討。上限3243.1円・SL3017.4円目安
+- 7988 Nifco Inc.｜granville_tenkan｜✅順調｜⚪妥当｜PASS｜終値2,569.5｜💰25.7万円｜逆指値2572（上限2597.7） SL2417.2・乖離+0.1%｜✅即時可｜⚠日程不明 📐進捗 上振れ 13.3%
+  > 📌【業態】工業用ファスナー大手。自動車・家電向け樹脂部品。傘下に高級ベッド「シモンズ」。
+  > 📌【いま】終値2,569.5円・直近5日-0.19%（材料未確認）
+  > 📌【調子】✅順調（3/13）— 🔼加速
+  > 📌【水準】⚪妥当（3.0/7）— PER12.94倍・PEG—・52週73.0% ／ 💰単元25.7万円
+  > 📌【戦略】当日高値超えの逆指値2572円で順張り参戦を検討。上限2597.7円・SL2417.2円目安
+- 9823 Mammy Mart Holdings Corporation｜granville_tenkan｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,014｜💰10.1万円｜—｜⚠日程不明
+- 3231 Nomura Real Estate Holdings, Inc.｜granville_tenkan｜✅順調｜🟡やや割高｜PASS｜終値896.8｜💰9.0万円｜逆指値896.9（上限905.9） SL843・乖離+0.0%｜⏸位置不適(52週 18.5%)｜⚠日程不明 📐進捗 遅れ -34.8% ⚠市場に劣後 RS20 -6.0pt
+  > 📌【業態】総合不動産大手。「プラウド」ブランドの分譲マンションと不動産投信に強み。
+  > 📌【いま】終値896.8円・直近5日-0.53%（材料未確認）
+  > 📌【調子】✅順調（3/13）— ⚠減速
+  > 📌【水準】🟡やや割高（2.8/7）— PER8.95倍・PEG5.094・52週18.5% ／ 💰単元9.0万円
+  > 📌【戦略】当日高値超えの逆指値896.9円で順張り参戦を検討。上限905.9円・SL843円目安
+- 5461 Chubu Steel Plate Co., Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_UWAHIGE｜終値2,001｜💰20.0万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -18.7%
+- 9003 Sotetsu Holdings, Inc.｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値2,518｜💰25.2万円｜—｜⚠日程不明 📐進捗 上振れ 18.6%
+- 1860 Toda Corporation｜granville_tenkan｜✅順調｜🟡やや割高｜FAIL_UWAHIGE｜終値1,515.5｜💰15.2万円｜—｜⚠日程不明 📐進捗 上振れ 64.9%
+- 9031 Nishi-Nippon Railroad Co., Ltd.｜granville_tenkan｜🔻悪化｜🟡やや割高｜FAIL_UWAHIGE｜終値3,023｜💰30.2万円｜—｜⚠日程不明 📐進捗 上振れ 38.4%
+- 4041 Nippon Soda Co., Ltd.｜granville_tenkan｜✅順調｜🔴過熱｜FAIL_INSEN｜終値3,985｜💰39.9万円｜—｜⚠日程不明 📐進捗 上振れ 18.8%
+- 7745 A&D HOLON Holdings Company. Limited｜granville_tenkan｜🔻悪化｜🔴過熱｜FAIL_UWAHIGE｜終値2,988｜💰29.9万円｜—｜⚠日程不明
+- 8273 Izumi Co., Ltd.｜granville_tenkan｜➖横ばい｜⚪妥当｜FAIL_INSEN｜終値970｜💰9.7万円｜—｜📋カルテ窓 01/12(残13営業日)
+- 8801 三井不動産｜granville_tenkan/sr_universe｜➖横ばい｜⚪妥当｜FAIL_UWAHIGE｜終値1,563.5｜💰15.6万円｜—｜⚠日程不明 📐進捗 遅れ -16.9%
+- 6328 Ebara Jitsugyo Co., Ltd.｜granville_tenkan｜⚠減速｜⚪妥当｜FAIL_UWAHIGE｜終値2,441｜💰24.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 2267 Yakult Honsha Co., Ltd.｜granville_tenkan｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値2,768｜💰27.7万円｜—｜⚠日程不明
+- 2001 NIPPN Corporation｜granville_tenkan｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値2,919｜💰29.2万円｜—｜⚠日程不明
+- 2432 DeNA Co., Ltd.｜granville_tenkan｜取得不可｜🟢値頃｜PASS｜終値2,591｜💰25.9万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明
+  > 📌【業態】交流サイト「モバゲー」運営。ゲーム課金が収益の柱。AI、医療関連など多角化展開。
+  > 📌【いま】終値2,591円・直近5日-5.11%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.6/7）— PER—倍・PEG—・52週50.3% ／ 💰単元25.9万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
+- 8425 Mizuho Leasing Company, Limited｜granville_tenkan｜業績データ取得不可(売上予想非開示)｜🟢値頃｜PASS｜終値1,390｜💰13.9万円｜⛔提案なし(指名鮮度切れ 17営業日)｜⚠日程不明 📐進捗 上振れ 38.6%
+  > 📌【業態】みずほFGの総合リース大手。設備機器などに強み。持分に丸紅、リコーリース。
+  > 📌【いま】終値1,390円・直近5日-0.71%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上予想非開示)（—/13）— ⚠減速
+  > 📌【水準】🟢値頃（5.6/7）— PER6.60倍・PEG0.610・52週51.9% ／ 💰単元13.9万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 17営業日)）
+- 5101 Yokohama Rubber Co., Ltd.｜granville_tenkan｜取得不可｜🟢値頃｜FAIL_INSEN｜終値7,438｜💰74.4万円｜—｜⚠日程不明
+- 8253 Credit Saison Co., Ltd.｜granville_tenkan｜取得不可｜🟢値頃｜PASS｜終値4,810｜💰48.1万円｜逆指値4811（上限4859.1） SL4521.4・乖離+0.0%｜✅即時可｜⚠日程不明
+  > 📌【業態】信販会社大手。流通系カードで首位。ポイントビジネスに特色。ファイナンス事業も注力。
+  > 📌【いま】終値4,810円・直近5日+3.02%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER7.68倍・PEG—・52週81.9% ／ 💰単元48.1万円
+  > 📌【戦略】当日高値超えの逆指値4811円で順張り参戦を検討。上限4859.1円・SL4521.4円目安
+- 3765 Gungho Online Entertainment, Inc.｜granville_tenkan｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜PASS｜終値2,770｜💰27.7万円｜⛔提案なし(材料後出し)｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】スマホゲーム大手。「パズル&ドラゴンズ」が収益の柱。PCオンライン・家庭用ゲームも。
+  > 📌【いま】終値2,770円・直近5日+2.21%・📌Notice Regarding Withdrawal of Petition by Shareholders for Permission to Convene an Extraordinary General Meeting of Shareholders
+  > 📌【調子】業績データ取得不可(売上予想非開示)（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週96.6% ／ 💰単元27.7万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 4914 Takasago International Corporation｜granville_tenkan｜—｜—｜FAIL_INSEN｜終値1,335｜💰—｜—｜⚠日程不明
+- 5013 Yushiro Inc.｜granville_tenkan｜—｜—｜FAIL_INSEN｜終値3,110｜💰—｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 4611 Dai Nippon Toryo Company, Limited｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値1,760｜💰17.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 14.1%
+- 4994 Taisei Lamick Group Head Quarter & Innovation Co.,Ltd.｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値3,210｜💰32.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 23.9%
+- 9344 Axis Consulting Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜PASS｜終値1,481｜💰14.8万円｜指値1476 SL1469.4・乖離-0.3%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明 📐進捗 上振れ 37.9%
+  > 📌【業態】ハイエンド領域マネージャーの人材紹介やスキルシェアの複合サービス提供を手掛ける。
+  > 📌【いま】終値1,481円・直近5日+5.94%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.2/7）— PER14.75倍・PEG0.259・52週77.3% ／ 💰単元14.8万円
+  > 📌【戦略】1476円までの押し目を指値で待つ。SL1469.4円（25日線基準）
+- 3053 Pepper Food Service Co., Ltd.｜granville_oshime｜🔥絶好調｜🟢値頃｜FAIL_INSEN｜終値214｜💰2.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 3864 Mitsubishi Paper Mills, Ltd.｜granville_oshime｜🔥絶好調｜⚪妥当｜PASS｜終値1,318｜💰13.2万円｜指値1248 SL1242.3・乖離-5.3%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明
+  > 📌【業態】コート紙大手。写真感光材や水処理膜なども。海外売上比率大。王子HD持分。
+  > 📌【いま】終値1,318円・直近5日+8.21%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— ⚠進捗遅れ
+  > 📌【水準】⚪妥当（4.2/7）— PER4.17倍・PEG0.017・52週99.9% ／ 💰単元13.2万円
+  > 📌【戦略】1248円までの押し目を指値で待つ。SL1242.3円（25日線基準）
+- 7846 PILOT Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値2,062.5｜💰20.6万円｜—｜⚠日程不明 📐進捗 上振れ 16.6%
+- 8173 Joshin Corporation｜granville_oshime｜🔥絶好調｜⚪妥当｜PASS｜終値4,365｜💰43.6万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明 📐進捗 上振れ 36.2%
+  > 📌【業態】関西地盤の家電量販大手。地域密着型店を展開。PC、玩具、ソフト専門店も。
+  > 📌【いま】終値4,365円・直近5日-1.36%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.2/7）— PER22.68倍・PEG0.215・52週82.7% ／ 💰単元43.6万円
+  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
+- 4919 Milbon Co., Ltd.｜granville_oshime｜🔥絶好調｜🟡やや割高｜FAIL_INSEN｜終値3,800｜💰38.0万円｜—｜⚠日程不明 📐進捗 上振れ 35.7%
+- 153A Caulis, Inc.｜granville_oshime｜🔥絶好調｜🔴過熱｜PASS｜終値3,095｜💰30.9万円｜指値2335 SL2327.3・乖離-24.6%・寄り前GD-2%超で取消｜⏳待機: 到達まで乖離-24.6%｜⚠日程不明 織り込み済みの可能性（押し目待ち推奨圏）
+  > 📌【業態】法人向けクラウド型不正アクセス検知サービス提供。金融機関向けマネロン対策に強み。
+  > 📌【いま】終値3,095円・直近5日+38.29%（材料未確認）
+  > 📌【調子】🔥絶好調（8/13）— ⚠減速
+  > 📌【水準】🔴過熱（1.0/7）— PER57.21倍・PEG1.828・52週94.1% ／ 💰単元30.9万円
+  > 📌【戦略】2335円までの押し目を指値で待つ。SL2327.3円（25日線基準）
+- 6730 Axell Corporation｜granville_oshime｜⚡好調｜⚪妥当｜PASS｜終値1,562｜💰15.6万円｜指値1527 SL1519.7・乖離-2.2%・寄り前GD-2%超で取消｜⏸位置不適(25日線 下向き -0.97%)｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -16.7%
+  > 📌【業態】画像処理や音声出力用の半導体メーカー。パチンコ向け中心からAIで新領域へ。
+  > 📌【いま】終値1,562円・直近5日+5.54%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— ⚠進捗遅れ
+  > 📌【水準】⚪妥当（4.0/7）— PER9.95倍・PEG0.320・52週75.5% ／ 💰単元15.6万円
+  > 📌【戦略】1527円までの押し目を指値で待つ。SL1519.7円（25日線基準）
+- 8410 Seven Bank, Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜PASS｜終値335｜💰3.4万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
+  > 📌【業態】セブンイレブン店舗内などにATMを全国展開。キャッシュレス化に備え非銀行と提携。
+  > 📌【いま】終値335円・直近5日-3.04%（材料未確認）
+  > 📌【調子】⚡好調（7/13）
+  > 📌【水準】⚪妥当（4.0/7）— PER17.01倍・PEG0.655・52週72.7% ／ 💰単元3.4万円
+  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
+- 4544 H.U.Group Holdings, Inc.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値4,210｜💰42.1万円｜—｜⚠日程不明
+- 4417 Global Security Experts Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値8,420｜💰84.2万円｜—｜⚠日程不明
+- 456A Human Made Inc.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値2,103｜💰21.0万円｜⛔提案なし(指名鮮度切れ 11営業日)｜⚠日程不明 📐進捗 上振れ 11.7%
+  > 📌【業態】ストリートファッションなどを主力とするアパレルブランドを展開する。
+  > 📌【いま】終値2,103円・直近5日+15.17%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 🔼進捗先行
+  > 📌【水準】🔴過熱（0.0/7）— PER52.05倍・PEG2.602・52週91.6% ／ 💰単元21.0万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 11営業日)）
+- 1762 Takamatsu Construction Group Co., Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜PASS｜終値4,430｜💰44.3万円｜指値4385 SL4363.4・乖離-1.0%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明 📐進捗 上振れ 94.5%
+  > 📌【業態】中堅ゼネコン。傘下に賃貸マンション建築の高松建と土木強みの青木あすなろ。
+  > 📌【いま】終値4,430円・直近5日-1.12%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.2/7）— PER10.28倍・PEG0.328・52週83.2% ／ 💰単元44.3万円
+  > 📌【戦略】4385円までの押し目を指値で待つ。SL4363.4円（25日線基準）
+- 2602 Nisshin OilliO Group, Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値2,057｜💰20.6万円｜—｜⚠日程不明 📐進捗 上振れ 32.3%
+- 7976 Mitsubishi Pencil Co., Ltd.｜granville_oshime｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,345｜💰33.5万円｜—｜⚠日程不明 📐進捗 上振れ 20.0%
+- 6238 FURYU CORP.｜granville_oshime｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値1,709｜💰17.1万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 遅れ -10.1%
+- 7085 Curves Holdings Co., Ltd.｜granville_oshime｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値1,026｜💰10.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/12(残13営業日)
+- 4228 Sekisui Kasei Co., Ltd.｜granville_oshime｜⚠減速｜⚪妥当｜FAIL_INSEN｜終値734｜💰7.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 3661 m-up holdings, Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_UWAHIGE｜終値992｜💰9.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 10.6%
+- 6533 Orchestra Holdings Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値2,086｜💰20.9万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 338A ZenmuTech,Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,250｜💰42.5万円｜—｜⚠日程不明 📐進捗 遅れ -25.4%
+- 8200 Ringer Hut Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値2,542｜💰25.4万円｜—｜📋カルテ窓 01/14(残15営業日) 📐進捗 上振れ 11.9%
+- 4972 Soken Chemical & Engineering Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜PASS｜終値5,940｜💰59.4万円｜指値5760 SL5736.4・乖離-3.0%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明
+  > 📌【業態】化学
+  > 📌【いま】終値5,940円・直近5日-9.45%・📌株主による臨時株主総会の招集許可申立てに関するお知らせ
+  > 📌【調子】⚡好調（5/13）— 🔼加速
+  > 📌【水準】🔴過熱（0.0/7）— PER21.91倍・PEG2.675・52週75.7% ／ 💰単元59.4万円
+  > 📌【戦略】5760円までの押し目を指値で待つ。SL5736.4円（25日線基準）
+- 8153 Mos Food Services, Inc.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値4,735｜💰47.4万円｜—｜⚠日程不明
+- 8179 Royal Holdings Co., Ltd.｜granville_oshime｜⚡好調｜🔴過熱｜FAIL_INSEN｜終値1,680｜💰16.8万円｜—｜⚠日程不明 📐進捗 遅れ -10.8%
+- 9470 Gakken Holdings Co., Ltd.｜granville_oshime｜✅順調｜🟢値頃｜FAIL_INSEN｜終値1,073｜💰10.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 436A CyberSolutions, Inc.｜granville_oshime｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,621｜💰16.2万円｜—｜⚠日程不明
+- 9678 Kanamoto Co., Ltd.｜granville_oshime｜✅順調｜🟡やや割高｜PASS｜終値5,890｜💰58.9万円｜⛔提案なし(指名鮮度切れ 16営業日)｜⚠日程不明
+  > 📌【業態】北海道地盤の建機レンタル大手。関東、関西展開。鉱山機械リースも。海外に拡大。
+  > 📌【いま】終値5,890円・直近5日+0.68%（材料未確認）
+  > 📌【調子】✅順調（4/13）
+  > 📌【水準】🟡やや割高（2.0/7）— PER13.49倍・PEG1.704・52週86.6% ／ 💰単元58.9万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 16営業日)）
+- 4418 Japan Data Science Consortium Co Ltd.｜granville_rebound/granville_oshime/changepoint/changepoint🔔🔔｜⚠減速｜🔴過熱｜PASS｜終値1,209｜💰12.1万円｜指値1157 SL1152・乖離-4.3%・寄り前GD-2%超で取消｜✅即時可｜⚠日程不明 📐進捗 上振れ 74.9% ⚠業績基調が下向き（⚠減速）
+  > 📌【業態】AIを活用したアルゴリズムモジュールの開発とライセンス提供。DM発送代行が拡大。
+  > 📌【いま】終値1,209円・直近5日+17.95%（材料未確認）
+  > 📌【調子】⚠減速（4/13）— 🔼加速
+  > 📌【水準】🔴過熱（1.4/7）— PER18.21倍・PEG1.601・52週87.1% ／ 💰単元12.1万円
+  > 📌【戦略】1157円までの押し目を指値で待つ。SL1152円（25日線基準）
+- 3399 Maruchiyo Yamaokaya Corporation｜granville_oshime/granville_rebound｜✅順調｜🔴過熱｜FAIL_INSEN｜終値4,295｜💰43.0万円｜—｜⚠日程不明 ⚡材料後出し
+- 3762 TechMatrix Corporation｜granville_oshime｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値3,320｜💰33.2万円｜—｜⚠日程不明
+- 4343 AEON Fantasy Co.,LTD.｜granville_oshime｜✅順調｜🔴過熱｜FAIL_UWAHIGE｜終値3,720｜💰37.2万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） 📋カルテ窓 01/13(残14営業日) 📐進捗 上振れ 31.8%
+- 7128 UNISOL Holdings Corporation｜granville_oshime｜✅順調｜🔴過熱｜FAIL_INSEN｜終値2,958｜💰29.6万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 15.7%
+- 6196 Strike Group Co., Ltd.｜granville_oshime｜➖横ばい｜⚪妥当｜PASS｜終値2,031｜💰20.3万円｜指値1895 SL1830.4・乖離-6.7%・寄り前GD-2%超で取消｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】公認会計士、税理士主体のM&A仲介業務。ネット活用のマッチングシステムに強み。
+  > 📌【いま】終値2,031円・直近5日+6.89%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）
+  > 📌【水準】⚪妥当（3.0/7）— PER14.88倍・PEG1.455・52週99.7% ／ 💰単元20.3万円
+  > 📌【戦略】1895円までの押し目を指値で待つ。SL1830.4円（25日線基準）
+- 8255 Axial Retailing, Inc.｜granville_oshime｜➖横ばい｜🟡やや割高｜FAIL_INSEN｜終値1,386｜💰13.9万円｜—｜⚠日程不明 📐進捗 上振れ 16.7%
+- 2004 Showa Sangyo Co., Ltd.｜granville_oshime｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値3,930｜💰39.3万円｜—｜⚠日程不明
+- 8163 SRS HOLDINGS CO.,LTD.｜granville_oshime｜➖横ばい｜🔴過熱｜FAIL_INSEN｜終値2,053｜💰20.5万円｜—｜⚠日程不明 📐進捗 遅れ -24.8%
+- 3182 Oisix Inc.｜granville_oshime｜取得不可｜🟢値頃｜FAIL_UWAHIGE｜終値1,748｜💰17.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚡材料後出し
+- 3401 Teijin Limited｜granville_oshime｜業績データ取得不可(経常益予想非開示)｜🟢値頃｜PASS｜終値1,738.5｜💰17.4万円｜⛔型不一致(既に支持帯以下)｜⚠日程不明
+  > 📌【業態】合繊大手。炭素繊維で世界2位。化成品と医薬医療の3本柱。ヘルスケア事業も。
+  > 📌【いま】終値1,738.5円・直近5日+1.34%（材料未確認）
+  > 📌【調子】業績データ取得不可(経常益予想非開示)（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER6.71倍・PEG—・52週75.1% ／ 💰単元17.4万円
+  > 📌【戦略】発注対象外（⛔型不一致(既に支持帯以下)）
+- 3932 Akatsuki, Inc.｜granville_oshime｜取得不可｜🟢値頃｜PASS｜終値1,579｜💰15.8万円｜指値1518 SL1510.9・乖離-3.9%・寄り前GD-2%超で取消｜✅即時可｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+  > 📌【業態】スマホゲームの企画・開発・運営。ゲーム、コミック配信を軸にIPコンテンツ領域を拡大。
+  > 📌【いま】終値1,579円・直近5日-2.59%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER—倍・PEG—・52週92.5% ／ 💰単元15.8万円
+  > 📌【戦略】1518円までの押し目を指値で待つ。SL1510.9円（25日線基準）
+- 4933 I-ne CO., LTD.｜granville_oshime｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,245｜💰22.4万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 ⚡材料後出し
+- 7616 Colowide Co., Ltd.｜granville_oshime｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,426｜💰24.3万円｜—｜⚠日程不明
+- 7360 ONDECK Co., Ltd.｜granville_rebound｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値882｜💰8.8万円｜—｜📋カルテ窓 01/13(残14営業日) 📐進捗 遅れ -17.6%
+- 4616 Kawakami Paint Mfg.Co.,Ltd.｜granville_rebound｜🔥絶好調｜🟢値頃｜FAIL_UWAHIGE｜終値1,013｜💰10.1万円｜—｜📋カルテ窓 01/14(残15営業日)
+- 3753 FLIGHT SOLUTIONS Inc.｜granville_rebound｜🔥絶好調｜💎割安｜FAIL_UWAHIGE｜終値218｜💰2.2万円｜—｜⚠日程不明 📐進捗 遅れ -10.9%
+- 4431 Smaregi, Inc.｜granville_rebound/changepoint🔔🔔｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,145｜💰31.4万円｜—｜⚠日程不明 📐進捗 上振れ 10.7%
+- 3377 BIKE-O & Co., Ltd.｜granville_rebound｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値424｜💰4.2万円｜—｜📋カルテ窓 01/13(残14営業日) 📐進捗 上振れ 12.1%
+- 6184 Kamakura Shinsho, Ltd.｜granville_rebound｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値553｜💰5.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 7083 AHC Group Inc｜granville_rebound｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値1,031｜💰10.3万円｜—｜📋カルテ窓 01/15(残16営業日) 📐進捗 遅れ -19.7%
+- 6638 Mimaki Engineering Co., Ltd.｜granville_rebound｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,977｜💰19.8万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 20.3%
+- 4052 Ficha Inc.｜granville_rebound｜⚡好調｜🟡やや割高｜FAIL_UWAHIGE｜終値570｜💰5.7万円｜—｜⚠日程不明 📐進捗 上振れ 32.0%
+- 4840 TriIs Incorporated｜granville_rebound｜🔻悪化｜🟡やや割高｜FAIL_UWAHIGE｜終値740｜💰7.4万円｜—｜⚠日程不明
+- 3843 FreeBit Co., Ltd.｜granville_rebound｜✅順調｜⚪妥当｜FAIL_INSEN｜終値1,834｜💰18.3万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 4849 en Inc.｜granville_rebound｜⚠減速｜⏸判定不能（時価総額不整合）｜FAIL_UWAHIGE｜終値1,648｜💰16.5万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明 📐進捗 上振れ 99.1%
+- 8070 Tokyo Sangyo Co., Ltd.｜granville_rebound｜🔻悪化｜⚪妥当｜FAIL_UWAHIGE｜終値1,271｜💰12.7万円｜—｜📑TOPIX低減対象（次 01/29 第2回/8） ⚠日程不明
+- 3845 I-Freek Mobile Inc.｜granville_rebound｜🔻悪化｜⚪妥当｜FAIL_INSEN｜終値271｜💰2.7万円｜—｜⚠日程不明 📐進捗 遅れ -10.6%
+- 3077 Horiifoodservice Co., Ltd.｜granville_rebound｜判定保留(変則決算)｜🟢値頃｜FAIL_UWAHIGE｜終値1,023｜💰10.2万円｜—｜📋カルテ窓 01/13(残14営業日)
+- 4192 SpiderPlus & Co.｜granville_rebound｜取得不可｜🟢値頃｜PASS｜終値301｜💰3.0万円｜⛔提案なし(指名鮮度切れ 14営業日)｜⚠日程不明
+  > 📌【業態】建設業者向け建築図面・現場管理アプリ「SPIDERPLUS」の開発・販売。
+  > 📌【いま】終値301円・直近5日+11.07%（材料未確認）
+  > 📌【調子】取得不可（—/13）— 🔼加速
+  > 📌【水準】🟢値頃（5.6/7）— PER—倍・PEG—・52週42.4% ／ 💰単元3.0万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 14営業日)）
+- 8541 Ehime Bank, Ltd.｜granville_rebound｜取得不可｜⚪妥当｜FAIL_INSEN｜終値2,523｜💰25.2万円｜—｜⚠日程不明 📐進捗 上振れ 58.2%
+## 変化点銘柄
+- 265A Hmcomm Inc.｜changepoint🔔🔔｜🚀確変｜🟢値頃｜FAIL_UWAHIGE｜終値578｜💰5.8万円｜—｜⚠日程不明 📐進捗 上振れ 13.2% 🔒実弾封印中(PL3紙ログ収集中) ⚡材料後出し
+- 7695 Reform Technology, Inc.｜changepoint🔔/changepoint/changepoint🔔🔔｜🚀確変｜⚪妥当｜PASS｜終値882｜💰8.8万円｜指値882（発火日終値・追撃禁止） SL840｜✅即時可｜⚠日程不明 📐進捗 上振れ 11.2% 🔒実弾封印中(PL3紙ログ収集中)
+  > 📌【業態】住宅設備機器と工事をセットでネット販売。見積もり、注文をネットで低価格化。
+  > 📌【いま】終値882円・直近5日+4.38%（材料未確認）
+  > 📌【調子】🚀確変（11/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.0/7）— PER19.95倍・PEG0.087・52週73.7% ／ 💰単元8.8万円
+  > 📌【戦略】発火日終値882円の指値。追撃禁止・SL840円。🔒実弾封印中（PL3紙ログ収集中）
+- 6254 Nomura Micro Science Co., Ltd.｜changepoint｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,546｜💰25.5万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+- 4180 Ａｐｐｉｅｒ｜changepoint/changepoint🔔｜🔥絶好調｜⚪妥当｜PASS｜終値1,394｜💰13.9万円｜指値1394（発火日終値・追撃禁止） SL1222｜✅即時可｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+  > 📌【業態】企業の販促など経営課題の解決を支援するAI搭載のプラットフォームを提供。
+  > 📌【いま】終値1,394円・直近5日+10.46%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）— ⚠減速
+  > 📌【水準】⚪妥当（4.0/7）— PER28.51倍・PEG0.300・52週70.6% ／ 💰単元13.9万円
+  > 📌【戦略】発火日終値1394円の指値。追撃禁止・SL1222円。🔒実弾封印中（PL3紙ログ収集中）
+- 4187 Osaka Organic Chemical Industry Ltd.｜changepoint🔔🔔/changepoint｜🔥絶好調｜⚪妥当｜FAIL_INSEN｜終値5,250｜💰52.5万円｜—｜📋カルテ窓 01/07(残11営業日) 🔒実弾封印中(PL3紙ログ収集中)
+- 4368 Fuso Chemical Co.,Ltd.｜changepoint🔔/changepoint｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,925｜💰29.2万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+- 6136 OSG CORP｜changepoint🔔/changepoint｜🔥絶好調｜🟢値頃｜PASS｜終値3,445｜💰34.5万円｜指値3445（発火日終値・追撃禁止） SL3203｜✅即時可｜📋カルテ窓 01/13(残14営業日) 🔒実弾封印中(PL3紙ログ収集中)
+  > 📌【業態】タップ・エンドミルなど高シェアの精密切削工具大手。製販一貫体制。海外に注力。
+  > 📌【いま】終値3,445円・直近5日+6.33%（材料未確認）
+  > 📌【調子】🔥絶好調（9/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER11.79倍・PEG0.168・52週60.5% ／ 💰単元34.5万円
+  > 📌【戦略】発火日終値3445円の指値。追撃禁止・SL3203円。🔒実弾封印中（PL3紙ログ収集中）
+- 8084 Ryoden Corporation｜changepoint🔔/changepoint｜🔥絶好調｜💎割安｜FAIL_INSEN｜終値2,269｜💰22.7万円｜—｜⚠日程不明 📐進捗 上振れ 34.7% 🔒実弾封印中(PL3紙ログ収集中)
+- 9218 メンタルヘルステクノロジーズ｜changepoint🔔｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値789｜💰7.9万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+- 5590 NETSTARS Co.,Ltd.｜changepoint🔔｜⚡好調｜💎割安｜PASS｜終値648｜💰6.5万円｜⛔提案なし(指名鮮度切れ 12営業日)｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+  > 📌【業態】マルチQRコード決済サービス「StarPay」の提供などを手掛ける。
+  > 📌【いま】終値648円・直近5日-0.31%（材料未確認）
+  > 📌【調子】⚡好調（6/13）— ⚠減速
+  > 📌【水準】💎割安（7.0/7）— PER20.12倍・PEG0.446・52週18.3% ／ 💰単元6.5万円
+  > 📌【戦略】発注対象外（⛔提案なし(指名鮮度切れ 12営業日)）
+- 593A Tier IV, Inc.｜changepoint🔔🔔/changepoint/changepoint🔔｜⚡好調｜⚪妥当｜PASS｜終値1,705｜💰17.1万円｜⛔提案なし(材料後出し)｜📑TOPIX新規採用（2026-10-30 組入） ⚠日程不明 🔒実弾封印中(PL3紙ログ収集中) ⚡材料後出し
+  > 📌【業態】自動運転ソフトウェア「Autoware」を活用した自動運転車両の開発を手掛ける。
+  > 📌【いま】終値1,705円・直近5日+8.19%・📌コーポレート・ガバナンスに関する報告書 2026/12/21
+  > 📌【調子】⚡好調（6/13）— 赤字企業(経常赤字)
+  > 📌【水準】⚪妥当（4.2/7）— PER—倍・PEG—・52週28.6% ／ 💰単元17.1万円
+  > 📌【戦略】発注対象外（⛔提案なし(材料後出し)）
+- 218A Liberaware Co., Ltd.｜changepoint/changepoint🔔🔔｜✅順調｜⚪妥当｜PASS｜終値766｜💰7.7万円｜指値766（発火日終値・追撃禁止） SL630｜✅即時可｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中) ℹ相対強い RS20 6.7pt
+  > 📌【業態】産業分野に特化した非GPS型小型ドローンの開発・運用。屋内・狭空間に強み。
+  > 📌【いま】終値766円・直近5日+7.28%（材料未確認）
+  > 📌【調子】✅順調（4/13）— ⚠下期依存
+  > 📌【水準】⚪妥当（4.2/7）— PER—倍・PEG—・52週11.5% ／ 💰単元7.7万円
+  > 📌【戦略】発火日終値766円の指値。追撃禁止・SL630円。🔒実弾封印中（PL3紙ログ収集中）
+- 4071 Plus Alpha Consulting Co.,Ltd.｜changepoint🔔｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値1,930｜💰19.3万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+- 546A Miraini Holdings Co., Ltd.｜changepoint🔔/changepoint🔔🔔｜業績データ取得不可(売上予想非開示)｜🟢値頃｜PASS｜終値2,202｜💰22.0万円｜指値2202（発火日終値・追撃禁止） SL2018｜✅即時可｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中) ℹ相対強い RS20 7.1pt
+  > 📌【業態】電子部品・デバイスの専門商社。26年4月佐鳥電機と萩原電気HDが経営統合。
+  > 📌【いま】終値2,202円・直近5日+8.10%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上予想非開示)（—/13）
+  > 📌【水準】🟢値頃（5.6/7）— PER4.92倍・PEG—・52週44.7% ／ 💰単元22.0万円
+  > 📌【戦略】発火日終値2202円の指値。追撃禁止・SL2018円。🔒実弾封印中（PL3紙ログ収集中）
+- 4375 Safie Inc.｜changepoint🔔/changepoint/changepoint🔔🔔｜取得不可｜🟢値頃｜FAIL_UWAHIGE｜終値742｜💰7.4万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+- 3993 PKSHA Technology Inc.｜changepoint🔔/changepoint｜取得不可｜⚪妥当｜FAIL_UWAHIGE｜終値2,999｜💰30.0万円｜—｜⚠日程不明 🔒実弾封印中(PL3紙ログ収集中)
+## 📡常駐観測（sr_universe のみ）
+- 5020 ENEOSホールディングス｜sr_universe｜🔥絶好調｜💎割安｜PASS｜終値1,205｜💰12.1万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 上振れ 65.3%
+  > 📌【業態】石油元売り最大手。東燃ゼネラルと統合。機能材や石油・天然ガス開発にも強み。
+  > 📌【いま】終値1,205円・直近5日+3.61%（材料未確認）
+  > 📌【調子】🔥絶好調（10/13）— 🔼加速
+  > 📌【水準】💎割安（7.0/7）— PER5.19倍・PEG0.053・52週24.4% ／ 💰単元12.1万円
   > 📌【戦略】発注対象外（📡常駐観測（提案なし））
-- 5802 住友電気工業｜sr_universe｜⚡好調｜💎割安｜FAIL_INSEN｜終値1,520｜💰15.2万円｜—｜⚠日程不明 📐進捗 上振れ 19.3%
-- 7013 IHI｜sr_universe｜⚡好調｜💎割安｜FAIL_UWAHIGE｜終値2,409.5｜💰24.1万円｜—｜⚠日程不明 📐進捗 上振れ 10.8%
-- 7201 日産自動車｜sr_universe｜⚡好調｜🟢値頃｜FAIL_INSEN｜終値228.5｜💰2.3万円｜—｜⚠日程不明
-- 7011 三菱重工業｜sr_universe｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,162｜💰31.6万円｜—｜⚠日程不明 📐進捗 上振れ 11.2%
-- 8830 住友不動産｜sr_universe｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値3,578｜💰35.8万円｜—｜⚠日程不明
-- 8267 イオン｜sr_universe｜⚡好調｜⚪妥当｜FAIL_INSEN｜終値1,101｜💰11.0万円｜—｜📋カルテ窓 01/13(残15営業日) 📐進捗 遅れ -10.8%
-- 5713 住友金属鉱山｜sr_universe｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値6,158｜💰61.6万円｜—｜⚠日程不明
-- 9603 エイチ・アイ・エス｜sr_universe｜✅順調｜💎割安｜FAIL_INSEN｜終値891｜💰8.9万円｜—｜⚠日程不明
-- 6301 小松製作所｜sr_universe｜✅順調｜⚪妥当｜FAIL_INSEN｜終値5,968｜💰59.7万円｜—｜⚠日程不明
-- 7012 川崎重工業｜sr_universe｜✅順調｜💎割安｜FAIL_INSEN｜終値1,786.5｜💰17.9万円｜—｜⚠日程不明 📐進捗 上振れ 52.4%
-- 6920 レーザーテック｜sr_universe｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値38,260｜💰382.6万円｜—｜⚠日程不明 📐進捗 遅れ -21.7%
-- 3289 東急不動産ホールディングス｜sr_universe｜➖横ばい｜💎割安｜PASS｜終値1,188.5｜💰11.9万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 遅れ -14.4%
+- 6594 ニデック｜sr_universe｜🔥絶好調｜⚪妥当｜FAIL_UWAHIGE｜終値2,105｜💰21.1万円｜—｜⚠日程不明
+- 5802 住友電気工業｜sr_universe｜⚡好調｜💎割安｜FAIL_INSEN｜終値1,563｜💰15.6万円｜—｜⚠日程不明 📐進捗 上振れ 19.3%
+- 7201 日産自動車｜sr_universe｜⚡好調｜🟢値頃｜PASS｜終値243.5｜💰2.4万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】自動車大手。仏ルノー、三菱自と連合でグローバル展開。経営再建中。
+  > 📌【いま】終値243.5円・直近5日-1.46%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 赤字→黒字転換
+  > 📌【水準】🟢値頃（5.0/7）— PER42.72倍・PEG—・52週7.3% ／ 💰単元2.4万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 7011 三菱重工業｜sr_universe｜⚡好調｜⚪妥当｜PASS｜終値3,410｜💰34.1万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 上振れ 11.2%
+  > 📌【業態】総合重機最大手。エナジー、プラント、ドライブシステム、航空・宇宙・造船・防衛産業。
+  > 📌【いま】終値3,410円・直近5日+13.48%（材料未確認）
+  > 📌【調子】⚡好調（7/13）— 🔼進捗先行
+  > 📌【水準】⚪妥当（4.0/7）— PER26.05倍・PEG0.987・52週31.0% ／ 💰単元34.1万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8830 住友不動産｜sr_universe｜⚡好調｜⚪妥当｜FAIL_UWAHIGE｜終値3,555｜💰35.5万円｜—｜⚠日程不明
+- 8267 イオン｜sr_universe｜⚡好調｜⚪妥当｜PASS｜終値1,127.5｜💰11.3万円｜📡常駐観測（提案なし）｜📋カルテ窓 01/13(残14営業日) 📐進捗 遅れ -10.8%
+  > 📌【業態】総合小売大手。国内流通で首位。総合、食品スーパーが核、傘下に不動産・金融。
+  > 📌【いま】終値1,127.5円・直近5日-5.01%（材料未確認）
+  > 📌【調子】⚡好調（5/13）— ⚠進捗遅れ
+  > 📌【水準】⚪妥当（3.0/7）— PER42.71倍・PEG2.210・52週2.1% ／ 💰単元11.3万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 5713 住友金属鉱山｜sr_universe｜⚡好調｜🟡やや割高｜FAIL_INSEN｜終値6,182｜💰61.8万円｜—｜⚠日程不明
+- 9603 エイチ・アイ・エス｜sr_universe｜✅順調｜💎割安｜FAIL_UWAHIGE｜終値910｜💰9.1万円｜—｜⚠日程不明 ⚡材料後出し
+- 6301 小松製作所｜sr_universe｜✅順調｜⚪妥当｜FAIL_UWAHIGE｜終値6,071｜💰60.7万円｜—｜⚠日程不明
+- 7012 川崎重工業｜sr_universe｜✅順調｜💎割安｜PASS｜終値1,901｜💰19.0万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 上振れ 52.4%
+  > 📌【業態】総合重機大手。航空宇宙、鉄道車両、大型2輪などに強み。潜水艦も製造。
+  > 📌【いま】終値1,901円・直近5日+6.08%（材料未確認）
+  > 📌【調子】✅順調（3/13）— 🔼進捗先行
+  > 📌【水準】💎割安（6.0/7）— PER14.07倍・PEG1.324・52週19.1% ／ 💰単元19.0万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 6920 レーザーテック｜sr_universe｜✅順調｜🟡やや割高｜PASS｜終値40,300｜💰403.0万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 遅れ -21.7%
+  > 📌【業態】先端半導体マスク欠陥検査装置が軸。マスクブランクス検査装置も。EUV光源は独占。
+  > 📌【いま】終値40,300円・直近5日+4.08%（材料未確認）
+  > 📌【調子】✅順調（3/13）— ⚠進捗遅れ
+  > 📌【水準】🟡やや割高（2.0/7）— PER40.17倍・PEG2.534・52週38.9% ／ 💰単元403.0万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 3289 東急不動産ホールディングス｜sr_universe｜➖横ばい｜💎割安｜PASS｜終値1,194.5｜💰11.9万円｜📡常駐観測（提案なし）｜⚠日程不明 📐進捗 遅れ -14.4%
   > 📌【業態】総合不動産大手。首都圏で住宅事業。商業ビルが収益源。リゾート開発、再エネ等。
-  > 📌【いま】終値1,188.5円・直近5日+0.30%（材料未確認）
-  > 📌【調子】➖横ばい（2/13）— ⚠減速・⚠進捗遅れ・⚠下期依存
-  > 📌【水準】💎割安（6.0/7）— PER8.49倍・PEG0.951・52週7.4% ／ 💰単元11.9万円
+  > 📌【いま】終値1,194.5円・直近5日-0.87%（材料未確認）
+  > 📌【調子】➖横ばい（2/13）— ⚠減速
+  > 📌【水準】💎割安（6.0/7）— PER8.53倍・PEG0.956・52週8.7% ／ 💰単元11.9万円
   > 📌【戦略】発注対象外（📡常駐観測（提案なし））
-- 8951 日本ビルファンド投資法人｜sr_universe｜⚠減速｜🔴過熱｜FAIL_INSEN｜終値125,700｜💰12.6万円｜—｜⚠日程不明 ⚠業績基調が下向き（⚠減速） ⚡材料後出し
-- 7182 ゆうちょ銀行｜sr_universe｜取得不可｜🟢値頃｜FAIL_INSEN｜終値2,766.5｜💰27.7万円｜—｜⚠日程不明
-- 4519 中外製薬｜sr_universe｜取得不可｜⚪妥当｜PASS｜終値7,093｜💰70.9万円｜📡常駐観測（提案なし）｜⚠日程不明
-  > 📌【業態】医薬品大手。ロシュ傘下で、タミフルなど拡大。抗がん、関節リウマチ剤が主力。
-  > 📌【いま】終値7,093円・直近5日-1.68%（材料未確認）
-  > 📌【調子】取得不可（None/13）
-  > 📌【水準】⚪妥当（3.0/7）— PER—倍・PEG—・52週23.7% ／ 💰単元70.9万円
+- 8951 日本ビルファンド投資法人｜sr_universe｜⚠減速｜🔴過熱｜FAIL_UWAHIGE｜終値125,800｜💰12.6万円｜—｜⚠日程不明
+- 7182 ゆうちょ銀行｜sr_universe｜取得不可｜🟢値頃｜PASS｜終値2,813｜💰28.1万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】日本最大の預金金融機関。全国の郵便局が代理店として機能。
+  > 📌【いま】終値2,813円・直近5日+1.33%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】🟢値頃（5.0/7）— PER14.28倍・PEG0.432・52週51.6% ／ 💰単元28.1万円
   > 📌【戦略】発注対象外（📡常駐観測（提案なし））
-- 7741 HOYA｜sr_universe｜業績データ取得不可(経常益予想非開示)｜⚪妥当｜FAIL_INSEN｜終値24,910｜💰249.1万円｜—｜⚠日程不明
-- 8031 三井物産｜sr_universe｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_UWAHIGE｜終値4,572｜💰45.7万円｜—｜⚠日程不明 ⚡材料後出し
-- 8058 三菱商事｜sr_universe｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜FAIL_INSEN｜終値4,961｜💰49.6万円｜—｜⚠日程不明
-- 8306 三菱UFJフィナンシャル・グループ｜sr_universe｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値2,997.5｜💰30.0万円｜—｜⚠日程不明
-- 8316 三井住友フィナンシャルグループ｜sr_universe｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値2,899｜💰29.0万円｜—｜⚠日程不明
-- 8411 みずほフィナンシャルグループ｜sr_universe｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値7,353｜💰73.5万円｜—｜⚠日程不明
-- 8591 オリックス｜sr_universe｜取得不可｜⏸判定不能｜FAIL_UWAHIGE｜終値5,260｜💰52.6万円｜—｜⚠日程不明
-- 8601 大和証券グループ本社｜sr_universe｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値1,659｜💰16.6万円｜—｜⚠日程不明 ⚡材料後出し
-- 8604 野村ホールディングス｜sr_universe｜取得不可｜⏸判定不能｜FAIL_INSEN｜終値1,377.5｜💰13.8万円｜—｜⚠日程不明 ⚡材料後出し
+- 4519 中外製薬｜sr_universe｜取得不可｜⚪妥当｜FAIL_UWAHIGE｜終値7,141｜💰71.4万円｜—｜⚠日程不明
+- 7741 HOYA｜sr_universe｜業績データ取得不可(経常益予想非開示)｜⚪妥当｜FAIL_INSEN｜終値25,180｜💰251.8万円｜—｜⚠日程不明
+- 8031 三井物産｜sr_universe｜業績データ取得不可(売上予想非開示)｜⏸判定不能｜PASS｜終値4,771｜💰47.7万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】総合商社の名門。鉄鉱石、原油の生産権益量、インフラで強力。海外も収益源。
+  > 📌【いま】終値4,771円・直近5日+3.47%（材料未確認）
+  > 📌【調子】業績データ取得不可(売上予想非開示)（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER12.81倍・PEG—・52週16.0% ／ 💰単元47.7万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8306 三菱UFJフィナンシャル・グループ｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値3,046｜💰30.5万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】国内最大の金融グループ。傘下に銀行、信託、証券、カードなど。海外事業拡大。
+  > 📌【いま】終値3,046円・直近5日+0.49%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER12.25倍・PEG—・52週42.9% ／ 💰単元30.5万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8316 三井住友フィナンシャルグループ｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値2,941.5｜💰29.4万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】傘下に三井住友銀、SMBC日興証券等。収益力は大手銀行グループで首位級。
+  > 📌【いま】終値2,941.5円・直近5日+1.26%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER11.73倍・PEG—・52週41.0% ／ 💰単元29.4万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8411 みずほフィナンシャルグループ｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値7,576｜💰75.8万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】みずほグループ統括会社。傘下に銀行、リテール、証券、信託。グループ連携を拡大。
+  > 📌【いま】終値7,576円・直近5日+4.77%・📌Consolidated Financial Statements for the First Half of Fiscal 2026 (Six months ended September 30, 2026) (Under US GAAP)
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER11.41倍・PEG—・52週59.4% ／ 💰単元75.8万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8591 オリックス｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値5,312｜💰53.1万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】総合リース最大手。保険・信託など金融事業多角化。事業投資や海外も展開。
+  > 📌【いま】終値5,312円・直近5日+2.00%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER10.76倍・PEG—・52週38.5% ／ 💰単元53.1万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8601 大和証券グループ本社｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値1,697｜💰17.0万円｜📡常駐観測（提案なし）｜⚠日程不明 ⚡材料後出し
+  > 📌【業態】総合証券2位。投資顧問、ネット銀など国内を強化。海外はアジアで提携拡大。
+  > 📌【いま】終値1,697円・直近5日+3.44%・📌Revision of the "Environmental and Social Policy Framework"
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週63.1% ／ 💰単元17.0万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+- 8604 野村ホールディングス｜sr_universe｜取得不可｜⏸判定不能｜PASS｜終値1,413｜💰14.1万円｜📡常駐観測（提案なし）｜⚠日程不明
+  > 📌【業態】独立系証券最大手。異業種提携、コンサルを重視。個人向け商品・営業を拡大。
+  > 📌【いま】終値1,413円・直近5日+4.43%（材料未確認）
+  > 📌【調子】取得不可（—/13）
+  > 📌【水準】⏸判定不能（—/7）— PER—倍・PEG—・52週49.4% ／ 💰単元14.1万円
+  > 📌【戦略】発注対象外（📡常駐観測（提案なし））
+## その他（分類不明）
+- 該当なし
 ## ⚡材料後出し
 - その日の足は開示前の情報。判定は参考値
-- 6862 Minato Holdings Inc.｜FAIL_INSEN｜📌ミナトホールディングスグループのインテグ 宮城県内のフリースクール情報サイトの制作に協力～不登校の子どもや保護者に、地域の学びの場の情報を届ける～
-- 6264 Marumae Co., Ltd.｜FAIL_INSEN｜📌Notice of Disposal of Treasury Shares as Restricted Stock Compensation
-- 146A Columbia Works Inc.｜FAIL_UWAHIGE｜📌物件取得に伴う資金借入に関するお知らせ（財務上の特約が付された金銭消費貸借契約の締結）
-- 9556 INTLOOP, Inc.｜FAIL_INSEN｜📌新株予約権（有償ストック・オプション及び税制適格ストック・オプション） の発行に関するお知らせ
-- 4771 F&M Co., Ltd.｜PASS｜📌三菱UFJ銀行の法人向けデジタル金融サービス「BizMO」利用企業に「F&M Club for BizMO」を提供へ
-- 3556 RenetJapanGroup, Inc.｜FAIL_INSEN｜📌コーポレート・ガバナンスに関する報告書 2026/12/19
-- 6080 M&A Capital Partners Co. Ltd.｜FAIL_INSEN｜📌当社代表取締役社長が保有する株式の当社及び当社子会社の役員及び従業員に対する贈与に関するお知らせ
-- 4751 CyberAgent Incorporated｜FAIL_INSEN｜📌コーポレート・ガバナンスに関する報告書 2026/12/18
-- 7337 Hirogin Holdings, Inc.｜FAIL_INSEN｜📌Temporary Suspension of Provision of Tickets for Hiroshima Museum of Art Under Shareholder Benefit Program
-- 9983 ファーストリテイリング｜FAIL_UWAHIGE｜📌Notice of FAST RETAILING CO., LTD. related to the issuance of stock-based compensation stock option (share subscription rights)
-- 2914 日本たばこ産業｜FAIL_INSEN｜📌Notice of Receipt of Dividend from JT's Consolidated Subsidiary
-- 9007 Odakyu Electric Railway Co., Ltd.｜PASS｜📌(November) Monthly Report of Operations (preliminary figures)
-- 4704 トレンドマイクロ｜PASS｜📌Trend Micro Announces Final Terms of Stock Acquisition Rights to be issued as Stock Options
-- 3252 JINUSHI Co.,Ltd.｜PASS｜📌個人投資家向けIRセミナー書き起こし記事（Q＆A含む）公開のお知らせ
-- 3486 Global Link Management Inc.｜FAIL_INSEN｜📌販売用不動産（信託受益権）の仕入に関するお知らせ－東京都江東区
-- 7716 Nakanishi Inc.｜FAIL_INSEN｜📌Notice Regarding Change in Specified Subsidiary (Establishment of a Subsidiary in Vietnam)
-- 9823 Mammy Mart Holdings Corporation｜FAIL_UWAHIGE｜📌当社及びグループ会社の役員体制に関するお知らせ
-- 3231 Nomura Real Estate Holdings, Inc.｜FAIL_INSEN｜📌Notice Concerning the Introduction of a Shareholder Benefits Program
-- 4544 H.U.Group Holdings, Inc.｜FAIL_INSEN｜📌Notice Concerning Cancellation of Treasury Stock
-- 2602 Nisshin OilliO Group, Ltd.｜FAIL_INSEN｜📌Supplementary Information Regarding Today’s Announcements
-- 3843 FreeBit Co., Ltd.｜FAIL_UWAHIGE｜📌2027年４月期 第2四半期決算説明動画 「ログミーFinance 書き起こし」記事掲載のお知らせ
-- 6594 ニデック｜PASS｜📌Notice Regarding Non-Compliance with Material Standards under the Food Sanitation Act for Subsidiary Ice Maker Pump Components
-- 8951 日本ビルファンド投資法人｜FAIL_INSEN｜📌Notice of Acquisition of Domestic Real Estate Trust Beneficiary Interests (Yokohama ST Bldg.: Additional Acquisition)
-- 8031 三井物産｜FAIL_UWAHIGE｜🔁自己株式の取得状況（途中経過）
-- 8601 大和証券グループ本社｜FAIL_INSEN｜📌Daiwa Securities Group Inc. to Announce Third Quarter Earnings Results on February 1st
-- 8604 野村ホールディングス｜FAIL_INSEN｜📌Nomura Securities Acquires Shares of SENSHUKAI CO., LTD.
+- 2503 キリンホールディングス｜FAIL_INSEN｜19:00 Notice Regarding Unauthorized Access at Kirin Holdings’ Subsidiary, FANCL Corporation
+- 265A Hmcomm Inc.｜FAIL_UWAHIGE｜15:30 Ｈｍｃｏｍｍ、XKANSAIソーシャルイノベーション・プログラムで最優秀賞を受賞
+- 3182 Oisix Inc.｜FAIL_UWAHIGE｜19:00 高齢者施設の7割超が光熱費・食材費の高騰を実感 「給食停止の危機」も顕在化する中、過半数が「完調品」を活用
+- 3279 Activia Properties, Inc.｜FAIL_INSEN｜17:00 Notice Concerning Borrowing of Funds
+- 3399 Maruchiyo Yamaokaya Corporation｜FAIL_INSEN｜16:00 「ラーメン山岡家福山南蔵王店」出店のお知らせ
+- 3486 Global Link Management Inc.｜PASS｜15:30 販売用不動産の仕入に関するお知らせ－東京都墨田区
+- 3498 Kasumigaseki Capital Co., Ltd.｜PASS｜15:30 Notice Concerning Launch of Hotel Renovation Project in Chicago, U.S.A.
+- 3556 RenetJapanGroup, Inc.｜PASS｜15:30 （開示事項の経過）株式会社マックビーヒル就労支援機構の株式取得（完全子会社化）に関するお知らせ
+- 3765 Gungho Online Entertainment, Inc.｜PASS｜15:30 Notice Regarding Withdrawal of Petition by Shareholders for Permission to Convene an Extraordinary General Meeting of Shareholders
+- 3769 GMO Payment Gateway, Inc.｜PASS｜16:49 コーポレート・ガバナンスに関する報告書 2026/12/21
+- 4587 Peptidream Inc.｜FAIL_UWAHIGE｜15:30 PeptiDream Announces Extension of Peptide-Drug Conjugate Collaboration with MSD
+- 4784 GMO internet,Inc.｜PASS｜16:31 （開示事項の変更）連結子会社（タイにおけるデジタルアセット事業）の異動（株式譲渡）に関するお知らせ
+- 4933 I-ne CO., LTD.｜FAIL_INSEN｜15:00 臨時株主総会招集のための基準日設定に関するお知らせ
+- 593A Tier IV, Inc.｜PASS｜19:08 コーポレート・ガバナンスに関する報告書 2026/12/21
+- 6862 Minato Holdings Inc.｜FAIL_UWAHIGE｜15:30 ミナトホールディングスとサンマックス・テクノロジーズが「港区ワーク・ライフ・バランス推進企業」に認定
+- 7261 Mazda Motor Corporation｜PASS｜15:40 Corporate Governance Report
+- 7545 Nishimatsuya Chain Co., Ltd.｜PASS｜15:30 Monthly Sales Reports for December 2026, FY2/2027
+- 7685 BuySell Technologies Co., Ltd.｜PASS｜15:30 Notice Regarding the Determination of Matters Related to the Acquisition of Own Shares
+- 8601 大和証券グループ本社｜PASS｜15:30 Revision of the "Environmental and Social Policy Framework"
+- 9603 エイチ・アイ・エス｜FAIL_UWAHIGE｜17:30 Notice Concerning Expected Change in Major Shareholder
 ## 📢開示
-- 使用した一覧URL: https://kabutan.jp/disclosures/?kubun=&page=1〜32（12/18 15:00 以降〜実行時点の掲載分 450件。⚡材料後出しの判定に使用）・フォールバックなし・①-9へ引き渡し 0件（📢📉📊 の該当なし）
-- 📌 8031 三井物｜12-18 17:00｜Progress on Share Repurchase
-- 🔁 8031 三井物｜12-18 17:00｜自己株式の取得状況（途中経過）
-- 📌 3556 リネットＪ｜12-19 14:32｜コーポレート・ガバナンスに関する報告書 2026/12/19
-- 📌 6594 ニデック｜12-18 18:00｜Notice Regarding Non-Compliance with Material Standards under the Food Sanitation Act for Subsidiary Ice Maker Pump Components
-- 📌 6594 ニデック｜12-18 18:00｜当社子会社の冷蔵庫製氷機用給水ポンプの一部部品における食品衛生法に基づく材質規格不適合に関するお知らせとお詫びについて
-- 📌 3486 グロバルＬＭ｜12-18 17:00｜販売用不動産（信託受益権）の仕入に関するお知らせ－東京都江東区
-- 📌 6862 ミナトＨＤ｜12-18 17:00｜ミナトホールディングスグループのインテグ 宮城県内のフリースクール情報サイトの制作に協力～不登校の子どもや保護者に、地域の学びの場の情報を届ける～
-- 📌 9556 イントループ｜12-18 17:00｜新株予約権（有償ストック・オプション及び税制適格ストック・オプション） の発行に関するお知らせ
-- 📌 6264 マルマエ｜12-18 16:30｜Notice of Disposal of Treasury Shares as Restricted Stock Compensation
-- 📌 6264 マルマエ｜12-18 16:30｜譲渡制限付株式報酬としての自己株式の処分に関するお知らせ
-- 📌 4704 トレンド｜12-18 16:15｜Trend Micro Announces Final Terms of Stock Acquisition Rights to be issued as Stock Options
-- 📌 4704 トレンド｜12-18 16:15｜ストックオプション（新株予約権）の発行内容確定に関するお知らせ
-- 📌 146A コロンビア｜12-18 16:00｜物件取得に伴う資金借入に関するお知らせ（財務上の特約が付された金銭消費貸借契約の締結）
-- 📌 146A コロンビア｜12-18 16:00｜期末配当予想の修正（増配）及び配当方針の変更に関するお知らせ
-- 📌 2602 日清オイリオ｜12-18 16:00｜Supplementary Information Regarding Today’s Announcements
-- 📌 2602 日清オイリオ｜12-18 16:00｜本日公表事項に関する補足説明について
-- 📌 2602 日清オイリオ｜12-18 16:00｜イタリアにおける子会社の増資（連結子会社化・特定子会社化）および食用油脂加工工場の新設に関するお知らせ
-- 📌 2602 日清オイリオ｜12-18 16:00｜Announcement Regarding Acquisition of Equity Interests in Boyd Station, LLC to Make It a Subsidiary
-- 📌 2602 日清オイリオ｜12-18 16:00｜Boyd Station, LLC の持分取得（子会社化）に関するお知らせ
-- 📌 2602 日清オイリオ｜12-18 16:00｜Announcement Regarding Capital Increase of Subsidiary (to Make It a Consolidated Subsidiary and a Specified Subsidiary) and Construction of a New Edib
-- 📌 4771 Ｆ＆Ｍ｜12-18 16:00｜三菱UFJ銀行の法人向けデジタル金融サービス「BizMO」利用企業に「F&M Club for BizMO」を提供へ
-- 📌 7337 ひろぎんＨＤ｜12-18 16:00｜Temporary Suspension of Provision of Tickets for Hiroshima Museum of Art Under Shareholder Benefit Program
-- 📌 7337 ひろぎんＨＤ｜12-18 16:00｜株主優待制度における「ひろしま美術館招待券」進呈の一時休止について
-- 📌 8601 大和｜12-18 16:00｜大和総研、品質管理部門に「Quality-AI課」を創設、 AIによる新たな業務運営モデルを実現
-- 📌 8601 大和｜12-18 15:30｜Daiwa Securities Group Inc. to Announce Third Quarter Earnings Results on February 1st
-- 📌 8601 大和｜12-18 15:30｜2026年度第3四半期の決算発表予定日時について
-- 📌 4751 サイバー｜12-18 15:40｜Corporate Governance Report Dec 18, 2026
-- 📌 4751 サイバー｜12-18 15:35｜コーポレート・ガバナンスに関する報告書 2026/12/18
-- 📌 2914 ＪＴ｜12-18 15:30｜Notice of Receipt of Dividend from JT's Consolidated Subsidiary
-- 📌 2914 ＪＴ｜12-18 15:30｜連結子会社からの配当金受領に関するお知らせ
-- 📌 3231 野村不ＨＤ｜12-18 15:30｜Notice Concerning the Introduction of a Shareholder Benefits Program
-- 📌 3231 野村不ＨＤ｜12-18 15:30｜株主優待制度の新設に関するお知らせ
-- 📌 3252 地主｜12-18 15:30｜個人投資家向けIRセミナー書き起こし記事（Q＆A含む）公開のお知らせ
-- 📌 3843 フリービット｜12-18 15:30｜2027年４月期 第2四半期決算説明動画 「ログミーFinance 書き起こし」記事掲載のお知らせ
-- 📌 4544 ＨＵグループ｜12-18 15:30｜Notice Concerning Cancellation of Treasury Stock
-- 📌 4544 ＨＵグループ｜12-18 15:30｜自己株式の消却に関するお知らせ
-- 📌 6080 Ｍ＆Ａキャピ｜12-18 15:30｜当社代表取締役社長が保有する株式の当社及び当社子会社の役員及び従業員に対する贈与に関するお知らせ
-- 📌 8604 野村｜12-18 15:30｜Nomura Securities Acquires Shares of SENSHUKAI CO., LTD.
-- 📌 8604 野村｜12-18 15:30｜野村證券株式会社による千趣会（コード番号8165）の取得に関するお知らせ
-- 📌 8951 ビルファンド｜12-18 15:30｜Notice of Acquisition of Domestic Real Estate Trust Beneficiary Interests (Yokohama ST Bldg.: Additional Acquisition)
-- 📌 8951 ビルファンド｜12-18 15:30｜国内不動産信託受益権の取得に関するお知らせ（横浜ＳＴビル（追加取得））
-- 📌 9007 小田急｜12-18 15:30｜(November) Monthly Report of Operations (preliminary figures)
-- 📌 9007 小田急｜12-18 15:30｜2026年11月　月次営業概況（速報）に関するお知らせ
-- 📌 9983 ファストリ｜12-18 15:30｜Notice of FAST RETAILING CO., LTD. related to the issuance of stock-based compensation stock option (share subscription rights)
-- 📌 9983 ファストリ｜12-18 15:30｜株式報酬型ストックオプション（新株予約権）の発行内容確定に関するお知らせ
-- 📌 7716 ナカニシ｜12-18 15:00｜Notice Regarding Change in Specified Subsidiary (Establishment of a Subsidiary in Vietnam)
-- 📌 7716 ナカニシ｜12-18 15:00｜特定子会社の異動（ベトナムにおける子会社設立）に関するお知らせ
-- 📌 9823 マミーマート｜12-18 15:00｜当社及びグループ会社の役員体制に関するお知らせ
+- 使用した一覧URL: https://kabutan.jp/disclosures/?kubun=&page=1〜29（12/20 20:41 以降〜2026-12-21 実行時点の掲載分 425件）・フォールバックなし・①-9へ引き渡し 0件（📢📉📊 の該当なし）
+- 🔁 8600 トモニＨＤ｜12-21 14:30｜自己株式の取得状況及び取得終了に関するお知らせ
+- 🔁 7685 バイセル｜12-21 15:30｜自己株式の取得に係る事項の決定に関するお知らせ
+- 👥 9603 ＨＩＳ｜12-21 17:30｜主要株主の異動（予定）に関するお知らせ
+- 📌 8411 みずほＦＧ｜12-21 08:45｜Consolidated Financial Statements for the First Half of Fiscal 2026 (Six months ended September 30, 2026) (Under US GAAP)
+- 📌 8411 みずほＦＧ｜12-21 08:45｜2027年3月期中間決算短信〔米国会計基準〕(連結）
+- 📌 4343 イオンファン｜12-21 10:30｜『サンリオキャラクターズ　もこすやおねむ』を12月25日（金）よりモーリーファンタジー・PALOにて展開
+- 📌 6533 オーケストラ｜12-21 10:45｜デジタルアイデンティティ、AI活用を軸に事業成長を加速。2027年に向け、クライアント企業への提供を本格化
+- 📌 147A ソラコム｜12-21 11:00｜【Wisora導入事例公開】多機能・複雑なシステムのサポート業務にAIを導入、対応工数を約25%削減
+- 📌 3769 ＧＭＯ－ＰＧ｜12-21 11:00｜Notice Concerning Controlling Shareholders, etc.
+- 📌 3769 ＧＭＯ－ＰＧ｜12-21 11:00｜支配株主等に関する事項について
+- 📌 8601 大和｜12-21 11:30｜当社が提供する「ダイワファンドラップオンライン」に係るシステムへの不正アクセスによるお客様情報の漏洩について
+- 📌 4972 綜研化学｜12-21 11:55｜株主による臨時株主総会の招集許可申立てに関するお知らせ
+- 📌 3475 グッドコムＡ｜12-21 12:00｜「ＩＲ ＴＶ」に専務取締役 東 真生樹が出演いたしました
+- 📌 3475 グッドコムＡ｜12-21 12:00｜2026年10月期 決算説明会の書き起こしを掲載いたしました
+- 📌 3475 グッドコムＡ｜12-21 12:00｜2026年10月期決算説明会の動画を掲載いたしました
+- 📌 5713 住友鉱｜12-21 14:30｜Notice regarding the Cessation of Production at Coral Bay Nickel Corporation
+- 📌 5713 住友鉱｜12-21 14:30｜Coral Bay Nickel Corporationの生産終了に関するお知らせ
+- 📌 5713 住友鉱｜12-21 14:30｜Notice Regarding the Cancellation of Treasury Stock
+- 📌 5713 住友鉱｜12-21 14:30｜自己株式の消却に関するお知らせ
+- 📌 8600 トモニＨＤ｜12-21 14:30｜Notice Concerning the Status and Completion of Acquisition of Own Shares
+- 📌 4933 Ｉｎｅ｜12-21 15:00｜臨時株主総会招集のための基準日設定に関するお知らせ
+- 📌 4933 Ｉｎｅ｜12-21 15:00｜Notice Regarding the Establishment of a Record Date for Convening an Extraordinary General Shareholders Meeting
+- 📌 7261 マツダ｜12-21 15:29｜コーポレート・ガバナンスに関する報告書 2026/12/21
+- 📌 265A Ｈｍｃｏｍｍ｜12-21 15:30｜Ｈｍｃｏｍｍ、XKANSAIソーシャルイノベーション・プログラムで最優秀賞を受賞
+- 📌 3486 グロバルＬＭ｜12-21 15:30｜販売用不動産の仕入に関するお知らせ－東京都墨田区
+- 📌 3498 霞ヶ関Ｃ｜12-21 15:30｜Notice Concerning Launch of Hotel Renovation Project in Chicago, U.S.A.
+- 📌 3498 霞ヶ関Ｃ｜12-21 15:30｜米国シカゴにおけるホテルのリノベーションプロジェクト着手に関するお知らせ
+- 📌 3556 リネットＪ｜12-21 15:30｜（開示事項の経過）株式会社マックビーヒル就労支援機構の株式取得（完全子会社化）に関するお知らせ
+- 📌 3765 ガンホー｜12-21 15:30｜Notice Regarding Withdrawal of Petition by Shareholders for Permission to Convene an Extraordinary General Meeting of Shareholders
+- 📌 3765 ガンホー｜12-21 15:30｜株主による臨時株主総会の招集許可申立ての取下げに関するお知らせ
+- 📌 4587 ペプドリ｜12-21 15:30｜PeptiDream Announces Extension of Peptide-Drug Conjugate Collaboration with MSD
+- 📌 4587 ペプドリ｜12-21 15:30｜MSD社とのペプチド―薬物複合体（PDC）の創薬に関する共同研究開発およびライセンス契約の拡大のお知らせ
+- 📌 6862 ミナトＨＤ｜12-21 15:30｜ミナトホールディングスとサンマックス・テクノロジーズが「港区ワーク・ライフ・バランス推進企業」に認定
+- 📌 7545 西松屋チェ｜12-21 15:30｜Monthly Sales Reports for December 2026, FY2/2027
+- 📌 7545 西松屋チェ｜12-21 15:30｜2027年２月期売上高前年比速報（12月度）
+- 📌 7685 バイセル｜12-21 15:30｜Notice Regarding the Determination of Matters Related to the Acquisition of Own Shares
+- 📌 8601 大和｜12-21 15:30｜Revision of the "Environmental and Social Policy Framework"
+- 📌 8601 大和｜12-21 15:30｜「環境・社会関連ポリシーフレームワーク」の改定について
+- 📌 7261 マツダ｜12-21 15:40｜Corporate Governance Report
+- 📌 3399 山岡家｜12-21 16:00｜「ラーメン山岡家福山南蔵王店」出店のお知らせ
+- 📌 4784 ＧＭＯインタ｜12-21 16:31｜（開示事項の変更）連結子会社（タイにおけるデジタルアセット事業）の異動（株式譲渡）に関するお知らせ
+- 📌 4784 ＧＭＯインタ｜12-21 16:31｜Notice Concerning Recording of Extraordinary Loss and Revisions to Full-Year Consolidated Earnings Forecast and Year-End Dividend Forecast
+- 📌 4784 ＧＭＯインタ｜12-21 16:31｜特別損失の計上並びに通期連結業績予想及び期末配当予想の修正に関するお知らせ
+- 📌 4784 ＧＭＯインタ｜12-21 16:31｜(Change in Disclosed Matter) Notice Concerning Transfer of Shares in a Consolidated Subsidiary (Digital Asset Business in Thailand)
+- 📌 3769 ＧＭＯ－ＰＧ｜12-21 16:49｜コーポレート・ガバナンスに関する報告書 2026/12/21
+- 📌 3279 ＡＰＩ｜12-21 17:00｜Notice Concerning Borrowing of Funds
+- 📌 3279 ＡＰＩ｜12-21 17:00｜資金の借入れに関するお知らせ
+- 📌 9603 ＨＩＳ｜12-21 17:30｜Notice Concerning Expected Change in Major Shareholder
+- 📌 593A ティアフォー｜12-21 18:00｜独立役員届出書
+- 📌 2503 キリンＨＤ｜12-21 19:00｜Notice Regarding Unauthorized Access at Kirin Holdings’ Subsidiary, FANCL Corporation
+- 📌 2503 キリンＨＤ｜12-21 19:00｜当社子会社（株式会社ファンケル）における不正アクセスに関するお知らせ
+- 📌 3182 オイシックス｜12-21 19:00｜高齢者施設の7割超が光熱費・食材費の高騰を実感 「給食停止の危機」も顕在化する中、過半数が「完調品」を活用
+- 📌 593A ティアフォー｜12-21 19:08｜コーポレート・ガバナンスに関する報告書 2026/12/21
 ## 総当りゲート
-### method（259）
-- PASS 57: 4434 4771 7047 5136 4743 1960 7261 7956 7545 3279 2726 6412 3349 9303 3880 8966 9627 4967 7157 460A 7747 9433 9432 3407 7832 4452 4568 9020 9201 8766 5401 4661 7203 8795 3382 4689 3197 9861 8804 2809 3087 2801 2229 2670 9007 4912 9042 9602 3397 2502 3003 9064 2503 9887 3048 9936 4704
-- PASS_DOJI 1: 9166
-- FAIL_UWAHIGE 69: 8704 212A 6418 4377 146A 4053 6387 558A 7678 7409 618A 3498 4061 3116 4887 9621 6432 3769 8022 9024 3038 6463 2433 3086 6460 4506 6141 4755 9308 3994 9434 1969 1980 6367 6861 4062 6857 6758 4307 4502 4684 1801 8802 9983 1812 7267 4911 3028 9143 3092 8113 8252 2269 2702 9021 9531 9532 2875 2810 7649 9948 7419 3563 3050 9041 2695 9022 2002 3088
-- FAIL_INSEN 132: 3374 6167 6998 6570 7480 6862 4238 5027 421A 3475 6264 135A 3915 5537 4286 147A 3675 9211 286A 9556 3556 4058 8151 9560 4441 3798 4259 3560 4175 7685 8336 8346 5741 3186 6474 4188 6914 8386 7550 8393 1968 8919 2782 4633 9069 9536 4784 7564 8233 6877 8923 3291 4272 6080 4975 9336 1662 3097 4776 4095 4043 3099 4527 4751 9843 2685 9008 7821 7337 7381 7389 8343 5831 8304 8359 8399 8544 8358 4324 8600 7173 319A 8616 8698 3131 446A 5218 1961 4063 6505 9501 6834 8035 7433 6613 6779 6762 6981 7735 6752 9960 6988 5208 6501 2802 6146 6723 9984 9202 8952 4716 8309 6963 4005 5367 1605 2914 4478 3391 4680 8282 2587 9616 7630 8276 2730 7581 4927 8218 7516 8194 408A
-### granville（139）
-- PASS 35: 2678 3252 3479 9890 1925 1928 7988 8801 2001 8253 3765 3864 4919 456A 4417 6238 7085 2326 3661 338A 8200 8153 8179 9470 436A 7504 5133 2664 8163 3182 7616 150A 9104 3377 6184
-- PASS_DOJI 1: 2432
-- FAIL_UWAHIGE 36: 4587 8697 3402 7944 8803 2429 3569 6371 4091 2206 1820 9279 7239 9823 9003 8273 2267 7181 9551 153A 6533 4972 9889 3399 3762 4343 6196 8255 4616 3753 4431 4937 4840 3843 4849 3845
-- FAIL_INSEN 67: 7995 6315 4027 4406 5411 6013 6482 8012 1945 4023 141A 9075 1938 1941 6473 3486 8934 9882 4888 8103 7716 9302 1417 6284 5423 2264 3231 5461 1860 9031 4041 1982 6072 8425 5101 9344 4611 4994 3053 7846 8173 7537 6730 8410 4544 1762 2602 7976 4228 7947 4418 9678 7128 9824 2004 3932 4933 7360 3696 8050 7083 6638 4052 8070 4192 3077 8541
-### changepoint（18）
-- PASS 1: 4493
-- FAIL_UWAHIGE 5: 6254 6866 4187 593A 6597
-- FAIL_INSEN 12: 265A 7695 7318 4368 6136 8084 9218 5590 4071 546A 4375 3993
-### universe（26）
-- PASS 3: 6594 3289 4519
-- FAIL_UWAHIGE 6: 5020 7013 7011 6920 8031 8591
-- FAIL_INSEN 17: 5802 7201 8830 8267 5713 9603 6301 7012 8951 7182 7741 8058 8306 8316 8411 8601 8604
-- 除籍（first_seen から30暦日超・SBIグループ登録解除候補）: なし（金曜の実行で除籍済み・同じ base_day）
+- **5手法**（244）
+  - PASS 91: 421A 3475 8704 135A 656A 6071 4377 9556 4053 3556 3496 8151 4477 7409 7047 9560 5136 150A 7685 3498 4188 7261 8386 8393 3116 7545 4784 7564 3769 8233 3291 6080 9024 3349 9627 2433 7381 8304 8359 8399 8544 7337 8358 8600 7173 4755 8698 3994 9434 1961 4658 7433 6758 6988 2802 9432 6146 6723 4307 7013 7832 9983 9202 9201 8952 8766 5401 7267 5367 7203 1605 8795 2914 4478 4689 3197 8282 2809 8252 2229 2587 2670 9021 2810 4912 9042 9602 3050 8218 3088 8194
+  - PASS_DOJI 2: 9166 8113
+  - FAIL_UWAHIGE 68: 6167 6998 6570 6862 5027 4434 3915 212A 6418 4286 147A 9211 286A 4771 4058 558A 4441 3798 277A 4259 3186 4887 9069 9621 4272 2726 6412 4776 4527 8966 4751 6463 6460 9008 7821 5831 4324 319A 8616 9308 1969 1980 1982 6701 9433 6613 6501 9984 4502 4684 1801 1812 4716 8309 6963 4005 3382 8058 3391 8804 2801 9531 9532 7419 7581 3003 9022 4704
+  - FAIL_INSEN 83: 3374 7480 4238 6264 5537 3675 146A 1435 6387 7678 4743 618A 3560 1960 4175 8346 5741 7550 7956 8919 2782 9536 8022 6877 8923 3279 9336 3097 3099 3880 3038 9843 2685 3086 4967 4506 7389 3131 446A 460A 5218 7747 4063 6367 6861 9501 4062 6857 8035 6762 6981 7735 9960 3407 4452 4568 9020 8802 4661 4680 9861 3028 3092 3087 2269 2702 9616 2875 7649 9948 8276 2730 3397 2502 9064 2503 4927 3563 9887 9041 2002 3048 9936
+- **グランビル**（121）
+  - PASS 37: 4406 5411 1945 141A 8803 2429 6371 6473 3569 3486 9882 7716 1417 1820 1925 1928 7988 3231 2432 8425 8253 3765 9344 3864 8173 153A 6730 8410 456A 1762 4972 9678 4418 6196 3401 3932 4192
+  - FAIL_UWAHIGE 34: 6315 4587 6013 6482 8697 4023 9075 1941 2206 6284 9823 5461 9003 1860 9031 7745 8801 6328 4544 6238 3661 436A 3762 4343 3182 7360 4616 3753 4431 4052 4840 4849 8070 3077
+  - FAIL_INSEN 50: 7995 4027 2678 8012 7944 3479 4888 8103 9302 9828 417A 9890 7239 4041 8273 2267 2001 5101 4914 5013 4611 4994 3053 7846 4919 4417 2602 7976 7085 4228 6533 338A 8200 8153 8179 9470 3399 7128 8255 2004 8163 4933 7616 3377 6184 7083 6638 3843 3845 8541
+- **変化点**（16）
+  - PASS 7: 7695 4180 6136 5590 593A 218A 546A
+  - FAIL_UWAHIGE 4: 265A 4071 4375 3993
+  - FAIL_INSEN 5: 6254 4187 4368 8084 9218
+- **常駐観測**（24）
+  - PASS 15: 5020 7201 7011 8267 7012 6920 3289 7182 8031 8306 8316 8411 8591 8601 8604
+  - FAIL_UWAHIGE 6: 6594 8830 9603 6301 8951 4519
+  - FAIL_INSEN 3: 5802 5713 7741
+- 除籍（first_seen から30暦日超・SBIグループ登録解除候補）54件: 6779 6752 6834 3252 8934 1938 4091 6072 9824 2326 5133 4937 6505 5208 7630 4911 408A 5423 7181 7537 9889 7504 2664 8050 9104 4493 6597 7318 6141 9303 1662 4061 8336 4043 6432 4975 4633 6914 8343 6474 1968 7157 4095 9143 9279 3402 9007 2264 7947 9551 3696 2695 7516 6866
 ## 機械詳細
-- 評価 442（pool 442）・SKIP 0・log 置換 1件（同一 base_day）
-- 判定: PASS 96／PASS_DOJI 2／FAIL_UWAHIGE 116／FAIL_INSEN 228／SKIP 0・金曜実行の verdict と 440/440 一致（上髭比率は Yahoo の値の微修正で 8 銘柄が ±0.04 以内で変化・判定不変）
-- 候補収集: 土曜 STF 週次採点（scored_at 12/19）の stf_kakuhen 4件を指名として取り込み（新規 2: 460A 5218／再指名 2: 212A 5136）・他の手法は金曜と同一（scored_at 12/18）・除籍 0・未マージPR由来 0・熟成由来 0件
-- ヘッドライン: PASS 全 98 件に付与（抜粋なし）・業績/値頃感の更新でヘッドラインが金曜と変わった銘柄 34件・通知抜粋 10件
-- gate_history: gate_history/2026-12-18.json は既存のためスキップ（金曜実行で作成済み・作成後不変。verdicts／nominations の追記もしない）
-- grades.json 1297銘柄/729KB・業種別PER中央値 29業種・spm 付与 1213件
-- method_score 保持 68件／null 374件
-- kabutan 新規取得: 決算ページ 4件（保有3＋新規PASS 460A）・トップページ 0件（460A は profile_cache に業態・業種あり）・50件上限の打ち切り 0
-- profile_cache 総数 1250・本夜追加 0・業種埋め戻し 0件・業態「未取得」で出た件数 1
-- earnings_log 総数 534／本夜追記 0（📊 決算発表のプール・保有該当なし）／リターン補完 0／日足が無く補完不可 331・gyoseki history 退避 0（再計算なし）
-- pool_bars.json 444銘柄/373KB（1306 含む）
-- 鮮度ゲート: 鮮度切れ除外 14件・nom_age分布 0-2:151/3-10:200/11+:91・last_seen欠損 0件
-- 記録の凍結: gate_history 既存のためスキップ・業種 付与済み424／未付与18・本夜埋め戻し 0件
-- トレンド文脈: ctx {'レンジ': 234, '合致': 55, '不一致': 94, '判定不能': 3, '不一致（長期下向き）': 56}・PASS のうち ctx 合致 13件・形態が付いた銘柄 196件（既存 440 銘柄は金曜の trend を再利用＝同じ足。新規 2 銘柄は本夜計算）
-- 3日ルール: 判定3銘柄・streak≥3 1・streak=2 0・判定不可0
-- 業種別PER中央値: 算出できた業種 29・spm を写せた銘柄 1213件
-- 開示の分類別件数（保有のみ除く）: {'📌': 47, '🔁': 1}・⚡材料後出し 26件（本夜新規 1件: 3556）
-- 権利情報: rights_cache 総数 626・本夜 配当更新 0件／優待取得 0件・不明のまま（既存値）
-- 次回決算日: 付与 241件（一覧 140/kabutan 101）／未発表 1057件・前年同期発表日 付与 867件・earnings_calendar.json 1298銘柄/206KB
-- 業績グレード: 本夜の再計算なし（📢📉📊 の該当なし・recalc_queue 追加 0件）
-- STEP 4.8 週末ブリーフ: 実行（week_open=true）
+- 評価 406（pool 405＋前夜提案のみ 1）・SKIP 0・log 追記 1件
+- 判定: PASS 150／PASS_DOJI 2／FAIL_UWAHIGE 112／FAIL_INSEN 142／SKIP 0・1306 取得 可（TOPIX 20日 +6.45%・5日 +2.42%）
+- 候補収集: {'kenmo_momentum': 16, 'kenmo_newhigh': 2, 'choruko_reversal': 26, 'stf_kakuhen': 5, 'tenbagger_x': 0, 'watch_bottoming': 0, 'ai_momentum': 6, 'ai_reversal': 3, 'sr_momentum': 5, 'sr_reversal': 4, 'dm_momentum': 1, 'dm_reversal': 12, 'an_momentum': 1, 'an_reversal': 0, 'granville_tenkan': 10, 'granville_oshime': 10, 'granville_rebound': 1, 'value_gap': 0, 'changepoint': 11}・新規 21・除籍 54・30日超の再指名で first_seen 再設定 4（5027 2810 7678 3399）・未マージPR由来 9（変化点 当夜分）・熟成由来 0件
+- ヘッドライン: PASS 全 152 件に付与（抜粋なし）・通知抜粋 10件（ラウンドロビン）
+- gate_history: gate_history/2026-12-21.json 新規作成（verdicts 406／nominations 102（新規 21／再指名 81））
+- grades.json 1298銘柄/787KB・業種別PER中央値 29業種・spm 付与 1222件
+- method_score 保持 82件／null 323件
+- kabutan 新規取得: 決算ページ 5件（保有分＋再計算 4784・656A）・トップページ 11件（静的層・業態 2＋業態 8＋業種埋め戻し 1＝取得失敗）・50件上限の打ち切り 0
+- profile_cache 総数 1259・本夜追加 10・業種埋め戻し 0件（3480 はページから業種が読めず）・残り 1件・業態「未取得」で出た件数 0
+- earnings_log 総数 534／本夜追記 0／リターン補完 9／日足が無く補完不可 285・gyoseki history 退避 0（4784 はスコア不変・656A は新規）
+- pool_bars.json 408銘柄/343KB（1306 含む）
+- 鮮度ゲート: 鮮度切れ除外 17件・nom_age分布 0-2:164/3-10:180/11+:61・last_seen欠損 0件
+- 記録の凍結: verdicts 406＝評価 406・業種 付与済み393／未付与13
+- トレンド文脈: ctx {'不一致': 123, 'レンジ': 200, '合致': 54, '判定不能': 29}・PASS のうち ctx 合致 13件・形態が付いた銘柄 191件
+- 3日ルール: 判定3銘柄・streak≥3 0・streak=2 0・判定不可0
+- 業種別PER中央値: 算出できた業種 29・母数不足 6
+- 開示の分類別件数（保有のみ除く）: {'📌': 50, '👥': 1, '🔁': 2}・⚡材料後出し 20件
+- 権利情報: rights_cache 総数 626・本夜 配当更新 1件／優待取得 0件（minkabu 優待ページが 30件すべて 403 で取得不可）・不明のまま（既存値）
+- 次回決算日: 付与 239件（一覧 138/kabutan 101）／未発表 1062件・前年同期発表日 付与 867件・earnings_calendar.json 1301銘柄/205KB
+- 📑指数: ix 付与 プール63件（out55/in8）・提案14件
+- STEP 4.8 週末ブリーフ: スキップ（week_open=false）
 - 抜粋: 通知の【通過】10件（ラウンドロビン）
-- master.json 変更行数: +5492/-5042
+- master.json 変更行数: +10119/-12048

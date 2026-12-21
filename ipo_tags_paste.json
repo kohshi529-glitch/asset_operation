@@ -1,0 +1,9 @@
+{
+ "meta": {
+  "version": 1,
+  "writer": "mentor",
+  "updated": null,
+  "note": "IPO 銘柄へのメンターの札の受け箱。メンターが ipo_docs.json を読んで中身を作り、資産運用側がメンテナンス PR で入れる。①-4 v4.4 が読み、11 か条のふるいの 2・6・7・10 条に使う（ルーティンは読むだけ）。札の無い銘柄はその条が「未」。model: stock（ストック型）／multi_store（多店舗展開型）／guarantee（保証）／other。top_share・founder: yes／no／unknown。note は 60 字以内。推奨・評価語は書かない"
+ },
+ "tags": {}
+}

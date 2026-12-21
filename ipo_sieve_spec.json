@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "version": 1,
+  "updated": "2026-12-22",
+  "note": "①-4 テンバガーX IPOチェック v4.4 の仮の値の表（11 か条のふるい・18 点の点数・条件がそろった銘柄）。数字はメンター指定（依頼仕様 v0.1・2026-12-22）で、すべて仮。直すときはメンターの指定を受けて資産運用側がメンテナンス PR で直す。ルーティンは読むだけ。正典の本文と食い違えばこのファイルが正"
+ },
+ "sieve": {
+  "must": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11
+  ],
+  "pass_min_ok": 8,
+  "semi_min_ok": 6,
+  "listed_within_days": 365,
+  "growth_periods": 3,
+  "models_ok": [
+   "stock",
+   "multi_store",
+   "guarantee"
+  ],
+  "sectors_ok": [
+   "サービス業",
+   "情報・通信業"
+  ],
+  "cap_max_oku": 200,
+  "cap_small_oku": 50,
+  "holder_min_pct": 30,
+  "holder_big_pct": 50,
+  "per_max": 40,
+  "per_low": 20,
+  "shares_drift_pct": 5
+ },
+ "score18": {
+  "bounds_id": "ipo-20261222",
+  "axes": [
+   "sales_growth",
+   "eps_growth",
+   "roe",
+   "psr",
+   "op_margin",
+   "price_per"
+  ],
+  "eps_growth": {
+   "3": ">=100",
+   "2": "50〜100",
+   "1": "15〜50 または黒字転換",
+   "0": "15 未満 または 赤字継続",
+   "cuts": [
+    100,
+    50,
+    15
+   ]
+  },
+  "roe": {
+   "3": ">=30",
+   "2": "20〜30",
+   "1": "10〜20",
+   "0": "10 未満",
+   "cuts": [
+    30,
+    20,
+    10
+   ]
+  },
+  "psr": {
+   "3": "<=1",
+   "2": "1 超〜3",
+   "1": "3 超〜6",
+   "0": "6 超",
+   "cuts": [
+    1,
+    3,
+    6
+   ]
+  },
+  "unchanged": "売上成長・営業利益率・想定価格の妥当性は v4.3 の境のまま"
+ },
+ "liquidity_note": {
+  "from_bd": 21,
+  "turnover_med_20_min_oku": 0.5,
+  "label": "売買代金が小さい"
+ },
+ "entry_watch": {
+  "stages": [
+   "通過",
+   "準通過"
+  ],
+  "per_max": 20,
+  "min_bd": 20,
+  "low10_keep_days": 5
+ },
+ "observe": {
+  "weekly_until_days": 365,
+  "move_to_history": "60 営業日を過ぎた対象外・または上場 1 年超"
+ }
+}

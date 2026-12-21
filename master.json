@@ -9596,20 +9596,21 @@
       {
         "id": "ipo_check",
         "code": "①-4",
-        "name": "テンバガーX IPO週次チェック（BB期限・週中イベント差分・変化日のみPR）",
+        "name": "テンバガーX IPO週次チェック（11 か条のふるい・届出書の材料・BB期限・経路と採点の台帳）",
         "layer": "L1",
         "schedule": "日曜 19:30 JST（cron 30 10 * * 0 UTC）",
         "status": "active",
-        "version": "v4.3",
-        "canon": "pcanon_ipo_check_20261221_0730.md",
+        "version": "v4.4",
+        "canon": "pcanon_ipo_check_20261222_0700.md",
         "writes": [
           "ipo",
           "catalyst_schedule",
           "ipo_path.json",
-          "ipo_scores.json"
+          "ipo_scores.json",
+          "ipo_docs.json"
         ],
         "depends_on": [],
-        "notes": "v4 で平日毎日→週1。JPX 第一ソース・7軸21点・三層記載様式。非営業日スキップ事故の封じ込め、遅延再実行プロトコル。v4.1 で master.json 書き出し規約を追加。 v4.3（2026-12-21）で経路台帳 ipo_path.json・軸ごとの点の台帳 ipo_scores.json・採点の取り直し・合図の条件変更（15 点以上／上場 20 営業日以上／10 日安値を割っていない）。"
+        "notes": "v4 で平日毎日→週1。JPX 第一ソース・7軸21点・三層記載様式。非営業日スキップ事故の封じ込め、遅延再実行プロトコル。v4.1 で master.json 書き出し規約を追加。 v4.3（2026-12-21）で経路台帳 ipo_path.json・軸ごとの点の台帳 ipo_scores.json・採点の取り直し・合図の条件変更（15 点以上／上場 20 営業日以上／10 日安値を割っていない）。 v4.4（2026-12-22）で目的を中長期の候補の絞り込みと入るタイミングの定点観測へ変更。11 か条のふるい（メンターの札の受け箱 ipo_tags_paste.json・仮の値の表 ipo_sieve_spec.json）・届出書の材料 ipo_docs.json・6 軸 18 点・観察を上場 1 年まで。"
       },
       {
         "id": "weekly_sync",

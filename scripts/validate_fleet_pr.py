@@ -123,6 +123,15 @@ def main():
     for line in numstat.splitlines():
         p = line.split("\t")
         if len(p) == 3: changed[p[2]] = (p[0], p[1])
+    # 2026-12-22: git の既定の差分は、長い配列の途中が消えると行の対応づけを誤り、実際の数倍の行数を出すことがある
+    # （①-7 変化点ウォッチ PR #1151: 既定 13,935 行・patience 2,057 行。中身の変更は約 2,000 行）。
+    # master.json の行数は、既定と patience の小さい方で数える（全体の再整形はどちらでも大きく出る。書式は「往復一致」で別に見る）。
+    if "master.json" in changed:
+        for line in git("diff", "--numstat", "--patience", a.base, a.head, "--", "master.json").splitlines():
+            p = line.split("\t")
+            if len(p) == 3 and p[0].isdigit() and changed["master.json"][0].isdigit():
+                if int(p[0]) + int(p[1]) < int(changed["master.json"][0]) + int(changed["master.json"][1]):
+                    changed["master.json"] = (p[0], p[1])
     if not changed: fails.append("変更ファイルがない")
     for f in changed:
         if not any(fnmatch.fnmatch(f, g) for g in pol["files"]):

@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "version": 1,
+  "updated": "2026-12-23",
+  "note": "①-8 発注前ゲート v1.51 の「選抜」の決まりの表。メンター指定（提案の流れを細くする 依頼仕様 v0.1・2026-12-23）。提案の一覧は減らさず、各提案に pick と pick_reason の印を付けるための表。外す枝の見直しは月 1 回の棚卸しで行い、メンターの指定を受けて資産運用側がメンテナンス PR で直す。ルーティンは読むだけ。正典の本文と食い違えばこのファイルが正。売買の指示・推奨ではない"
+ },
+ "watch": {
+  "file": "watch_paste.json",
+  "reason": "見ている銘柄",
+  "limit": null,
+  "apply_exclude": false,
+  "order_status_any": true
+ },
+ "top": {
+  "reason": "上位",
+  "per_entry_type": 2,
+  "entry_types": [
+   "oshime",
+   "momentum",
+   "reversal"
+  ],
+  "max_total": 6,
+  "order_status": [
+   "✅即時可"
+  ],
+  "sealed_ok": false,
+  "exclude_branches": [
+   "granville_oshime",
+   "dm_momentum",
+   "dm_reversal"
+  ],
+  "exclude_rule": "branch の配列のすべてが exclude_branches に入っている提案を候補から外す。ほかの枝も持つ提案は残る",
+  "order": [
+   "method_score の降順（null は後ろ）",
+   "2 軸の評価（理想形を先頭・過熱とトラップ疑いを最後）",
+   "1 単元のリスクの小さい順",
+   "code の昇順"
+  ]
+ }
+}

@@ -9786,8 +9786,8 @@
         "layer": "L1",
         "schedule": "平日 19:15 JST",
         "status": "active",
-        "version": "v4.7",
-        "canon": "pcanon_cp_watch_20260817_1454.md",
+        "version": "v5.0",
+        "canon": "pcanon_cpwatch_20261223_0700.md",
         "writes": [
           "changepoint_watch",
           "pipeline.runs.changepoint_watch"
@@ -9796,7 +9796,7 @@
           "s1_night_scan",
           "s2_night_scan"
         ],
-        "notes": "D1〜D5 検知器で 🔔🔔/🔔/記録のみ を判定し、次回決算日程・catalyst・市場文脈を付与。PL3 仮想建玉の約定/決済/R 集計、saas_w の連想緩和（assoc_relax・assoc_only の自然実験）を機械可読ログで記録。"
+        "notes": "D1〜D5 検知器で 🔔🔔/🔔/記録のみ を判定し、次回決算日程・catalyst・市場文脈を付与。PL3 仮想建玉の約定/決済/R 集計、saas_w の連想緩和（assoc_relax・assoc_only の自然実験）を機械可読ログで記録。 v5.0（2026-12-23）で「発火の翌日に買う型を試すタスク」から「動きの質が変わったことを状態で知らせるセンサー」へ作り替え。仮想トレード（PL3）は新規登録を止めて終端。プールはメンター監視（watch_paste.json）・SaaS テーマ・IPO の通過銘柄。プール全銘柄の状態（動き出し・継続・過熱・発火・該当なし）を changepoint_today.json に毎晩書く。"
       },
       {
         "id": "night_gate",
@@ -9805,7 +9805,7 @@
         "layer": "L1",
         "schedule": "平日 20:30 JST（cron 30 11 * * 1-5 UTC）＋日曜は手動実行（2026-08-30 運用変更）",
         "status": "active",
-        "version": "v1.30（v1.31 納品済み・反映待ち）",
+        "version": "v1.50",
         "canon": "pcanon_night_gate_20260914_2347.md",
         "writes": [
           "night_gate",
@@ -9823,7 +9823,7 @@
           "s2_night_scan",
           "cp_watch"
         ],
-        "notes": "候補プール（first_seen+30暦日在籍）を毎晩評価し、PASS/PASS_DOJI/FAIL_UWAHIGE/FAIL_INSEN/SKIP の verdict と業績（gyoseki_spec 13点）・値頃（valuation_spec）グレードを付けて発注提案（指名鮮度 nom_age>10 は提案対象外）。v1.30 で R1 指名時点スコア凍結（gate_history.nominations）・R2 全評価銘柄の verdict＋ローソク特徴（gate_history.verdicts）・R3 東証33業種セクター付与（profile_cache.sector）を記録。v1.31（納品済み）は1年足から trend/ctx/patterns を計算し verdicts 第12要素へ凍結（判定不変）。grades.json は 250KB 上限。"
+        "notes": "候補プール（first_seen+30暦日在籍）を毎晩評価し、PASS/PASS_DOJI/FAIL_UWAHIGE/FAIL_INSEN/SKIP の verdict と業績（gyoseki_spec 13点）・値頃（valuation_spec）グレードを付けて発注提案（指名鮮度 nom_age>10 は提案対象外）。v1.30 で R1 指名時点スコア凍結（gate_history.nominations）・R2 全評価銘柄の verdict＋ローソク特徴（gate_history.verdicts）・R3 東証33業種セクター付与（profile_cache.sector）を記録。v1.31（納品済み）は1年足から trend/ctx/patterns を計算し verdicts 第12要素へ凍結（判定不変）。grades.json は 250KB 上限。 v1.50（2026-12-23）で変化点の枝を停止（変化点ウォッチの発火銘柄を候補として集めない）。"
       },
       {
         "id": "watch_tracker",

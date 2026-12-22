@@ -9344,39 +9344,7 @@
         "hist_tag": null
       }
     ],
-    "an_momentum": [
-      {
-        "code": "6701",
-        "name": "NEC",
-        "branch": "an_momentum",
-        "branch_type": "method",
-        "score": 5,
-        "signals": [
-          "M3"
-        ],
-        "sector": "l2_partner",
-        "sector_label": "🤝②提携・採用層",
-        "proc": null,
-        "wave": null,
-        "close": 5706.0,
-        "dev25": 15.36,
-        "dev75": 16.19,
-        "vol_ratio20": 1.15,
-        "rsi14": 74.13,
-        "pos52w": 87.4,
-        "ret5_pct": 8.77,
-        "ret20_pct": 35.05,
-        "perfect_order": true,
-        "scored_at": "2026-12-21T19:20:00+09:00",
-        "source": "an_scan_v1.2",
-        "stage": "🍽食べ時",
-        "stage_since": "2026-12-21",
-        "sleep_days": 0,
-        "rs20": 15.45,
-        "hist_tag": null,
-        "ret_since_ref_pct": 6.04
-      }
-    ],
+    "an_momentum": [],
     "an_reversal": [],
     "sr_momentum": [
       {
@@ -10764,16 +10732,16 @@
         "fetch": "yfinance 1.9.0/py3.13.18/429x0/wait0s"
       },
       "an_scan": {
-        "run_at": "2026-12-21T19:20:00+09:00",
-        "base_day": "2026-12-21",
+        "run_at": "2026-12-22T19:25:11+09:00",
+        "base_day": "2026-12-22",
         "status": "done",
-        "n_m": 1,
+        "n_m": 0,
         "n_r": 0,
         "universe_n": 15,
         "fetched_n": 15,
-        "n_transition": 5,
+        "n_transition": 2,
         "n_ripen": 0,
-        "n_triggers": 10,
+        "n_triggers": 3,
         "phase": "post",
         "version": "v1.2"
       },
@@ -274181,95 +274149,95 @@
     "universe_n": 15,
     "fetched_n": 15,
     "skipped_n": 0,
-    "base_day": "2026-12-21",
+    "base_day": "2026-12-22",
     "period": {
       "start_day": "2026-11-02",
       "end_day": "2027-02-13",
-      "days_left": 35
+      "days_left": 34
     },
     "event": {
-      "base_day": "2026-12-21",
+      "base_day": "2026-12-22",
       "phase": "post",
       "ref_day": "2026-10-26",
       "layers": {
         "l1_beta": {
           "n": 4,
-          "med_since_ref": -4.86,
-          "med_ret1": 0.82,
-          "med_ret5": 11.0,
-          "med_ret20": 25.46,
-          "med_dev25": 8.86,
-          "above25_pct": 100.0,
+          "med_since_ref": -8.12,
+          "med_ret1": -3.43,
+          "med_ret5": 9.01,
+          "med_ret20": 5.41,
+          "med_dev25": 3.86,
+          "above25_pct": 75.0,
           "best": {
             "code": "9984",
             "name": "ソフトバンクグループ",
-            "ret_since_ref_pct": 6.03
+            "ret_since_ref_pct": 3.89
           },
           "worst": {
             "code": "4062",
             "name": "イビデン",
-            "ret_since_ref_pct": -27.86
+            "ret_since_ref_pct": -31.67
           }
         },
         "l2_partner": {
           "n": 10,
-          "med_since_ref": -1.3,
-          "med_ret1": 3.36,
-          "med_ret5": 4.96,
-          "med_ret20": 10.45,
-          "med_dev25": 5.66,
-          "above25_pct": 70.0,
+          "med_since_ref": -1.39,
+          "med_ret1": -0.09,
+          "med_ret5": 6.31,
+          "med_ret20": 8.73,
+          "med_dev25": 5.53,
+          "above25_pct": 60.0,
           "best": {
             "code": "4307",
             "name": "野村総合研究所",
-            "ret_since_ref_pct": 18.2
+            "ret_since_ref_pct": 17.48
           },
           "worst": {
             "code": "6752",
             "name": "パナソニックHD",
-            "ret_since_ref_pct": -16.22
+            "ret_since_ref_pct": -18.08
           }
         },
         "l3_direct": {
           "n": 1,
-          "med_since_ref": -0.73,
-          "med_ret1": 4.79,
-          "med_ret5": 13.7,
-          "med_ret20": 19.6,
-          "med_dev25": 12.42,
+          "med_since_ref": -3.65,
+          "med_ret1": null,
+          "med_ret5": 10.5,
+          "med_ret20": 12.63,
+          "med_dev25": 9.26,
           "above25_pct": 100.0,
           "best": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -0.73
+            "ret_since_ref_pct": -3.65
           },
           "worst": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -0.73
+            "ret_since_ref_pct": -3.65
           }
         }
       },
-      "bench_1321_since_ref": -1.31,
-      "bench_1306_since_ref": -1.74,
-      "bench_1321_ret5": 4.76,
-      "bench_1321_ret20": 8.57,
-      "bench_1306_ret5": 2.42,
-      "bench_1306_ret20": 6.45,
-      "l1_vs_nk": -3.55,
-      "l2_vs_topix": 0.44,
-      "ai_med20": 17.07,
-      "ai_base_day": "2026-12-21",
-      "l1_vs_ai20": 8.39,
+      "bench_1321_since_ref": -1.91,
+      "bench_1306_since_ref": -1.46,
+      "bench_1321_ret5": 4.83,
+      "bench_1321_ret20": 4.23,
+      "bench_1306_ret5": 3.49,
+      "bench_1306_ret20": 4.14,
+      "l1_vs_nk": -6.21,
+      "l2_vs_topix": 0.07,
+      "ai_med20": 9.23,
+      "ai_base_day": "2026-12-22",
+      "l1_vs_ai20": -3.82,
       "ant": {
         "t": "ANT",
-        "day": "2026-12-18",
+        "day": "2026-12-21",
         "first_day": "2026-11-19",
-        "close": 155.07,
+        "close": 148.5,
         "first_close": 97.17,
-        "ret_since_first_pct": 59.59,
-        "bars_n": 21,
-        "ret1_pct": 12.78,
+        "ret_since_first_pct": 52.82,
+        "bars_n": 22,
+        "ret1_pct": -4.24,
         "name_check": [
           "Anthropic, PBC",
           "Anthropic, PBC"
@@ -274282,7 +274250,7 @@
         "ipo_price": null,
         "ipo_price_reason": "公開価格未登録",
         "vs_ipo_pct": null,
-        "vs_first_pct": 59.59,
+        "vs_first_pct": 52.82,
         "mcap_usd_b": null,
         "mcap_reason": "発行済株式数未登録"
       },
@@ -274291,16 +274259,16 @@
         "Anthropic, PBC",
         "Anthropic, PBC"
       ],
-      "days_since_ref": 38,
-      "days_left": 35,
-      "us_infra_vs_l1": -13.23,
-      "us_day": "2026-12-18"
+      "days_since_ref": 39,
+      "days_left": 34,
+      "us_infra_vs_l1": -9.19,
+      "us_day": "2026-12-21"
     },
     "us_summary": {
-      "us_day": "2026-12-18",
-      "infra_med_since_ref": -18.09,
-      "investor_med_since_ref": -2.59,
-      "us_infra_vs_l1": -13.23,
+      "us_day": "2026-12-21",
+      "infra_med_since_ref": -17.31,
+      "investor_med_since_ref": -0.33,
+      "us_infra_vs_l1": -9.19,
       "fetched_n": 8
     },
     "ipo": {
@@ -274309,7 +274277,7 @@
         "label": "①-S5 観測終了",
         "date": "2027-02-13",
         "status": "confirmed",
-        "days_to": 35
+        "days_to": 34
       },
       "last_step": {
         "id": "post_t20",
@@ -274321,35 +274289,28 @@
     },
     "amazon_summary": {
       "breakeven_usd": 68.51,
-      "stake_value_usd_b": 540.28,
-      "delta_vs_book_usd_b": 301.58,
-      "pl_portion_usd_b": 117.62,
+      "stake_value_usd_b": 517.39,
+      "delta_vs_book_usd_b": 278.69,
+      "pl_portion_usd_b": 108.69,
       "ant_vs_ipo_pct": null,
-      "ant_vs_first_pct": 59.59,
-      "amzn_rel_ndx_1d": 0.34
+      "ant_vs_first_pct": 52.82,
+      "amzn_rel_ndx_1d": 1.97
     },
-    "triggers_n": 10,
+    "triggers_n": 3,
     "triggers_ids": [
-      "T1",
-      "T1",
-      "T1",
-      "T2",
       "T3",
       "T3",
-      "T4",
-      "T4",
-      "T4",
-      "T5"
+      "T4"
     ],
     "sectors": {
       "l1_beta": {
         "label": "🧬①ベータ層",
         "role": "10/27 に実際に指数を押し上げた AI・半導体大型。反応は素直で織り込みも早い",
         "n": 4,
-        "above25_pct": 100.0,
+        "above25_pct": 75.0,
         "above75_pct": 0.0,
-        "median_dev25": 8.86,
-        "median_ret20": 25.46,
+        "median_dev25": 3.86,
+        "median_ret20": 5.41,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
@@ -274368,16 +274329,16 @@
         "label": "🤝②提携・採用層",
         "role": "Anthropic との提携・採用・アクセス権が報道で名指しされた企業（出資関係なし）。名前が出た日に跳ねる型",
         "n": 10,
-        "above25_pct": 70.0,
+        "above25_pct": 60.0,
         "above75_pct": 50.0,
-        "median_dev25": 5.66,
-        "median_ret20": 10.45,
-        "signals_m": 1,
+        "median_dev25": 5.53,
+        "median_ret20": 8.73,
+        "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
         "stage_counts": {
-          "🍽": 3,
-          "🔥": 2,
+          "🍽": 4,
+          "🔥": 1,
           "🍖": 0,
           "🥩": 3,
           "🗑": 1,
@@ -274392,32 +274353,24 @@
         "n": 1,
         "above25_pct": 100.0,
         "above75_pct": 0.0,
-        "median_dev25": 12.42,
-        "median_ret20": 19.6,
+        "median_dev25": 9.26,
+        "median_ret20": 12.63,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
         "stage_counts": {
           "🍽": 0,
-          "🔥": 1,
+          "🔥": 0,
           "🍖": 0,
           "🥩": 0,
           "🗑": 0,
-          "🕸": 0,
+          "🕸": 1,
           "🐄": 0,
           "❔": 0
         }
       }
     },
     "log": [
-      {
-        "base_day": "2026-11-09",
-        "n_m": 0,
-        "n_r": 0,
-        "n_ripen": 0,
-        "n_transition": 4,
-        "phase": "pre"
-      },
       {
         "base_day": "2026-11-10",
         "n_m": 0,
@@ -274649,28 +274602,33 @@
         "n_ripen": 0,
         "n_transition": 5,
         "phase": "post"
+      },
+      {
+        "base_day": "2026-12-22",
+        "n_m": 0,
+        "n_r": 0,
+        "n_ripen": 0,
+        "n_transition": 2,
+        "phase": "post"
       }
     ],
     "stage": {
       "version": "v1.2",
-      "base_day": "2026-12-21",
+      "base_day": "2026-12-22",
       "counts": {
-        "🍽": 3,
-        "🔥": 3,
+        "🍽": 4,
+        "🔥": 1,
         "🍖": 0,
         "🥩": 3,
         "🗑": 5,
-        "🕸": 1,
+        "🕸": 2,
         "🐄": 0,
         "❔": 0
       },
       "short_history_n": 0,
       "transitions": [
-        "4704 🕸閑散→🍽食べ時",
-        "4755 🥩底練り→🕸閑散",
-        "6501 🕸閑散→🔥初動",
-        "6701 🔥初動→🍽食べ時",
-        "408A 🕸閑散→🔥初動"
+        "6501 🔥初動→🍽食べ時",
+        "408A 🔥初動→🕸閑散"
       ],
       "ripen_codes": [],
       "prev_missing": false

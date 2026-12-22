@@ -10545,8 +10545,8 @@
         "note": "今週の決算発表104件(実質)から新規候補4件(460A BRANU 9点/212A フィットイージー 8点/5136 tripla 8点/5218 オハラ 8点)。2678 アスクルは5点で閾値未満(スナップ追記なし)。前回現役446Aは窓内(残10営業日)で継続、market_mode=堅調によりAVOID→WATCHへ再判定。第3土曜のため軸Ⅲ校正なし。"
       },
       "changepoint_watch": {
-        "generated_at": "2026-12-21T19:15+09:00",
-        "trading_day": "2026-12-21",
+        "generated_at": "2026-12-22T19:15+09:00",
+        "trading_day": "2026-12-22",
         "status": "done",
         "mode": "validation",
         "spec_version": "v2.0",
@@ -10560,91 +10560,90 @@
         "evaluated": 72,
         "stale_or_unavailable": 2,
         "signals": {
-          "bell_bell": 8,
-          "bell": 3,
+          "bell_bell": 4,
+          "bell": 2,
           "sub_signal_only": 3,
           "v2_exit_warning": 2,
           "v2_climax": 2,
-          "v2_continuing": 7,
-          "v2_pl3_target": 3
+          "v2_continuing": 4,
+          "v2_pl3_target": 1
         },
-        "catalyst_found": 1,
-        "catalyst_codes": [
-          "218A"
-        ],
-        "earnings_radar_run": true,
-        "earnings_radar_note": "月曜のためSTEP2.5実施。saas_w 20銘柄: 📋カルテ候補 4443・3994・5574(2027-01-14・15営業日先)・⚠決算接近なし・日程不明17。",
+        "catalyst_found": 0,
+        "catalyst_codes": [],
+        "earnings_radar_run": false,
+        "earnings_radar_note": "火曜のためSTEP2.5は対象外(月曜のみ)。",
         "associative_propagation": {
           "triggered_today": true,
           "active": true,
-          "reason": "12-15起点のassoc_relax(4375・有効〜12-22)が有効日。saas_wの本日発火4418(D4+D5)・4180(D4)・4375(D2+D4)はいずれも緩和なしで成立→assoc_only 0件。saas_wで上方向🔔🔔(4418・4375)・日経+1.581%(+2%超でない)→新規発動(有効2026-12-22〜12-28)。"
+          "reason": "12-15起点(〜12-22)・12-21起点(〜12-28)が有効日。saas_wの🔔🔔 4375 は緩和なしで成立→assoc_only 0件。4375起点で新規発動(有効2026-12-23〜12-29)。"
         },
-        "nikkei_return_pct": 1.581,
-        "market_context": "平常日(日経+1.581%)",
+        "nikkei_return_pct": -0.692,
+        "market_context": "平常日(日経-0.692%)",
         "pl3_summary": {
-          "pending": 11,
-          "open": 10,
-          "closed": 145,
-          "nofill": 21,
+          "pending": 5,
+          "open": 15,
+          "closed": 148,
+          "nofill": 24,
           "invalid": 30,
-          "matured_of_20": 145,
+          "matured_of_20": 148,
           "new_pending_today": [
+            "PL3-2026-12-22-4498",
+            "PL3-2026-12-22-218A",
+            "PL3-2026-12-22-5136",
+            "PL3-2026-12-22-4375",
+            "PL3-2026-12-22-339A"
+          ],
+          "filled_today": [
             "PL3-2026-12-21-4441",
             "PL3-2026-12-21-8151",
             "PL3-2026-12-21-593A",
-            "PL3-2026-12-21-9211",
             "PL3-2026-12-21-7695",
             "PL3-2026-12-21-218A",
             "PL3-2026-12-21-4187",
-            "PL3-2026-12-21-8697",
             "PL3-2026-12-21-4418",
-            "PL3-2026-12-21-4375",
             "PL3-2026-12-21-4180"
           ],
-          "filled_today": [
-            "PL3-2026-12-18-5136",
-            "PL3-2026-12-18-4431",
-            "PL3-2026-12-18-8704",
-            "PL3-2026-12-18-4187",
-            "PL3-2026-12-18-9308"
-          ],
           "nofill_today": [
-            "PL3-2026-12-18-593A",
-            "PL3-2026-12-18-6080"
+            "PL3-2026-12-21-9211",
+            "PL3-2026-12-21-8697",
+            "PL3-2026-12-21-4375"
           ],
           "closed_today": [
-            "PL3-2026-12-18-9308"
+            "PL3-2026-12-18-4431",
+            "PL3-2026-12-18-4187",
+            "PL3-2026-12-21-4187"
           ],
           "alt_closed_today": [
-            "PL3-2026-12-18-9308"
+            "PL3-2026-12-18-4187",
+            "PL3-2026-12-21-4187"
           ],
           "invalid_today": [],
           "deleted_by_cap": 0,
           "backfilled": 0,
           "overall": {
-            "n": 145,
-            "win_rate": 19.3,
+            "n": 148,
+            "win_rate": 18.9,
             "avg_r": -0.44,
-            "avg_pct": -1.46
+            "avg_pct": -1.44
           },
           "by_exit_rule": {
             "trail_v1": {
-              "n": 145,
-              "win_rate": 19.3,
+              "n": 148,
+              "win_rate": 18.9,
               "avg_r": -0.44,
-              "avg_pct": -1.46,
-              "sl_rate": 42.8,
-              "avg_hold_bd": 1.73
+              "avg_pct": -1.44,
+              "sl_rate": 42.6,
+              "avg_hold_bd": 1.71
             },
             "kuzure_v2": {
               "n": 0
             }
           },
           "alt_exit_compare": {
-            "n": 38,
-            "main_avg_pct": -2.04,
-            "alt_avg_pct": -2.06,
-            "diff_pt": 0.02
+            "n": 40,
+            "main_avg_pct": -1.97,
+            "alt_avg_pct": -2.03,
+            "diff_pt": 0.07
           },
           "climax_registered": {
             "n": 14,
@@ -10653,14 +10652,14 @@
           },
           "assoc_effectiveness": {
             "n_true": 8,
-            "n_false": 137,
+            "n_false": 140,
             "assoc_null": 0,
             "verdict": "判定不能"
           }
         },
         "validation_summary": {
-          "n": 145,
-          "excluded": 131,
+          "n": 148,
+          "excluded": 134,
           "remaining": 14,
           "expectation": "外れ"
         },
@@ -10677,7 +10676,7 @@
             "last_bar": "取得不可"
           }
         ],
-        "memo": "run_at=2026-12-21T19:15+09:00(通常実行); base_day=2026-12-21(月曜)・mode=validation・spec v2.0。評価72銘柄・取得不可2(5660,7317)・ステイル0。取得は yfinance(素のquery1は429のため)。master.json往復一致W=2(末尾改行あり)。検知器は再実装し直近30営業日の log と照合: D1 27/27・D3 62/62・D4 75/75・D2 37/37(余剰4)・D5 60/61(25日線上抜け∧25日線5日変化率≥-1.5%)。日経 60,482.35→61,438.76 で +1.581%・平常日。発火14(🔔🔔8: 218A/4418/4375/8151/593A/7695/4441/4187・🔔3: 4180/9211/8697・記録のみ3: 4498⛰/6284/4475⛰)→PL3新規pending11(v2.0なら PL3 対象は 8151・4418・4180 の3件。除外=継続観察5[593A/7695/4441/9211/8697]・D3/D5なし複合3[218A/4375/4187・うち4375/4187は継続観察も])。PL3: 12-18発火のpending7→約定5(5136/4431/8704/4187/9308)・nofill2(593A/6080)・9308は約定日にSL(-0.74%)。open10・closed145。後付け評価は closed+1(9308 refire除外)のため改定前の列のみ再計算。log は30営業日保持で11-05・11-06の25件を削除(前回まで31営業日分残っていたのを是正)。保持上限120件は前回運用どおり適用せず(deleted_by_cap 0)。"
+        "memo": "run_at=2026-12-22T19:15+09:00(通常実行); base_day=2026-12-22(火曜)・mode=validation・spec v2.0。評価72銘柄・取得不可2(5660,7317)・ステイル0。取得は yfinance。master.json往復一致W=2(末尾改行あり)。検知器は log と照合: D1 25/25・D2 39/39(余剰4)・D3 47/47(余剰2)・D4 74/74・D5 60/61(余剰3)、signal 214/217 一致。trail_v1 は closed 145/145・kuzure_v2 は 38/38 を日足から再現。日経 61,438.76→61,013.60。log は30営業日保持で11-09の11件、連想系は60営業日保持で09-24の1件を削除。保持上限120件は前回運用どおり適用せず(deleted_by_cap 0)。"
       },
       "night_gate": {
         "generated_at": "2026-12-21T20:30:00+09:00",
@@ -19782,104 +19781,47 @@
     },
     "results": [
       {
-        "code": "218A",
-        "name": "Liberaware Co., Ltd.",
-        "close": 766.0,
+        "code": "4498",
+        "name": "Cybertrust Japan Co., Ltd.",
+        "close": 3070.0,
         "detectors": [
-          "D1",
-          "D4"
+          "D2"
         ],
-        "signal": "🔔🔔",
-        "vol_ratio": 4.57,
-        "dev25": 3.96,
-        "w52_pos": 11.54,
-        "excess_pct": 13.44,
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "vol_ratio": 1.41,
+        "dev25": 55.2,
+        "w52_pos": 93.58,
+        "excess_pct": 13.31,
         "beta_context": false,
         "earnings_within": null,
-        "catalyst": "その他開示",
-        "catalyst_time": "2026-12-18T15:30+09:00",
-        "catalyst_headline": "Liberaware、東京都「フィジカルAI実証事業（令和8年度第1期）」に採択～国産の自動・自律飛行ドローンとAIを組み合わせた屋内警備システムの実証開始",
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
         "relax_active": false,
         "assoc_only": false,
-        "run20": 13.15,
-        "climax": 0,
-        "refire_days": null,
-        "v2_flags": [
-          "記録のみ(D3/D5を含まない複合)"
-        ],
-        "note": "当日+15.02%・市場超過+13.44pt(平常日(日経+1.581%))。ipo_secondary_w。D1+D4。 run20=13.15%・dev25=3.96%・climax=0・refire_days=None。売買代金8.69億円・出来高20日平均比4.57倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-18 15:30「Liberaware、東京都「フィジカルAI実証事業（令和8年度第1期）」に採択～国産の自動・自律飛行ドローンとAIを組み合わせた屋内警備システムの実証開始」)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4418",
-        "name": "Japan Data Science Consortium Co Ltd.",
-        "close": 1209.0,
-        "detectors": [
-          "D4",
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "vol_ratio": 1.06,
-        "dev25": 4.94,
-        "w52_pos": 87.07,
-        "excess_pct": 9.13,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": true,
-        "assoc_only": false,
-        "run20": 1.51,
-        "climax": 0,
-        "refire_days": null,
-        "v2_flags": [],
-        "note": "当日+10.71%・市場超過+9.13pt(平常日(日経+1.581%))。saas_w。D4+D5。 run20=1.51%・dev25=4.94%・climax=0・refire_days=None。売買代金4.26億円・出来高20日平均比1.06倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-17 15:30開示「子会社への増資および特定子会社の異動に関するお知らせ」「人事について」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4375",
-        "name": "Safie Inc.",
-        "close": 742.0,
-        "detectors": [
-          "D2",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "vol_ratio": 1.68,
-        "dev25": 14.58,
-        "w52_pos": 45.09,
-        "excess_pct": 5.49,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": true,
-        "assoc_only": false,
-        "run20": 21.44,
-        "climax": 0,
-        "refire_days": 4,
+        "run20": 98.58,
+        "climax": 1,
+        "refire_days": 10,
         "v2_flags": [
           "記録のみ(D3/D5を含まない複合)",
-          "継続観察(前回発火から4営業日)"
+          "⛰クライマックス警戒",
+          "継続観察(前回発火から10営業日)"
         ],
-        "note": "当日+7.07%・市場超過+5.49pt(平常日(日経+1.581%))。saas_w。D2+D4・窓内12-15:D2。 run20=21.44%・dev25=14.58%・climax=0・refire_days=4。売買代金2.59億円・出来高20日平均比1.68倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から4営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
+        "note": "当日+12.62%・市場超過+13.31pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-21:D4。 run20=98.58%・dev25=55.2%・climax=1・refire_days=10。売買代金214.33億円・出来高20日平均比1.41倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(開示ではない・窓外): 12-21 11:18 kabutan材料 PQC関連の物色。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・⛰クライマックス警戒・継続観察(前回発火から10営業日)】",
+        "scored_at": "2026-12-22T19:15+09:00"
       },
       {
-        "code": "8151",
-        "name": "東陽テクニカ",
-        "close": 1960.0,
+        "code": "218A",
+        "name": "Liberaware Co., Ltd.",
+        "close": 804.0,
         "detectors": [
-          "D2",
-          "D3"
+          "D1"
         ],
         "signal": "🔔🔔",
-        "vol_ratio": 2.04,
-        "dev25": 7.78,
-        "w52_pos": 55.99,
-        "excess_pct": 2.56,
+        "vol_ratio": 5.95,
+        "dev25": 8.94,
+        "w52_pos": 14.77,
+        "excess_pct": 5.65,
         "beta_context": false,
         "earnings_within": null,
         "catalyst": null,
@@ -19887,165 +19829,28 @@
         "catalyst_headline": null,
         "relax_active": false,
         "assoc_only": false,
-        "run20": 14.22,
-        "climax": 0,
-        "refire_days": null,
-        "v2_flags": [],
-        "note": "当日+4.14%・市場超過+2.56pt(平常日(日経+1.581%))。shinne_w。D2+D3。 run20=14.22%・dev25=7.78%・climax=0・refire_days=None。売買代金3.51億円・出来高20日平均比2.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 10:00 kabutan材料「＜注目銘柄＞＝東陽テク、子会社化したアロカの事業機会拡大を期待」。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "593A",
-        "name": "Tier IV, Inc.",
-        "close": 1705.0,
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔🔔",
-        "vol_ratio": 0.61,
-        "dev25": -2.24,
-        "w52_pos": 28.57,
-        "excess_pct": 2.0,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 1.19,
+        "run20": 15.35,
         "climax": 0,
         "refire_days": 1,
         "v2_flags": [
+          "記録のみ(D3/D5を含まない複合)",
           "継続観察(前回発火から1営業日)"
         ],
-        "note": "当日+3.58%・市場超過+2.00pt(平常日(日経+1.581%))。ipo_secondary_w。D3・窓内12-17:D4・窓内12-18:D3。 run20=1.19%・dev25=-2.24%・climax=0・refire_days=1。売買代金20.40億円・出来高20日平均比0.61倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「コーポレート・ガバナンスに関する報告書 2026/12/21」・18:00「独立役員届出書」。【v2.0なら除外: 継続観察(前回発火から1営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
+        "note": "当日+4.96%・市場超過+5.65pt(平常日(日経-0.692%))。ipo_secondary_w。D1・窓内12-21:D1+D4。 run20=15.35%・dev25=8.94%・climax=0・refire_days=1。売買代金13.95億円・出来高20日平均比5.95倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 15:30開示 東京都「フィジカルAI実証事業」採択。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】",
+        "scored_at": "2026-12-22T19:15+09:00"
       },
       {
-        "code": "7695",
-        "name": "Reform Technology, Inc.",
-        "close": 882.0,
-        "detectors": [
-          "D3",
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "vol_ratio": 1.32,
-        "dev25": 2.62,
-        "w52_pos": 73.7,
-        "excess_pct": 1.94,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 2.08,
-        "climax": 0,
-        "refire_days": 8,
-        "v2_flags": [
-          "継続観察(前回発火から8営業日)"
-        ],
-        "note": "当日+3.52%・市場超過+1.94pt(平常日(日経+1.581%))。ipo_secondary_w。D3+D5。 run20=2.08%・dev25=2.62%・climax=0・refire_days=8。売買代金0.09億円・出来高20日平均比1.32倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「[Delayed]2Q FY2027 Financial Results Briefing Materials」。【v2.0なら除外: 継続観察(前回発火から8営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4441",
-        "name": "Tobila Systems Inc.",
-        "close": 1473.0,
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "vol_ratio": 1.04,
-        "dev25": 1.02,
-        "w52_pos": 65.04,
-        "excess_pct": 1.0,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 5.59,
-        "climax": 0,
-        "refire_days": 4,
-        "v2_flags": [
-          "継続観察(前回発火から4営業日)"
-        ],
-        "note": "当日+2.58%・市場超過+1.00pt(平常日(日経+1.581%))。shinne_w。D5・窓内12-15:D4+D5。 run20=5.59%・dev25=1.02%・climax=0・refire_days=4。売買代金0.45億円・出来高20日平均比1.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「トビラシステムズ「詐欺トレンドレポート2026」を公開」。【v2.0なら除外: 継続観察(前回発火から4営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4187",
-        "name": "Osaka Organic Chemical Industry Ltd.",
-        "close": 5250.0,
+        "code": "5136",
+        "name": "tripla Co., Ltd.",
+        "close": 2810.0,
         "detectors": [
           "D2"
         ],
         "signal": "🔔🔔",
-        "vol_ratio": 0.49,
-        "dev25": 10.28,
-        "w52_pos": 66.49,
-        "excess_pct": -0.23,
-        "beta_context": false,
-        "earnings_within": 11,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 24.7,
-        "climax": 0,
-        "refire_days": 1,
-        "v2_flags": [
-          "記録のみ(D3/D5を含まない複合)",
-          "継続観察(前回発火から1営業日)"
-        ],
-        "note": "当日+1.35%・市場超過-0.23pt(平常日(日経+1.581%))。stf_w。D2・窓内12-15:D4・窓内12-18:D2。 run20=24.7%・dev25=10.28%・climax=0・refire_days=1。売買代金3.87億円・出来高20日平均比0.49倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(個別性なし)。次回決算 2027/01/07(kabutan・11営業日後)・決算前ラン文脈(10〜20営業日)・⚠決算直前には非該当。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 13:00開示「当社酒田工場におけるオンサイトPPAによる太陽光発電設備の稼働に関するお知らせ」。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4180",
-        "name": "Ａｐｐｉｅｒ",
-        "close": 1394.0,
-        "detectors": [
-          "D4"
-        ],
-        "signal": "🔔",
-        "vol_ratio": 1.12,
-        "dev25": 1.46,
-        "w52_pos": 70.64,
-        "excess_pct": 5.08,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": true,
-        "assoc_only": false,
-        "run20": 1.68,
-        "climax": 0,
-        "refire_days": null,
-        "v2_flags": [],
-        "note": "当日+6.66%・市場超過+5.08pt(平常日(日経+1.581%))。saas_w。D4。 run20=1.68%・dev25=1.46%・climax=0・refire_days=None。売買代金13.27億円・出来高20日平均比1.12倍。D4単独で🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 13:48 kabutan材料「Ａｐｐｉｅｒ反発、機械学習分野の国際会議に論文３本が採択」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "9211",
-        "name": "f-code Inc.",
-        "close": 1111.0,
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "vol_ratio": 2.21,
-        "dev25": 4.46,
-        "w52_pos": 18.44,
-        "excess_pct": 4.43,
+        "vol_ratio": 1.51,
+        "dev25": 9.33,
+        "w52_pos": 97.51,
+        "excess_pct": 5.0,
         "beta_context": false,
         "earnings_within": null,
         "catalyst": null,
@@ -20053,112 +19858,27 @@
         "catalyst_headline": null,
         "relax_active": false,
         "assoc_only": false,
-        "run20": 10.22,
+        "run20": 11.02,
         "climax": 0,
         "refire_days": 2,
         "v2_flags": [
           "継続観察(前回発火から2営業日)"
         ],
-        "note": "当日+6.01%・市場超過+4.43pt(平常日(日経+1.581%))。ipo_secondary_w。D5・窓内12-17:D5。 run20=10.22%・dev25=4.46%・climax=0・refire_days=2。売買代金2.88億円・出来高20日平均比2.21倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「Financial Results for the Third Quarter of the Fiscal Year Ending December 31, 2026」。【v2.0なら除外: 継続観察(前回発火から2営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
+        "note": "当日+4.31%・市場超過+5.00pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-16:D3・窓内12-18:D5。 run20=11.02%・dev25=9.33%・climax=0・refire_days=2。売買代金3.28億円・出来高20日平均比1.51倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から2営業日)】",
+        "scored_at": "2026-12-22T19:15+09:00"
       },
       {
-        "code": "8697",
-        "name": "Japan Exchange Group, Inc.",
-        "close": 2213.0,
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "vol_ratio": 0.92,
-        "dev25": 1.63,
-        "w52_pos": 80.37,
-        "excess_pct": 0.73,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 8.03,
-        "climax": 0,
-        "refire_days": 16,
-        "v2_flags": [
-          "継続観察(前回発火から16営業日)"
-        ],
-        "note": "当日+2.31%・市場超過+0.73pt(平常日(日経+1.581%))。stf_w。D5。 run20=8.03%・dev25=1.63%・climax=0・refire_days=16。売買代金73.60億円・出来高20日平均比0.92倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から16営業日)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4498",
-        "name": "Cybertrust Japan Co., Ltd.",
-        "close": 2726.0,
-        "detectors": [
-          "D4"
-        ],
-        "signal": "記録のみ・⛰クライマックス警戒",
-        "vol_ratio": 1.08,
-        "dev25": 42.02,
-        "w52_pos": 83.14,
-        "excess_pct": 15.67,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 71.45,
-        "climax": 1,
-        "refire_days": 9,
-        "v2_flags": [
-          "記録のみ(D3/D5なし単独)",
-          "⛰クライマックス警戒"
-        ],
-        "note": "当日+17.25%・市場超過+15.67pt(平常日(日経+1.581%))。ipo_secondary_w。D4。 run20=71.45%・dev25=42.02%・climax=1・refire_days=9。売買代金139.32億円・出来高20日平均比1.08倍。D4単独(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 記録のみ(D3/D5なし単独)・⛰クライマックス警戒】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "6284",
-        "name": "日精エー・エス・ビー機械",
-        "close": 8950.0,
+        "code": "4375",
+        "name": "Safie Inc.",
+        "close": 758.0,
         "detectors": [
           "D2"
         ],
-        "signal": "記録のみ",
-        "vol_ratio": 1.33,
-        "dev25": 9.2,
-        "w52_pos": 67.95,
-        "excess_pct": 2.25,
-        "beta_context": false,
-        "earnings_within": null,
-        "catalyst": null,
-        "catalyst_time": null,
-        "catalyst_headline": null,
-        "relax_active": false,
-        "assoc_only": false,
-        "run20": 18.23,
-        "climax": 0,
-        "refire_days": 13,
-        "v2_flags": [
-          "出口警戒(D1∧D2/D2単独)"
-        ],
-        "note": "当日+3.83%・市場超過+2.25pt(平常日(日経+1.581%))。stf_w。D2。 run20=18.23%・dev25=9.2%・climax=0・refire_days=13。売買代金5.44億円・出来高20日平均比1.33倍。D2単独(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)】",
-        "scored_at": "2026-12-21T19:15+09:00"
-      },
-      {
-        "code": "4475",
-        "name": "Hennge K.K.",
-        "close": 3615.0,
-        "detectors": [
-          "D2"
-        ],
-        "signal": "記録のみ・⛰クライマックス警戒",
-        "vol_ratio": 0.99,
-        "dev25": 24.77,
-        "w52_pos": 93.66,
-        "excess_pct": 1.85,
+        "signal": "🔔🔔",
+        "vol_ratio": 1.53,
+        "dev25": 16.23,
+        "w52_pos": 49.12,
+        "excess_pct": 2.85,
         "beta_context": false,
         "earnings_within": null,
         "catalyst": null,
@@ -20166,30 +19886,157 @@
         "catalyst_headline": null,
         "relax_active": true,
         "assoc_only": false,
-        "run20": 52.47,
+        "run20": 24.47,
+        "climax": 0,
+        "refire_days": 1,
+        "v2_flags": [
+          "記録のみ(D3/D5を含まない複合)",
+          "継続観察(前回発火から1営業日)"
+        ],
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。saas_w。D2・窓内12-21:D2+D4。 run20=24.47%・dev25=16.23%・climax=0・refire_days=1。売買代金2.44億円・出来高20日平均比1.53倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・12-21起点)有効日だが複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】",
+        "scored_at": "2026-12-22T19:15+09:00"
+      },
+      {
+        "code": "339A",
+        "name": "プログレス・テクノロジーズ グループ",
+        "close": 710.0,
+        "detectors": [
+          "D5"
+        ],
+        "signal": "🔔",
+        "vol_ratio": 2.18,
+        "dev25": 1.54,
+        "w52_pos": 4.23,
+        "excess_pct": 2.85,
+        "beta_context": false,
+        "earnings_within": 14,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 2.01,
+        "climax": 0,
+        "refire_days": null,
+        "v2_flags": [],
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。ipo_secondary_w。D5。 run20=2.01%・dev25=1.54%・climax=0・refire_days=None。売買代金0.33億円・出来高20日平均比2.18倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算 2027-01-14(kabutan・14営業日後)・決算前ラン文脈(10〜20営業日=加点材料ではない)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0でも同じ signal・PL3対象】",
+        "scored_at": "2026-12-22T19:15+09:00"
+      },
+      {
+        "code": "3374",
+        "name": "内外テック",
+        "close": 1918.0,
+        "detectors": [
+          "D3"
+        ],
+        "signal": "🔔",
+        "vol_ratio": 0.94,
+        "dev25": 8.59,
+        "w52_pos": 50.78,
+        "excess_pct": -3.17,
+        "beta_context": false,
+        "earnings_within": null,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 18.21,
+        "climax": 0,
+        "refire_days": null,
+        "v2_flags": [
+          "下方向の発火=PL3対象外"
+        ],
+        "note": "当日-3.86%・市場超過-3.17pt(平常日(日経-0.692%))。shinne_w。D3。 run20=18.21%・dev25=8.59%・climax=0・refire_days=None。売買代金1.36億円・出来高20日平均比0.94倍。D3単独で🔔。下方向の発火(当日-3.86%)→PL3対象外・退避警報のみ。市場超過マイナス。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 下方向の発火=PL3対象外】",
+        "scored_at": "2026-12-22T19:15+09:00"
+      },
+      {
+        "code": "9888",
+        "name": "UEX LTD",
+        "close": 1772.0,
+        "detectors": [
+          "D2"
+        ],
+        "signal": "記録のみ",
+        "vol_ratio": 0.88,
+        "dev25": 13.88,
+        "w52_pos": 99.26,
+        "excess_pct": 3.78,
+        "beta_context": false,
+        "earnings_within": null,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 25.67,
+        "climax": 0,
+        "refire_days": null,
+        "v2_flags": [
+          "出口警戒(D1∧D2/D2単独)"
+        ],
+        "note": "当日+3.08%・市場超過+3.78pt(平常日(日経-0.692%))。shinne_w。D2・窓内12-17:D2・窓内12-18:D2。 run20=25.67%・dev25=13.88%・climax=0・refire_days=None。売買代金1.95億円・出来高20日平均比0.88倍。D2のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)】",
+        "scored_at": "2026-12-22T19:15+09:00"
+      },
+      {
+        "code": "4475",
+        "name": "Hennge K.K.",
+        "close": 3685.0,
+        "detectors": [
+          "D2"
+        ],
+        "signal": "記録のみ・⛰クライマックス警戒",
+        "vol_ratio": 0.6,
+        "dev25": 24.82,
+        "w52_pos": 96.06,
+        "excess_pct": 2.63,
+        "beta_context": false,
+        "earnings_within": null,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": true,
+        "assoc_only": false,
+        "run20": 50.9,
         "climax": 1,
         "refire_days": null,
         "v2_flags": [
           "出口警戒(D1∧D2/D2単独)",
           "⛰クライマックス警戒"
         ],
-        "note": "当日+3.43%・市場超過+1.85pt(平常日(日経+1.581%))。saas_w。D2・窓内12-16:D2・窓内12-17:D2・窓内12-18:D2。 run20=52.47%・dev25=24.77%・climax=1・refire_days=None。売買代金55.21億円・出来高20日平均比0.99倍。D2単独(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒】",
-        "scored_at": "2026-12-21T19:15+09:00"
+        "note": "当日+1.94%・市場超過+2.63pt(平常日(日経-0.692%))。saas_w。D2・窓内12-16:D2・窓内12-17:D2・窓内12-18:D2・窓内12-21:D2。 run20=50.9%・dev25=24.82%・climax=1・refire_days=None。売買代金34.54億円・出来高20日平均比0.60倍。D2のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒】",
+        "scored_at": "2026-12-22T19:15+09:00"
+      },
+      {
+        "code": "9343",
+        "name": "アイビス",
+        "close": 680.0,
+        "detectors": [
+          "D1"
+        ],
+        "signal": "記録のみ",
+        "vol_ratio": 3.48,
+        "dev25": 4.03,
+        "w52_pos": 37.59,
+        "excess_pct": 2.03,
+        "beta_context": false,
+        "earnings_within": null,
+        "catalyst": null,
+        "catalyst_time": null,
+        "catalyst_headline": null,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 6.58,
+        "climax": 0,
+        "refire_days": null,
+        "v2_flags": [
+          "記録のみ(D3/D5なし単独)"
+        ],
+        "note": "当日+1.34%・市場超過+2.03pt(平常日(日経-0.692%))。ipo_secondary_w。D1。 run20=6.58%・dev25=4.03%・climax=0・refire_days=None。売買代金1.39億円・出来高20日平均比3.48倍。D1のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 記録のみ(D3/D5なし単独)】",
+        "scored_at": "2026-12-22T19:15+09:00"
       }
     ],
     "log": [
-      {
-        "type": "assoc_relax",
-        "fired_on": "2026-09-24",
-        "origin_codes": [
-          "4493"
-        ],
-        "effective_from": "2026-09-25",
-        "effective_to": "2026-10-01",
-        "n225_pct": 0.7614,
-        "rule": "saas_w の🔔閾値を D3/D4/D5 のいずれかに緩和",
-        "note": "saas_wで4493が本日D2(窓内09-15のD5複合)で🔔🔔発火。日経平均+0.7614%(全面高フィルタ+2%超に非該当)のため新規の連想強化を発動。翌営業日(09-25)から5営業日間(effective_to 10-01)。直近の連想強化(09-04起点、effective_to09-11)は既に失効済みで併存なし。"
-      },
       {
         "type": "assoc_relax_suppressed",
         "fired_on": "2026-10-05",
@@ -20462,201 +20309,6 @@
         "effective_to": "2026-11-13",
         "n225_pct": -5.965,
         "rule": "saas_w の🔔閾値を D3/D4/D5 のいずれかに緩和"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "4165",
-        "pool": "ipo_secondary_w/saas_w",
-        "detectors": [
-          "D3"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 3.1,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": null,
-        "note": "当日+5.43%・市場超過+3.10pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。ipo_secondary_w/saas_w重複銘柄。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "5136",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 2.29,
-        "catalyst": "主要株主・大量保有",
-        "catalyst_time": "2026-11-06T15:53",
-        "earnings_within": null,
-        "note": "当日+4.63%・市場超過+2.29pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。材料起点: 主要株主・大量保有。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "265A",
-        "pool": "ipo_secondary_w",
-        "detectors": [
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 4.31,
-        "catalyst": "その他開示",
-        "catalyst_time": "2026-11-06T15:30",
-        "earnings_within": 4,
-        "note": "当日+6.64%・市場超過+4.31pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。決算まで4営業日(決算前ラン文脈=加点材料ではない)。材料起点: その他開示。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "6080",
-        "pool": "stf_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": true,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 0.73,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": 1,
-        "note": "当日+3.07%・市場超過+0.73pt(全面高の日・日経+2.33%)。上方向の発火・市場β文脈(割引要)。⛔PL3除外(決算1営業日前・教訓⑲)。",
-        "earnings_conflict": true
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "3091",
-        "pool": "stf_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "beta_context": true,
-        "relax_active": false,
-        "assoc_only": false,
-        "excess_pct": 1.26,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": null,
-        "note": "当日+3.60%・市場超過+1.26pt(全面高の日・日経+2.33%)。上方向の発火・市場β文脈(割引要)。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "4478",
-        "pool": "saas_w",
-        "detectors": [
-          "D2",
-          "D3"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 2.84,
-        "catalyst": "主要株主・大量保有",
-        "catalyst_time": "2026-11-09T10:58",
-        "earnings_within": 2,
-        "note": "当日+5.18%・市場超過+2.84pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。⛔PL3除外(決算2営業日前・教訓⑲)。材料起点: 主要株主・大量保有。",
-        "earnings_conflict": true
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "4443",
-        "pool": "saas_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": true,
-        "excess_pct": 3.46,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": null,
-        "note": "当日+5.79%・市場超過+3.46pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。🔗連想緩和による発火(D5のみ・D3/D4未発火)。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "4483",
-        "pool": "saas_w",
-        "detectors": [
-          "D2",
-          "D4",
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 5.19,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": null,
-        "note": "当日+7.52%・市場超過+5.19pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "3994",
-        "pool": "saas_w",
-        "detectors": [
-          "D2",
-          "D3",
-          "D4"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 7.17,
-        "catalyst": "主要株主・大量保有",
-        "catalyst_time": "2026-11-09T10:57",
-        "earnings_within": null,
-        "note": "当日+9.50%・市場超過+7.17pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。材料起点: 主要株主・大量保有。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "4180",
-        "pool": "saas_w",
-        "detectors": [
-          "D4",
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": false,
-        "excess_pct": 6.44,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": 4,
-        "note": "当日+8.78%・市場超過+6.44pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。決算まで4営業日(決算前ラン文脈=加点材料ではない)。"
-      },
-      {
-        "trading_day": "2026-11-09",
-        "code": "3923",
-        "pool": "saas_w",
-        "detectors": [
-          "D5"
-        ],
-        "signal": "🔔🔔",
-        "beta_context": false,
-        "relax_active": true,
-        "assoc_only": true,
-        "excess_pct": 4.04,
-        "catalyst": null,
-        "catalyst_time": null,
-        "earnings_within": 4,
-        "note": "当日+6.37%・市場超過+4.04pt(全面高の日・日経+2.33%)。上方向の発火・個別性あり。決算まで4営業日(決算前ラン文脈=加点材料ではない)。🔗連想緩和による発火(D5のみ・D3/D4未発火)。"
       },
       {
         "type": "assoc_relax_suppressed",
@@ -24866,6 +24518,207 @@
           "3923"
         ],
         "note": "月曜のためSTEP2.5実施。kabutan.jp/stock/ の決算発表予定日を参照。日程取得3: 4443・3994・5574 いずれも 2027-01-14(15営業日先=東証休場12/31・1/1・1/11を除外して数えた)→📋カルテ候補。⚠決算接近(3営業日以内)なし。日程不明17銘柄は推定しない。カルテ候補は事前準備の目安であり買い候補ではない・攻めの入口条件にはしない。"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "4498",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 13.31,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 98.58,
+        "dev25": 55.2,
+        "climax": 1,
+        "refire_days": 10,
+        "note": "当日+12.62%・市場超過+13.31pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-21:D4。 run20=98.58%・dev25=55.2%・climax=1・refire_days=10。売買代金214.33億円・出来高20日平均比1.41倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(開示ではない・窓外): 12-21 11:18 kabutan材料 PQC関連の物色。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・⛰クライマックス警戒・継続観察(前回発火から10営業日)】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "218A",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D1"
+        ],
+        "signal": "🔔🔔",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 5.65,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 15.35,
+        "dev25": 8.94,
+        "climax": 0,
+        "refire_days": 1,
+        "note": "当日+4.96%・市場超過+5.65pt(平常日(日経-0.692%))。ipo_secondary_w。D1・窓内12-21:D1+D4。 run20=15.35%・dev25=8.94%・climax=0・refire_days=1。売買代金13.95億円・出来高20日平均比5.95倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 15:30開示 東京都「フィジカルAI実証事業」採択。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "5136",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "🔔🔔",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 5.0,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 11.02,
+        "dev25": 9.33,
+        "climax": 0,
+        "refire_days": 2,
+        "note": "当日+4.31%・市場超過+5.00pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-16:D3・窓内12-18:D5。 run20=11.02%・dev25=9.33%・climax=0・refire_days=2。売買代金3.28億円・出来高20日平均比1.51倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から2営業日)】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "4375",
+        "pool": "saas_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "🔔🔔",
+        "beta_context": false,
+        "relax_active": true,
+        "assoc_only": false,
+        "excess_pct": 2.85,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 24.47,
+        "dev25": 16.23,
+        "climax": 0,
+        "refire_days": 1,
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。saas_w。D2・窓内12-21:D2+D4。 run20=24.47%・dev25=16.23%・climax=0・refire_days=1。売買代金2.44億円・出来高20日平均比1.53倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・12-21起点)有効日だが複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "339A",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D5"
+        ],
+        "signal": "🔔",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 2.85,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": 14,
+        "run20": 2.01,
+        "dev25": 1.54,
+        "climax": 0,
+        "refire_days": null,
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。ipo_secondary_w。D5。 run20=2.01%・dev25=1.54%・climax=0・refire_days=None。売買代金0.33億円・出来高20日平均比2.18倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算 2027-01-14(kabutan・14営業日後)・決算前ラン文脈(10〜20営業日=加点材料ではない)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0でも同じ signal・PL3対象】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "3374",
+        "pool": "shinne_w",
+        "detectors": [
+          "D3"
+        ],
+        "signal": "🔔",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": -3.17,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 18.21,
+        "dev25": 8.59,
+        "climax": 0,
+        "refire_days": null,
+        "note": "当日-3.86%・市場超過-3.17pt(平常日(日経-0.692%))。shinne_w。D3。 run20=18.21%・dev25=8.59%・climax=0・refire_days=None。売買代金1.36億円・出来高20日平均比0.94倍。D3単独で🔔。下方向の発火(当日-3.86%)→PL3対象外・退避警報のみ。市場超過マイナス。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 下方向の発火=PL3対象外】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "9888",
+        "pool": "shinne_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "記録のみ",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 3.78,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 25.67,
+        "dev25": 13.88,
+        "climax": 0,
+        "refire_days": null,
+        "note": "当日+3.08%・市場超過+3.78pt(平常日(日経-0.692%))。shinne_w。D2・窓内12-17:D2・窓内12-18:D2。 run20=25.67%・dev25=13.88%・climax=0・refire_days=None。売買代金1.95億円・出来高20日平均比0.88倍。D2のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "4475",
+        "pool": "saas_w",
+        "detectors": [
+          "D2"
+        ],
+        "signal": "記録のみ・⛰クライマックス警戒",
+        "beta_context": false,
+        "relax_active": true,
+        "assoc_only": false,
+        "excess_pct": 2.63,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 50.9,
+        "dev25": 24.82,
+        "climax": 1,
+        "refire_days": null,
+        "note": "当日+1.94%・市場超過+2.63pt(平常日(日経-0.692%))。saas_w。D2・窓内12-16:D2・窓内12-17:D2・窓内12-18:D2・窓内12-21:D2。 run20=50.9%・dev25=24.82%・climax=1・refire_days=None。売買代金34.54億円・出来高20日平均比0.60倍。D2のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 出口警戒(D1∧D2/D2単独)・⛰クライマックス警戒】"
+      },
+      {
+        "trading_day": "2026-12-22",
+        "code": "9343",
+        "pool": "ipo_secondary_w",
+        "detectors": [
+          "D1"
+        ],
+        "signal": "記録のみ",
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "excess_pct": 2.03,
+        "catalyst": null,
+        "catalyst_time": null,
+        "earnings_within": null,
+        "run20": 6.58,
+        "dev25": 4.03,
+        "climax": 0,
+        "refire_days": null,
+        "note": "当日+1.34%・市場超過+2.03pt(平常日(日経-0.692%))。ipo_secondary_w。D1。 run20=6.58%・dev25=4.03%・climax=0・refire_days=None。売買代金1.39億円・出来高20日平均比3.48倍。D1のみ(窓内含め1検知器)→記録のみ。記録のみのため決算・材料は未確認。【v2.0: 記録のみ(D3/D5なし単独)】"
+      },
+      {
+        "type": "assoc_relax",
+        "fired_on": "2026-12-22",
+        "origin_codes": [
+          "4375"
+        ],
+        "effective_from": "2026-12-23",
+        "effective_to": "2026-12-29",
+        "n225_pct": -0.692,
+        "rule": "saas_w の🔔閾値を D3/D4/D5 のいずれかに緩和",
+        "note": "saas_wで4375が上方向の🔔🔔(D2・窓内12-21のD2+D4との複合)。日経は全面高フィルタ(+2%超)に非該当のため新規の連想強化を発動。12-21起点(4418・4375・〜12-28)と重複。D1∧D2 には適用しない。"
       }
     ],
     "pl3_track": [
@@ -32306,11 +32159,11 @@
           "sl": 2018.0,
           "state": "open"
         },
-        "note": "当日+2.41%・市場超過+3.23pt(平常日(日経-0.827%))。ipo_secondary_w。D5。 run20=-2.39%・dev25=0.1%・climax=0・refire_days=None。売買代金4.26億円・出来高20日平均比1.08倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-14 15:00〜12-15場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-07 11:00開示「東京地区における開発体制強化のため新事業拠点「Frontier Lab SHINAGAWA」を開設」。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5含む)】 翌営業日に指値2086.0で仮想エントリー待ち(想定初期SL=2018.0=発火日安値基準・8%上限あり)。 [2026-12-16処理] 2026-12-16 始値2054.0・安値2029.0で約定 entry=2054.0・initial_sl=2018.0・1R=36.0・sl_atr=1949.43(参考)。 | [2026-12-16処理] open継続。次営業日適用SL=2054.0・peak=2104.0・含み損益1.31%・比較列kuzure_v2: open | [2026-12-17処理] open継続。次営業日適用SL=2054.0・peak=2180.0・含み損益5.65%・比較列kuzure_v2: open(終値2170.0≥前日安値2029.0・5日線2078.2) | [2026-12-18処理] open継続。次営業日適用SL=2068.0・peak=2200.0・含み損益4.82%・比較列kuzure_v2: open(終値2153.0≥前日安値2097.0・5日線2105.4) | [2026-12-21処理] open継続。次営業日適用SL=2079.28・peak=2212.0・含み損益7.21%・比較列kuzure_v2: open(終値2202.0≥前日安値2132.0・5日線2138.4)",
+        "note": "当日+2.41%・市場超過+3.23pt(平常日(日経-0.827%))。ipo_secondary_w。D5。 run20=-2.39%・dev25=0.1%・climax=0・refire_days=None。売買代金4.26億円・出来高20日平均比1.08倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-14 15:00〜12-15場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-07 11:00開示「東京地区における開発体制強化のため新事業拠点「Frontier Lab SHINAGAWA」を開設」。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5含む)】 翌営業日に指値2086.0で仮想エントリー待ち(想定初期SL=2018.0=発火日安値基準・8%上限あり)。 [2026-12-16処理] 2026-12-16 始値2054.0・安値2029.0で約定 entry=2054.0・initial_sl=2018.0・1R=36.0・sl_atr=1949.43(参考)。 | [2026-12-16処理] open継続。次営業日適用SL=2054.0・peak=2104.0・含み損益1.31%・比較列kuzure_v2: open | [2026-12-17処理] open継続。次営業日適用SL=2054.0・peak=2180.0・含み損益5.65%・比較列kuzure_v2: open(終値2170.0≥前日安値2029.0・5日線2078.2) | [2026-12-18処理] open継続。次営業日適用SL=2068.0・peak=2200.0・含み損益4.82%・比較列kuzure_v2: open(終値2153.0≥前日安値2097.0・5日線2105.4) | [2026-12-21処理] open継続。次営業日適用SL=2079.28・peak=2212.0・含み損益7.21%・比較列kuzure_v2: open(終値2202.0≥前日安値2132.0・5日線2138.4) | [2026-12-22処理] open継続。次営業日適用SL=2079.28・peak=2212.0・含み損益6.09%・比較列kuzure_v2: open(終値2179.0・前日安値2160.0・5日線2157.0)",
         "current_sl": 2079.28,
         "peak": 2212.0,
-        "unrealized_pnl_pct": 7.21,
-        "elapsed_bd": 3
+        "unrealized_pnl_pct": 6.09,
+        "elapsed_bd": 4
       },
       {
         "id": "PL3-2026-12-15-5136",
@@ -32483,11 +32336,11 @@
           "sl": 6820.0,
           "state": "open"
         },
-        "note": "当日+2.45%・市場超過+2.75pt(平常日(日経-0.302%))。stf_w。D5。 run20=-3.4%・dev25=1.24%・climax=0・refire_days=None。売買代金3.87億円・出来高20日平均比0.65倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-15 15:00〜12-16場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-08 14:00 2026年10月期決算(kabutan見出し: 泉州電、今期経常は3％増で2期連続最高益、前期配当を10円増額・今期は20円増配へ)。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値7110.0で仮想エントリー待ち(想定初期SL=6820.0=発火日安値基準・8%上限あり)。 [2026-12-17処理] 2026-12-17 始値7000.0・安値6990.0で約定 entry=7000.0・initial_sl=6820.0・1R=180.0・sl_atr=6514.64(参考)。 | [2026-12-17処理] open継続。次営業日適用SL=7000.0・peak=7180.0・含み損益2.0%・比較列kuzure_v2: open | [2026-12-18処理] open継続。次営業日適用SL=7000.0・peak=7240.0・含み損益1.43%・比較列kuzure_v2: open(終値7100.0≥前日安値6990.0・5日線7050.0) | [2026-12-21処理] open継続。次営業日適用SL=7000.0・peak=7240.0・含み損益1.29%・比較列kuzure_v2: open(終値7090.0≥前日安値7070.0・5日線7076.0)",
+        "note": "当日+2.45%・市場超過+2.75pt(平常日(日経-0.302%))。stf_w。D5。 run20=-3.4%・dev25=1.24%・climax=0・refire_days=None。売買代金3.87億円・出来高20日平均比0.65倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-15 15:00〜12-16場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-08 14:00 2026年10月期決算(kabutan見出し: 泉州電、今期経常は3％増で2期連続最高益、前期配当を10円増額・今期は20円増配へ)。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値7110.0で仮想エントリー待ち(想定初期SL=6820.0=発火日安値基準・8%上限あり)。 [2026-12-17処理] 2026-12-17 始値7000.0・安値6990.0で約定 entry=7000.0・initial_sl=6820.0・1R=180.0・sl_atr=6514.64(参考)。 | [2026-12-17処理] open継続。次営業日適用SL=7000.0・peak=7180.0・含み損益2.0%・比較列kuzure_v2: open | [2026-12-18処理] open継続。次営業日適用SL=7000.0・peak=7240.0・含み損益1.43%・比較列kuzure_v2: open(終値7100.0≥前日安値6990.0・5日線7050.0) | [2026-12-21処理] open継続。次営業日適用SL=7000.0・peak=7240.0・含み損益1.29%・比較列kuzure_v2: open(終値7090.0≥前日安値7070.0・5日線7076.0) | [2026-12-22処理] open継続。次営業日適用SL=7000.0・peak=7260.0・含み損益2.86%・比較列kuzure_v2: open(終値7200.0・前日安値7070.0・5日線7128.0)",
         "current_sl": 7000.0,
-        "peak": 7240.0,
-        "unrealized_pnl_pct": 1.29,
-        "elapsed_bd": 2
+        "peak": 7260.0,
+        "unrealized_pnl_pct": 2.86,
+        "elapsed_bd": 3
       },
       {
         "id": "PL3-2026-12-16-6136",
@@ -32573,11 +32426,11 @@
           "sl": 2799.0,
           "state": "open"
         },
-        "note": "当日+4.52%・市場超過+1.54pt(全面高(日経+2.986%))。stf_w。D5。 run20=6.47%・dev25=4.18%・climax=0・refire_days=7。売買代金11.63億円・出来高20日平均比0.72倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から7営業日)】 翌営業日に指値2912.0で仮想エントリー待ち(想定初期SL=2799.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値2949.0・安値2912.0で約定 entry=2912.0・initial_sl=2799.0・1R=113.0・sl_atr=2707.36(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=2818.12・peak=2998.0・含み損益0.65%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=2829.4・peak=3010.0・含み損益0.45%・比較列kuzure_v2: open(終値2925.0≥前日安値2912.0・5日線2870.8)",
+        "note": "当日+4.52%・市場超過+1.54pt(全面高(日経+2.986%))。stf_w。D5。 run20=6.47%・dev25=4.18%・climax=0・refire_days=7。売買代金11.63億円・出来高20日平均比0.72倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から7営業日)】 翌営業日に指値2912.0で仮想エントリー待ち(想定初期SL=2799.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値2949.0・安値2912.0で約定 entry=2912.0・initial_sl=2799.0・1R=113.0・sl_atr=2707.36(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=2818.12・peak=2998.0・含み損益0.65%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=2829.4・peak=3010.0・含み損益0.45%・比較列kuzure_v2: open(終値2925.0≥前日安値2912.0・5日線2870.8) | [2026-12-22処理] open継続。次営業日適用SL=2829.4・peak=3010.0・含み損益-2.4%・比較列kuzure_v2: open(崩れ（前日安値）成立=終値2842.0・前日安値2913.0・5日線2879.2→翌営業日始値で決済予定)",
         "current_sl": 2829.4,
         "peak": 3010.0,
-        "unrealized_pnl_pct": 0.45,
-        "elapsed_bd": 1
+        "unrealized_pnl_pct": -2.4,
+        "elapsed_bd": 2
       },
       {
         "id": "PL3-2026-12-17-546A",
@@ -32624,11 +32477,11 @@
           "sl": 2097.0,
           "state": "open"
         },
-        "note": "当日+4.28%・市場超過+1.29pt(全面高(日経+2.986%))。ipo_secondary_w。D3・窓内12-15:D5。 run20=2.94%・dev25=4.57%・climax=0・refire_days=2。売買代金4.70億円・出来高20日平均比1.19倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値2170.0で仮想エントリー待ち(想定初期SL=2097.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値2195.0・安値2132.0で約定 entry=2170.0・initial_sl=2097.0・1R=73.0・sl_atr=2059.0(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=2097.0・peak=2200.0・含み損益-0.78%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=2097.0・peak=2212.0・含み損益1.47%・比較列kuzure_v2: open(終値2202.0≥前日安値2132.0・5日線2138.4)",
+        "note": "当日+4.28%・市場超過+1.29pt(全面高(日経+2.986%))。ipo_secondary_w。D3・窓内12-15:D5。 run20=2.94%・dev25=4.57%・climax=0・refire_days=2。売買代金4.70億円・出来高20日平均比1.19倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値2170.0で仮想エントリー待ち(想定初期SL=2097.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値2195.0・安値2132.0で約定 entry=2170.0・initial_sl=2097.0・1R=73.0・sl_atr=2059.0(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=2097.0・peak=2200.0・含み損益-0.78%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=2097.0・peak=2212.0・含み損益1.47%・比較列kuzure_v2: open(終値2202.0≥前日安値2132.0・5日線2138.4) | [2026-12-22処理] open継続。次営業日適用SL=2097.0・peak=2212.0・含み損益0.41%・比較列kuzure_v2: open(終値2179.0・前日安値2160.0・5日線2157.0)",
         "current_sl": 2097.0,
         "peak": 2212.0,
-        "unrealized_pnl_pct": 1.47,
-        "elapsed_bd": 1
+        "unrealized_pnl_pct": 0.41,
+        "elapsed_bd": 2
       },
       {
         "id": "PL3-2026-12-17-593A",
@@ -32675,11 +32528,11 @@
           "sl": 1541.0,
           "state": "open"
         },
-        "note": "当日+2.57%・市場超過-0.42pt(全面高(日経+2.986%))。ipo_secondary_w。D4・窓内12-11:D3・窓内12-14:D3。 run20=-14.86%・dev25=-9.71%・climax=0・refire_days=3。売買代金18.34億円・出来高20日平均比0.54倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(全面高に劣後・個別性なし)。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-16 15:30「(訂正・数値データ訂正)「2026年9月期 決算短信〔日本基準〕(連結)」の一部訂正について」)。【v2.0なら除外: 継続観察(前回発火から3営業日)】 翌営業日に指値1598.0で仮想エントリー待ち(想定初期SL=1541.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値1612.0・安値1596.0で約定 entry=1598.0・initial_sl=1541.0・1R=57.0・sl_atr=1431.61(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=1598.0・peak=1680.0・含み損益3.0%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=1606.46・peak=1709.0・含み損益6.7%・比較列kuzure_v2: open(終値1705.0≥前日安値1596.0・5日線1612.4)",
-        "current_sl": 1606.46,
-        "peak": 1709.0,
-        "unrealized_pnl_pct": 6.7,
-        "elapsed_bd": 1
+        "note": "当日+2.57%・市場超過-0.42pt(全面高(日経+2.986%))。ipo_secondary_w。D4・窓内12-11:D3・窓内12-14:D3。 run20=-14.86%・dev25=-9.71%・climax=0・refire_days=3。売買代金18.34億円・出来高20日平均比0.54倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(全面高に劣後・個別性なし)。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-16 15:30「(訂正・数値データ訂正)「2026年9月期 決算短信〔日本基準〕(連結)」の一部訂正について」)。【v2.0なら除外: 継続観察(前回発火から3営業日)】 翌営業日に指値1598.0で仮想エントリー待ち(想定初期SL=1541.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値1612.0・安値1596.0で約定 entry=1598.0・initial_sl=1541.0・1R=57.0・sl_atr=1431.61(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=1598.0・peak=1680.0・含み損益3.0%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=1606.46・peak=1709.0・含み損益6.7%・比較列kuzure_v2: open(終値1705.0≥前日安値1596.0・5日線1612.4) | [2026-12-22処理] open継続。次営業日適用SL=1648.76・peak=1754.0・含み損益6.63%・比較列kuzure_v2: open(終値1704.0・前日安値1653.0・5日線1642.2)",
+        "current_sl": 1648.76,
+        "peak": 1754.0,
+        "unrealized_pnl_pct": 6.63,
+        "elapsed_bd": 2
       },
       {
         "id": "PL3-2026-12-17-9211",
@@ -32773,11 +32626,11 @@
           "sl": 1573.0,
           "state": "open"
         },
-        "note": "当日+0.64%・市場超過-2.35pt(全面高(日経+2.986%))。shinne_w。D5・窓内12-14:D5。 run20=-0.06%・dev25=0.43%・climax=0・refire_days=3。売買代金1.47億円・出来高20日平均比1.59倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(全面高に劣後・個別性なし)。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から3営業日)】 翌営業日に指値1576.0で仮想エントリー待ち(想定初期SL=1573.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値1582.0・安値1574.0で約定 entry=1576.0・initial_sl=1573.0・1R=3.0・sl_atr=1546.86(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=1576.0・peak=1595.0・含み損益1.14%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=1576.0・peak=1620.0・含み損益1.52%・比較列kuzure_v2: open(終値1600.0≥前日安値1574.0・5日線1583.0)",
+        "note": "当日+0.64%・市場超過-2.35pt(全面高(日経+2.986%))。shinne_w。D5・窓内12-14:D5。 run20=-0.06%・dev25=0.43%・climax=0・refire_days=3。売買代金1.47億円・出来高20日平均比1.59倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(全面高に劣後・個別性なし)。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-16 15:00〜12-17場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から3営業日)】 翌営業日に指値1576.0で仮想エントリー待ち(想定初期SL=1573.0=発火日安値基準・8%上限あり)。 [2026-12-18処理] 2026-12-18 始値1582.0・安値1574.0で約定 entry=1576.0・initial_sl=1573.0・1R=3.0・sl_atr=1546.86(参考)。 | [2026-12-18処理] open継続。次営業日適用SL=1576.0・peak=1595.0・含み損益1.14%・比較列kuzure_v2: open | [2026-12-21処理] open継続。次営業日適用SL=1576.0・peak=1620.0・含み損益1.52%・比較列kuzure_v2: open(終値1600.0≥前日安値1574.0・5日線1583.0) | [2026-12-22処理] open継続。次営業日適用SL=1576.0・peak=1620.0・含み損益0.89%・比較列kuzure_v2: open(崩れ（前日安値）成立=終値1590.0・前日安値1595.0・5日線1585.2→翌営業日始値で決済予定)",
         "current_sl": 1576.0,
         "peak": 1620.0,
-        "unrealized_pnl_pct": 1.52,
-        "elapsed_bd": 1
+        "unrealized_pnl_pct": 0.89,
+        "elapsed_bd": 2
       },
       {
         "id": "PL3-2026-12-18-5136",
@@ -32824,11 +32677,11 @@
           "sl": 2458.0,
           "state": "open"
         },
-        "note": "当日+6.01%・市場超過+4.81pt(平常日(日経+1.199%))。ipo_secondary_w。D5・窓内12-15:D1+D5・窓内12-16:D3。 run20=-2.67%・dev25=1.14%・climax=0・refire_days=2。売買代金2.73億円・出来高20日平均比1.45倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-17 15:00〜12-18場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-15 15:30 2026年10月期決算(kabutan見出し: トリプラ、今期経常は12％増で6期連続最高益更新へ)。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値2592.0で仮想エントリー待ち(想定初期SL=2458.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値2636.0・安値2588.0で約定 entry=2592.0・initial_sl=2458.0・1R=134.0・sl_atr=2368.07(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=2560.56・peak=2724.0・含み損益3.94%・比較列kuzure_v2: open",
-        "current_sl": 2560.56,
-        "peak": 2724.0,
-        "unrealized_pnl_pct": 3.94,
-        "elapsed_bd": 0
+        "note": "当日+6.01%・市場超過+4.81pt(平常日(日経+1.199%))。ipo_secondary_w。D5・窓内12-15:D1+D5・窓内12-16:D3。 run20=-2.67%・dev25=1.14%・climax=0・refire_days=2。売買代金2.73億円・出来高20日平均比1.45倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-17 15:00〜12-18場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-15 15:30 2026年10月期決算(kabutan見出し: トリプラ、今期経常は12％増で6期連続最高益更新へ)。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値2592.0で仮想エントリー待ち(想定初期SL=2458.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値2636.0・安値2588.0で約定 entry=2592.0・initial_sl=2458.0・1R=134.0・sl_atr=2368.07(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=2560.56・peak=2724.0・含み損益3.94%・比較列kuzure_v2: open | [2026-12-22処理] open継続。次営業日適用SL=2679.0・peak=2850.0・含み損益8.41%・比較列kuzure_v2: open(終値2810.0・前日安値2588.0・5日線2573.4)",
+        "current_sl": 2679.0,
+        "peak": 2850.0,
+        "unrealized_pnl_pct": 8.41,
+        "elapsed_bd": 1
       },
       {
         "id": "PL3-2026-12-18-4431",
@@ -32852,20 +32705,20 @@
         "exit_rule": "trail_v1",
         "fire_close": 3065.0,
         "fire_low": 2984.0,
-        "status": "open",
+        "status": "closed",
         "entry_date": "2026-12-21",
         "entry_price": 3065.0,
         "initial_sl": 2984.0,
         "sl_atr": 2824.68,
         "r_per_share": 81.0,
         "t10_date": "2027-01-06",
-        "exit_date": null,
-        "exit_price": null,
-        "exit_reason": null,
-        "r_multiple": null,
-        "pnl_pct": null,
-        "max_fav_pct": null,
-        "max_adv_pct": null,
+        "exit_date": "2026-12-22",
+        "exit_price": 3065.0,
+        "exit_reason": "建値",
+        "r_multiple": 0.0,
+        "pnl_pct": 0.0,
+        "max_fav_pct": 4.4,
+        "max_adv_pct": -1.63,
         "alt_exit": {
           "exit_date": null,
           "exit_price": null,
@@ -32875,11 +32728,7 @@
           "sl": 2984.0,
           "state": "open"
         },
-        "note": "当日+4.64%・市場超過+3.44pt(平常日(日経+1.199%))。stf_w。D4・窓内12-16:D1。 run20=-0.81%・dev25=-0.94%・climax=0・refire_days=None。売買代金4.98億円・出来高20日平均比1.32倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-17 15:00〜12-18場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-15 16:00 2027年4月期中間決算(kabutan見出し: スマレジ、上期経常が51％増益で着地・8-10月期も35％増益)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値3065.0で仮想エントリー待ち(想定初期SL=2984.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値3065.0・安値3065.0で約定 entry=3065.0・initial_sl=2984.0・1R=81.0・sl_atr=2824.68(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=3065.0・peak=3200.0・含み損益2.61%・比較列kuzure_v2: open",
-        "current_sl": 3065.0,
-        "peak": 3200.0,
-        "unrealized_pnl_pct": 2.61,
-        "elapsed_bd": 0
+        "note": "当日+4.64%・市場超過+3.44pt(平常日(日経+1.199%))。stf_w。D4・窓内12-16:D1。 run20=-0.81%・dev25=-0.94%・climax=0・refire_days=None。売買代金4.98億円・出来高20日平均比1.32倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-17 15:00〜12-18場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-15 16:00 2027年4月期中間決算(kabutan見出し: スマレジ、上期経常が51％増益で着地・8-10月期も35％増益)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値3065.0で仮想エントリー待ち(想定初期SL=2984.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値3065.0・安値3065.0で約定 entry=3065.0・initial_sl=2984.0・1R=81.0・sl_atr=2824.68(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=3065.0・peak=3200.0・含み損益2.61%・比較列kuzure_v2: open | [2026-12-22処理] 建値で決済 exit=3065.0・pnl=0.0%・R=0.0・比較列kuzure_v2: open(崩れ（前日安値）成立=終値3055.0・前日安値3065.0・5日線3007.6→翌営業日始値で決済予定)"
       },
       {
         "id": "PL3-2026-12-18-593A",
@@ -32965,11 +32814,11 @@
           "sl": 1197.0,
           "state": "open"
         },
-        "note": "当日+2.71%・市場超過+1.51pt(平常日(日経+1.199%))。shinne_w。D5。 run20=1.25%・dev25=1.49%・climax=0・refire_days=None。売買代金1.09億円・出来高20日平均比1.09倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-17 15:30「CVCファンドを通じ、自動フォークリフト「AutoFork」を開発・販売する「株式会社ハクオウロボティクス」へ出資」)。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1214.0で仮想エントリー待ち(想定初期SL=1197.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値1213.0・安値1213.0で約定 entry=1213.0・initial_sl=1197.0・1R=16.0・sl_atr=1160.5(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=1213.0・peak=1250.0・含み損益2.72%・比較列kuzure_v2: open",
+        "note": "当日+2.71%・市場超過+1.51pt(平常日(日経+1.199%))。shinne_w。D5。 run20=1.25%・dev25=1.49%・climax=0・refire_days=None。売買代金1.09億円・出来高20日平均比1.09倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-17 15:30「CVCファンドを通じ、自動フォークリフト「AutoFork」を開発・販売する「株式会社ハクオウロボティクス」へ出資」)。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1214.0で仮想エントリー待ち(想定初期SL=1197.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値1213.0・安値1213.0で約定 entry=1213.0・initial_sl=1197.0・1R=16.0・sl_atr=1160.5(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=1213.0・peak=1250.0・含み損益2.72%・比較列kuzure_v2: open | [2026-12-22処理] open継続。次営業日適用SL=1213.0・peak=1255.0・含み損益2.14%・比較列kuzure_v2: open(終値1239.0・前日安値1213.0・5日線1208.2)",
         "current_sl": 1213.0,
-        "peak": 1250.0,
-        "unrealized_pnl_pct": 2.72,
-        "elapsed_bd": 0
+        "peak": 1255.0,
+        "unrealized_pnl_pct": 2.14,
+        "elapsed_bd": 1
       },
       {
         "id": "PL3-2026-12-18-4187",
@@ -32993,34 +32842,30 @@
         "exit_rule": "trail_v1",
         "fire_close": 5180.0,
         "fire_low": 5080.0,
-        "status": "open",
+        "status": "closed",
         "entry_date": "2026-12-21",
         "entry_price": 5180.0,
         "initial_sl": 5080.0,
         "sl_atr": 4810.36,
         "r_per_share": 100.0,
         "t10_date": "2027-01-06",
-        "exit_date": null,
-        "exit_price": null,
-        "exit_reason": null,
-        "r_multiple": null,
-        "pnl_pct": null,
-        "max_fav_pct": null,
-        "max_adv_pct": null,
+        "exit_date": "2026-12-22",
+        "exit_price": 5180.0,
+        "exit_reason": "建値",
+        "r_multiple": 0.0,
+        "pnl_pct": 0.0,
+        "max_fav_pct": 2.7,
+        "max_adv_pct": -3.28,
         "alt_exit": {
-          "exit_date": null,
-          "exit_price": null,
-          "exit_reason": null,
-          "pnl_pct": null,
-          "r_multiple": null,
+          "exit_date": "2026-12-22",
+          "exit_price": 5080.0,
+          "exit_reason": "SL",
+          "pnl_pct": -1.93,
+          "r_multiple": -1.0,
           "sl": 5080.0,
-          "state": "open"
+          "state": "closed"
         },
-        "note": "当日+1.17%・市場超過-0.03pt(平常日(日経+1.199%))。stf_w。D2・窓内12-15:D4。 run20=17.73%・dev25=9.7%・climax=0・refire_days=None。売買代金4.34億円・出来高20日平均比0.53倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(個別性なし)。次回決算 2027/01/07(kabutan・12営業日後)・決算前ラン文脈(10〜20営業日)・⚠決算直前には非該当。材料: その他開示(窓内 12-18 13:00「当社酒田工場におけるオンサイトPPAによる太陽光発電設備の稼働に関するお知らせ」)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値5180.0で仮想エントリー待ち(想定初期SL=5080.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値5270.0・安値5160.0で約定 entry=5180.0・initial_sl=5080.0・1R=100.0・sl_atr=4810.36(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=5180.0・peak=5320.0・含み損益1.35%・比較列kuzure_v2: open",
-        "current_sl": 5180.0,
-        "peak": 5320.0,
-        "unrealized_pnl_pct": 1.35,
-        "elapsed_bd": 0
+        "note": "当日+1.17%・市場超過-0.03pt(平常日(日経+1.199%))。stf_w。D2・窓内12-15:D4。 run20=17.73%・dev25=9.7%・climax=0・refire_days=None。売買代金4.34億円・出来高20日平均比0.53倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(個別性なし)。次回決算 2027/01/07(kabutan・12営業日後)・決算前ラン文脈(10〜20営業日)・⚠決算直前には非該当。材料: その他開示(窓内 12-18 13:00「当社酒田工場におけるオンサイトPPAによる太陽光発電設備の稼働に関するお知らせ」)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値5180.0で仮想エントリー待ち(想定初期SL=5080.0=発火日安値基準・8%上限あり)。 [2026-12-21処理] 2026-12-21 始値5270.0・安値5160.0で約定 entry=5180.0・initial_sl=5080.0・1R=100.0・sl_atr=4810.36(参考)。 | [2026-12-21処理] open継続。次営業日適用SL=5180.0・peak=5320.0・含み損益1.35%・比較列kuzure_v2: open | [2026-12-22処理] 建値で決済 exit=5180.0・pnl=0.0%・R=0.0・比較列kuzure_v2: SL -1.93%(exit 2026-12-22 @5080.0)"
       },
       {
         "id": "PL3-2026-12-18-6080",
@@ -33130,13 +32975,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 1473.0,
         "fire_low": 1439.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 1473.0,
+        "initial_sl": 1439.0,
+        "sl_atr": 1368.75,
+        "r_per_share": 34.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33144,8 +32989,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+2.58%・市場超過+1.00pt(平常日(日経+1.581%))。shinne_w。D5・窓内12-15:D4+D5。 run20=5.59%・dev25=1.02%・climax=0・refire_days=4。売買代金0.45億円・出来高20日平均比1.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「トビラシステムズ「詐欺トレンドレポート2026」を公開」。【v2.0なら除外: 継続観察(前回発火から4営業日)】 翌営業日に指値1473.0 で仮想エントリー待ち(想定初期SL=1439.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 1439.0,
+          "state": "open"
+        },
+        "note": "当日+2.58%・市場超過+1.00pt(平常日(日経+1.581%))。shinne_w。D5・窓内12-15:D4+D5。 run20=5.59%・dev25=1.02%・climax=0・refire_days=4。売買代金0.45億円・出来高20日平均比1.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「トビラシステムズ「詐欺トレンドレポート2026」を公開」。【v2.0なら除外: 継続観察(前回発火から4営業日)】 翌営業日に指値1473.0 で仮想エントリー待ち(想定初期SL=1439.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1473.0・安値1461.0で約定 entry=1473.0・initial_sl=1439.0・1R=34.0・sl_atr=1368.75(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=1473.0・peak=1522.0・含み損益3.33%・比較列kuzure_v2: open(終値1522.0・前日安値1439.0・5日線1475.8)",
+        "current_sl": 1473.0,
+        "peak": 1522.0,
+        "unrealized_pnl_pct": 3.33,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-8151",
@@ -33170,13 +33027,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 1960.0,
         "fire_low": 1900.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 1958.0,
+        "initial_sl": 1900.0,
+        "sl_atr": 1888.14,
+        "r_per_share": 58.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33184,8 +33041,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+4.14%・市場超過+2.56pt(平常日(日経+1.581%))。shinne_w。D2+D3。 run20=14.22%・dev25=7.78%・climax=0・refire_days=None。売買代金3.51億円・出来高20日平均比2.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 10:00 kabutan材料「＜注目銘柄＞＝東陽テク、子会社化したアロカの事業機会拡大を期待」。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1960.0 で仮想エントリー待ち(想定初期SL=1900.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 1900.0,
+          "state": "open"
+        },
+        "note": "当日+4.14%・市場超過+2.56pt(平常日(日経+1.581%))。shinne_w。D2+D3。 run20=14.22%・dev25=7.78%・climax=0・refire_days=None。売買代金3.51億円・出来高20日平均比2.04倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 10:00 kabutan材料「＜注目銘柄＞＝東陽テク、子会社化したアロカの事業機会拡大を期待」。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1960.0 で仮想エントリー待ち(想定初期SL=1900.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1958.0・安値1942.0で約定 entry=1958.0・initial_sl=1900.0・1R=58.0・sl_atr=1888.14(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=1900.0・peak=1969.0・含み損益-0.31%・比較列kuzure_v2: open(終値1952.0・前日安値1900.0・5日線1906.0)",
+        "current_sl": 1900.0,
+        "peak": 1969.0,
+        "unrealized_pnl_pct": -0.31,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-593A",
@@ -33209,13 +33078,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 1705.0,
         "fire_low": 1653.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 1696.0,
+        "initial_sl": 1653.0,
+        "sl_atr": 1541.82,
+        "r_per_share": 43.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33223,8 +33092,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+3.58%・市場超過+2.00pt(平常日(日経+1.581%))。ipo_secondary_w。D3・窓内12-17:D4・窓内12-18:D3。 run20=1.19%・dev25=-2.24%・climax=0・refire_days=1。売買代金20.40億円・出来高20日平均比0.61倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「コーポレート・ガバナンスに関する報告書 2026/12/21」・18:00「独立役員届出書」。【v2.0なら除外: 継続観察(前回発火から1営業日)】 翌営業日に指値1705.0 で仮想エントリー待ち(想定初期SL=1653.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 1653.0,
+          "state": "open"
+        },
+        "note": "当日+3.58%・市場超過+2.00pt(平常日(日経+1.581%))。ipo_secondary_w。D3・窓内12-17:D4・窓内12-18:D3。 run20=1.19%・dev25=-2.24%・climax=0・refire_days=1。売買代金20.40億円・出来高20日平均比0.61倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示「コーポレート・ガバナンスに関する報告書 2026/12/21」・18:00「独立役員届出書」。【v2.0なら除外: 継続観察(前回発火から1営業日)】 翌営業日に指値1705.0 で仮想エントリー待ち(想定初期SL=1653.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1696.0・安値1681.0で約定 entry=1696.0・initial_sl=1653.0・1R=43.0・sl_atr=1541.82(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=1696.0・peak=1754.0・含み損益0.47%・比較列kuzure_v2: open(終値1704.0・前日安値1653.0・5日線1642.2)",
+        "current_sl": 1696.0,
+        "peak": 1754.0,
+        "unrealized_pnl_pct": 0.47,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-9211",
@@ -33248,7 +33129,7 @@
         "exit_rule": "trail_v1",
         "fire_close": 1111.0,
         "fire_low": 1055.0,
-        "status": "pending",
+        "status": "nofill",
         "entry_date": null,
         "entry_price": null,
         "initial_sl": null,
@@ -33263,7 +33144,7 @@
         "max_fav_pct": null,
         "max_adv_pct": null,
         "alt_exit": null,
-        "note": "当日+6.01%・市場超過+4.43pt(平常日(日経+1.581%))。ipo_secondary_w。D5・窓内12-17:D5。 run20=10.22%・dev25=4.46%・climax=0・refire_days=2。売買代金2.88億円・出来高20日平均比2.21倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「Financial Results for the Third Quarter of the Fiscal Year Ending December 31, 2026」。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値1111.0 で仮想エントリー待ち(想定初期SL=1055.0=発火日安値基準・8%上限あり)。"
+        "note": "当日+6.01%・市場超過+4.43pt(平常日(日経+1.581%))。ipo_secondary_w。D5・窓内12-17:D5。 run20=10.22%・dev25=4.46%・climax=0・refire_days=2。売買代金2.88億円・出来高20日平均比2.21倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「Financial Results for the Third Quarter of the Fiscal Year Ending December 31, 2026」。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値1111.0 で仮想エントリー待ち(想定初期SL=1055.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1128.0・安値1118.0>指値1111.0→nofill。"
       },
       {
         "id": "PL3-2026-12-21-7695",
@@ -33288,13 +33169,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 882.0,
         "fire_low": 847.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 882.0,
+        "initial_sl": 847.0,
+        "sl_atr": 852.43,
+        "r_per_share": 35.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33302,8 +33183,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+3.52%・市場超過+1.94pt(平常日(日経+1.581%))。ipo_secondary_w。D3+D5。 run20=2.08%・dev25=2.62%・climax=0・refire_days=8。売買代金0.09億円・出来高20日平均比1.32倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「[Delayed]2Q FY2027 Financial Results Briefing Materials」。【v2.0なら除外: 継続観察(前回発火から8営業日)】 翌営業日に指値882.0 で仮想エントリー待ち(想定初期SL=847.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 847.0,
+          "state": "open"
+        },
+        "note": "当日+3.52%・市場超過+1.94pt(平常日(日経+1.581%))。ipo_secondary_w。D3+D5。 run20=2.08%・dev25=2.62%・climax=0・refire_days=8。売買代金0.09億円・出来高20日平均比1.32倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外・引け後): 12-21 15:30開示(英文)「[Delayed]2Q FY2027 Financial Results Briefing Materials」。【v2.0なら除外: 継続観察(前回発火から8営業日)】 翌営業日に指値882.0 で仮想エントリー待ち(想定初期SL=847.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値886.0・安値882.0で約定 entry=882.0・initial_sl=847.0・1R=35.0・sl_atr=852.43(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=847.0・peak=896.0・含み損益1.59%・比較列kuzure_v2: open(終値896.0・前日安値847.0・5日線863.2)",
+        "current_sl": 847.0,
+        "peak": 896.0,
+        "unrealized_pnl_pct": 1.59,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-218A",
@@ -33328,13 +33221,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 766.0,
         "fire_low": 717.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 766.0,
+        "initial_sl": 717.0,
+        "sl_atr": 696.68,
+        "r_per_share": 49.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33342,8 +33235,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+15.02%・市場超過+13.44pt(平常日(日経+1.581%))。ipo_secondary_w。D1+D4。 run20=13.15%・dev25=3.96%・climax=0・refire_days=None。売買代金8.69億円・出来高20日平均比4.57倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-18 15:30「Liberaware、東京都「フィジカルAI実証事業（令和8年度第1期）」に採択～国産の自動・自律飛行ドローンとAIを組み合わせた屋内警備システムの実証開始」)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値766.0 で仮想エントリー待ち(想定初期SL=717.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 720.04,
+          "state": "open"
+        },
+        "note": "当日+15.02%・市場超過+13.44pt(平常日(日経+1.581%))。ipo_secondary_w。D1+D4。 run20=13.15%・dev25=3.96%・climax=0・refire_days=None。売買代金8.69億円・出来高20日平均比4.57倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: その他開示(窓内 12-18 15:30「Liberaware、東京都「フィジカルAI実証事業（令和8年度第1期）」に採択～国産の自動・自律飛行ドローンとAIを組み合わせた屋内警備システムの実証開始」)。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)】 翌営業日に指値766.0 で仮想エントリー待ち(想定初期SL=717.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値777.0・安値755.0で約定 entry=766.0・initial_sl=717.0・1R=49.0・sl_atr=696.68(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=790.54・peak=841.0・含み損益4.96%・比較列kuzure_v2: open(終値804.0・前日安値717.0・5日線710.6)",
+        "current_sl": 790.54,
+        "peak": 841.0,
+        "unrealized_pnl_pct": 4.96,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-4187",
@@ -33367,22 +33272,30 @@
         "exit_rule": "trail_v1",
         "fire_close": 5250.0,
         "fire_low": 5160.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
-        "exit_date": null,
-        "exit_price": null,
-        "exit_reason": null,
-        "r_multiple": null,
-        "pnl_pct": null,
-        "max_fav_pct": null,
-        "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+1.35%・市場超過-0.23pt(平常日(日経+1.581%))。stf_w。D2・窓内12-15:D4・窓内12-18:D2。 run20=24.7%・dev25=10.28%・climax=0・refire_days=1。売買代金3.87億円・出来高20日平均比0.49倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(個別性なし)。次回決算 2027/01/07(kabutan・11営業日後)・決算前ラン文脈(10〜20営業日)・⚠決算直前には非該当。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 13:00開示「当社酒田工場におけるオンサイトPPAによる太陽光発電設備の稼働に関するお知らせ」。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】 翌営業日に指値5250.0 で仮想エントリー待ち(想定初期SL=5160.0=発火日安値基準・8%上限あり)。"
+        "status": "closed",
+        "entry_date": "2026-12-22",
+        "entry_price": 5220.0,
+        "initial_sl": 5160.0,
+        "sl_atr": 4850.89,
+        "r_per_share": 60.0,
+        "t10_date": "2027-01-07",
+        "exit_date": "2026-12-22",
+        "exit_price": 5160.0,
+        "exit_reason": "SL",
+        "r_multiple": -1.0,
+        "pnl_pct": -1.15,
+        "max_fav_pct": 0.57,
+        "max_adv_pct": -4.02,
+        "alt_exit": {
+          "exit_date": "2026-12-22",
+          "exit_price": 5160.0,
+          "exit_reason": "SL",
+          "pnl_pct": -1.15,
+          "r_multiple": -1.0,
+          "sl": 5160.0,
+          "state": "closed"
+        },
+        "note": "当日+1.35%・市場超過-0.23pt(平常日(日経+1.581%))。stf_w。D2・窓内12-15:D4・窓内12-18:D2。 run20=24.7%・dev25=10.28%・climax=0・refire_days=1。売買代金3.87億円・出来高20日平均比0.49倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。市場超過マイナス(個別性なし)。次回決算 2027/01/07(kabutan・11営業日後)・決算前ラン文脈(10〜20営業日)・⚠決算直前には非該当。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 13:00開示「当社酒田工場におけるオンサイトPPAによる太陽光発電設備の稼働に関するお知らせ」。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】 翌営業日に指値5250.0 で仮想エントリー待ち(想定初期SL=5160.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値5220.0・安値5010.0で約定 entry=5220.0・initial_sl=5160.0・1R=60.0・sl_atr=4850.89(参考)。 | [2026-12-22処理] SLで決済 exit=5160.0・pnl=-1.15%・R=-1.0・比較列kuzure_v2: SL -1.15%(exit 2026-12-22 @5160.0)"
       },
       {
         "id": "PL3-2026-12-21-8697",
@@ -33406,7 +33319,7 @@
         "exit_rule": "trail_v1",
         "fire_close": 2213.0,
         "fire_low": 2185.0,
-        "status": "pending",
+        "status": "nofill",
         "entry_date": null,
         "entry_price": null,
         "initial_sl": null,
@@ -33421,7 +33334,7 @@
         "max_fav_pct": null,
         "max_adv_pct": null,
         "alt_exit": null,
-        "note": "当日+2.31%・市場超過+0.73pt(平常日(日経+1.581%))。stf_w。D5。 run20=8.03%・dev25=1.63%・climax=0・refire_days=16。売買代金73.60億円・出来高20日平均比0.92倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から16営業日)】 翌営業日に指値2213.0 で仮想エントリー待ち(想定初期SL=2185.0=発火日安値基準・8%上限あり)。"
+        "note": "当日+2.31%・市場超過+0.73pt(平常日(日経+1.581%))。stf_w。D5。 run20=8.03%・dev25=1.63%・climax=0・refire_days=16。売買代金73.60億円・出来高20日平均比0.92倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性は限定的。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から16営業日)】 翌営業日に指値2213.0 で仮想エントリー待ち(想定初期SL=2185.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値2230.0・安値2227.5>指値2213.0→nofill。"
       },
       {
         "id": "PL3-2026-12-21-4418",
@@ -33446,13 +33359,13 @@
         "exit_rule": "trail_v1",
         "fire_close": 1209.0,
         "fire_low": 1130.0,
-        "status": "pending",
-        "entry_date": null,
-        "entry_price": null,
-        "initial_sl": null,
-        "sl_atr": null,
-        "r_per_share": null,
-        "t10_date": null,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 1209.0,
+        "initial_sl": 1130.0,
+        "sl_atr": 1085.14,
+        "r_per_share": 79.0,
+        "t10_date": "2027-01-07",
         "exit_date": null,
         "exit_price": null,
         "exit_reason": null,
@@ -33460,8 +33373,20 @@
         "pnl_pct": null,
         "max_fav_pct": null,
         "max_adv_pct": null,
-        "alt_exit": null,
-        "note": "当日+10.71%・市場超過+9.13pt(平常日(日経+1.581%))。saas_w。D4+D5。 run20=1.51%・dev25=4.94%・climax=0・refire_days=None。売買代金4.26億円・出来高20日平均比1.06倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-17 15:30開示「子会社への増資および特定子会社の異動に関するお知らせ」「人事について」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1209.0 で仮想エントリー待ち(想定初期SL=1130.0=発火日安値基準・8%上限あり)。"
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 1136.46,
+          "state": "open"
+        },
+        "note": "当日+10.71%・市場超過+9.13pt(平常日(日経+1.581%))。saas_w。D4+D5。 run20=1.51%・dev25=4.94%・climax=0・refire_days=None。売買代金4.26億円・出来高20日平均比1.06倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-17 15:30開示「子会社への増資および特定子会社の異動に関するお知らせ」「人事について」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1209.0 で仮想エントリー待ち(想定初期SL=1130.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1216.0・安値1199.0で約定 entry=1209.0・initial_sl=1130.0・1R=79.0・sl_atr=1085.14(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=1169.36・peak=1244.0・含み損益0.08%・比較列kuzure_v2: open(終値1210.0・前日安値1130.0・5日線1141.6)",
+        "current_sl": 1169.36,
+        "peak": 1244.0,
+        "unrealized_pnl_pct": 0.08,
+        "elapsed_bd": 0
       },
       {
         "id": "PL3-2026-12-21-4375",
@@ -33486,7 +33411,7 @@
         "exit_rule": "trail_v1",
         "fire_close": 742.0,
         "fire_low": 707.0,
-        "status": "pending",
+        "status": "nofill",
         "entry_date": null,
         "entry_price": null,
         "initial_sl": null,
@@ -33501,7 +33426,7 @@
         "max_fav_pct": null,
         "max_adv_pct": null,
         "alt_exit": null,
-        "note": "当日+7.07%・市場超過+5.49pt(平常日(日経+1.581%))。saas_w。D2+D4・窓内12-15:D2。 run20=21.44%・dev25=14.58%・climax=0・refire_days=4。売買代金2.59億円・出来高20日平均比1.68倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から4営業日)】 翌営業日に指値742.0 で仮想エントリー待ち(想定初期SL=707.0=発火日安値基準・8%上限あり)。"
+        "note": "当日+7.07%・市場超過+5.49pt(平常日(日経+1.581%))。saas_w。D2+D4・窓内12-15:D2。 run20=21.44%・dev25=14.58%・climax=0・refire_days=4。売買代金2.59億円・出来高20日平均比1.68倍。5営業日内に2検知器以上成立で🔔🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から4営業日)】 翌営業日に指値742.0 で仮想エントリー待ち(想定初期SL=707.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値752.0・安値744.0>指値742.0→nofill。"
       },
       {
         "id": "PL3-2026-12-21-4180",
@@ -33525,6 +33450,57 @@
         "exit_rule": "trail_v1",
         "fire_close": 1394.0,
         "fire_low": 1337.0,
+        "status": "open",
+        "entry_date": "2026-12-22",
+        "entry_price": 1388.0,
+        "initial_sl": 1337.0,
+        "sl_atr": 1286.86,
+        "r_per_share": 51.0,
+        "t10_date": "2027-01-07",
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "alt_exit": {
+          "exit_date": null,
+          "exit_price": null,
+          "exit_reason": null,
+          "pnl_pct": null,
+          "r_multiple": null,
+          "sl": 1337.0,
+          "state": "open"
+        },
+        "note": "当日+6.66%・市場超過+5.08pt(平常日(日経+1.581%))。saas_w。D4。 run20=1.68%・dev25=1.46%・climax=0・refire_days=None。売買代金13.27億円・出来高20日平均比1.12倍。D4単独で🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 13:48 kabutan材料「Ａｐｐｉｅｒ反発、機械学習分野の国際会議に論文３本が採択」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1394.0 で仮想エントリー待ち(想定初期SL=1337.0=発火日安値基準・8%上限あり)。 [2026-12-22処理] 2026-12-22 始値1388.0・安値1345.0で約定 entry=1388.0・initial_sl=1337.0・1R=51.0・sl_atr=1286.86(参考)。 | [2026-12-22処理] open継続。次営業日適用SL=1337.0・peak=1402.0・含み損益0.72%・比較列kuzure_v2: open(終値1398.0・前日安値1337.0・5日線1338.6)",
+        "current_sl": 1337.0,
+        "peak": 1402.0,
+        "unrealized_pnl_pct": 0.72,
+        "elapsed_bd": 0
+      },
+      {
+        "id": "PL3-2026-12-22-4498",
+        "code": "4498",
+        "name": "Cybertrust Japan Co., Ltd.",
+        "pool": "ipo_secondary_w",
+        "fire_date": "2026-12-22",
+        "signal": "🔔🔔・⛰クライマックス警戒",
+        "detectors": [
+          "D2"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 98.58,
+        "dev25": 55.2,
+        "climax": 1,
+        "refire_days": 10,
+        "exit_rule": "trail_v1",
+        "fire_close": 3070.0,
+        "fire_low": 2832.0,
         "status": "pending",
         "entry_date": null,
         "entry_price": null,
@@ -33540,26 +33516,183 @@
         "max_fav_pct": null,
         "max_adv_pct": null,
         "alt_exit": null,
-        "note": "当日+6.66%・市場超過+5.08pt(平常日(日経+1.581%))。saas_w。D4。 run20=1.68%・dev25=1.46%・climax=0・refire_days=None。売買代金13.27億円・出来高20日平均比1.12倍。D4単独で🔔(saas_w規則)。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-18 15:00〜12-21場中)に適時開示なし(テクニカル起点)。参考(開示ではない): 12-21 13:48 kabutan材料「Ａｐｐｉｅｒ反発、機械学習分野の国際会議に論文３本が採択」。連想強化(12-15起点・4375・〜12-22)有効日だがD3/D4単独・複合で緩和なしでも成立→assoc_only=false。【v2.0でも同じ signal・PL3対象(climax=0・refire なし・D3/D5を含む)】 翌営業日に指値1394.0 で仮想エントリー待ち(想定初期SL=1337.0=発火日安値基準・8%上限あり)。"
+        "note": "当日+12.62%・市場超過+13.31pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-21:D4。 run20=98.58%・dev25=55.2%・climax=1・refire_days=10。売買代金214.33億円・出来高20日平均比1.41倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(開示ではない・窓外): 12-21 11:18 kabutan材料 PQC関連の物色。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・⛰クライマックス警戒・継続観察(前回発火から10営業日)】 翌営業日に指値3070.0で仮想エントリー待ち(想定初期SL=2832.0=発火日安値基準)。"
+      },
+      {
+        "id": "PL3-2026-12-22-218A",
+        "code": "218A",
+        "name": "Liberaware Co., Ltd.",
+        "pool": "ipo_secondary_w",
+        "fire_date": "2026-12-22",
+        "signal": "🔔🔔",
+        "detectors": [
+          "D1"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 15.35,
+        "dev25": 8.94,
+        "climax": 0,
+        "refire_days": 1,
+        "exit_rule": "trail_v1",
+        "fire_close": 804.0,
+        "fire_low": 755.0,
+        "status": "pending",
+        "entry_date": null,
+        "entry_price": null,
+        "initial_sl": null,
+        "sl_atr": null,
+        "r_per_share": null,
+        "t10_date": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "alt_exit": null,
+        "note": "当日+4.96%・市場超過+5.65pt(平常日(日経-0.692%))。ipo_secondary_w。D1・窓内12-21:D1+D4。 run20=15.35%・dev25=8.94%・climax=0・refire_days=1。売買代金13.95億円・出来高20日平均比5.95倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。参考(窓外): 12-18 15:30開示 東京都「フィジカルAI実証事業」採択。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】 翌営業日に指値804.0で仮想エントリー待ち(想定初期SL=755.0=発火日安値基準)。"
+      },
+      {
+        "id": "PL3-2026-12-22-5136",
+        "code": "5136",
+        "name": "tripla Co., Ltd.",
+        "pool": "ipo_secondary_w",
+        "fire_date": "2026-12-22",
+        "signal": "🔔🔔",
+        "detectors": [
+          "D2"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 11.02,
+        "dev25": 9.33,
+        "climax": 0,
+        "refire_days": 2,
+        "exit_rule": "trail_v1",
+        "fire_close": 2810.0,
+        "fire_low": 2742.0,
+        "status": "pending",
+        "entry_date": null,
+        "entry_price": null,
+        "initial_sl": null,
+        "sl_atr": null,
+        "r_per_share": null,
+        "t10_date": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "alt_exit": null,
+        "note": "当日+4.31%・市場超過+5.00pt(平常日(日経-0.692%))。ipo_secondary_w。D2・窓内12-16:D3・窓内12-18:D5。 run20=11.02%・dev25=9.33%・climax=0・refire_days=2。売買代金3.28億円・出来高20日平均比1.51倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0なら除外: 継続観察(前回発火から2営業日)】 翌営業日に指値2810.0で仮想エントリー待ち(想定初期SL=2742.0=発火日安値基準)。"
+      },
+      {
+        "id": "PL3-2026-12-22-4375",
+        "code": "4375",
+        "name": "Safie Inc.",
+        "pool": "saas_w",
+        "fire_date": "2026-12-22",
+        "signal": "🔔🔔",
+        "detectors": [
+          "D2"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": true,
+        "assoc_only": false,
+        "run20": 24.47,
+        "dev25": 16.23,
+        "climax": 0,
+        "refire_days": 1,
+        "exit_rule": "trail_v1",
+        "fire_close": 758.0,
+        "fire_low": 744.0,
+        "status": "pending",
+        "entry_date": null,
+        "entry_price": null,
+        "initial_sl": null,
+        "sl_atr": null,
+        "r_per_share": null,
+        "t10_date": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "alt_exit": null,
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。saas_w。D2・窓内12-21:D2+D4。 run20=24.47%・dev25=16.23%・climax=0・refire_days=1。売買代金2.44億円・出来高20日平均比1.53倍。5営業日内に2検知器以上成立で🔔🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算日程不明(kabutan未掲載)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。連想強化(12-15起点・12-21起点)有効日だが複合で緩和なしでも成立→assoc_only=false。【v2.0なら除外: 記録のみ(D3/D5を含まない複合)・継続観察(前回発火から1営業日)】 翌営業日に指値758.0で仮想エントリー待ち(想定初期SL=744.0=発火日安値基準)。"
+      },
+      {
+        "id": "PL3-2026-12-22-339A",
+        "code": "339A",
+        "name": "プログレス・テクノロジーズ グループ",
+        "pool": "ipo_secondary_w",
+        "fire_date": "2026-12-22",
+        "signal": "🔔",
+        "detectors": [
+          "D5"
+        ],
+        "catalyst": null,
+        "catalyst_time": null,
+        "beta_context": false,
+        "relax_active": false,
+        "assoc_only": false,
+        "run20": 2.01,
+        "dev25": 1.54,
+        "climax": 0,
+        "refire_days": null,
+        "exit_rule": "trail_v1",
+        "fire_close": 710.0,
+        "fire_low": 690.0,
+        "status": "pending",
+        "entry_date": null,
+        "entry_price": null,
+        "initial_sl": null,
+        "sl_atr": null,
+        "r_per_share": null,
+        "t10_date": null,
+        "exit_date": null,
+        "exit_price": null,
+        "exit_reason": null,
+        "r_multiple": null,
+        "pnl_pct": null,
+        "max_fav_pct": null,
+        "max_adv_pct": null,
+        "alt_exit": null,
+        "note": "当日+2.16%・市場超過+2.85pt(平常日(日経-0.692%))。ipo_secondary_w。D5。 run20=2.01%・dev25=1.54%・climax=0・refire_days=None。売買代金0.33億円・出来高20日平均比2.18倍。D5単独で🔔。上方向の発火→PL3対象(v4.8規則)。個別性あり。次回決算 2027-01-14(kabutan・14営業日後)・決算前ラン文脈(10〜20営業日=加点材料ではない)。材料: 窓内(12-21 15:00〜12-22場中)に適時開示なし(テクニカル起点)。【v2.0でも同じ signal・PL3対象】 翌営業日に指値710.0で仮想エントリー待ち(想定初期SL=690.0=発火日安値基準)。"
       }
     ],
     "validation": {
       "spec_version": "v2.0",
-      "as_of": "2026-12-21",
-      "n": 145,
-      "target": "pl3_track status=closed 145件(HEROZ型3発火 4382の10-13・10-16・10-21を含む・重複計上なし)",
+      "as_of": "2026-12-22",
+      "n": 148,
+      "target": "pl3_track status=closed 148件(HEROZ型3発火 4382の10-13・10-16・10-21を含む・重複計上なし)",
       "excluded": {
         "climax": 14,
-        "refire": 130,
-        "signal": 32,
-        "total": 131,
+        "refire": 131,
+        "signal": 35,
+        "total": 134,
         "first_reason": {
-          "refire": 117,
-          "climax": 14
+          "refire": 118,
+          "climax": 14,
+          "signal": 2
         },
         "signal_breakdown": {
           "D3/D5なし単独": 13,
-          "D3/D5を含まない複合": 7,
+          "D3/D5を含まない複合": 10,
           "出口警戒(D1∧D2/D2単独)": 12
         }
       },
@@ -33567,12 +33700,12 @@
       "table": {
         "all": {
           "before": {
-            "n": 145,
-            "avg_pct": -1.46,
-            "median_pct": -1.55,
-            "win_rate": 19.3,
-            "sl_rate": 42.8,
-            "avg_hold_bd": 1.73
+            "n": 148,
+            "avg_pct": -1.44,
+            "median_pct": -1.52,
+            "win_rate": 18.9,
+            "sl_rate": 42.6,
+            "avg_hold_bd": 1.71
           },
           "after_1_2_3_5": {
             "n": 14,
@@ -33645,12 +33778,12 @@
         },
         "stf_w": {
           "before": {
-            "n": 35,
-            "avg_pct": -0.25,
-            "median_pct": -0.58,
-            "win_rate": 31.4,
-            "sl_rate": 37.1,
-            "avg_hold_bd": 2.8
+            "n": 38,
+            "avg_pct": -0.26,
+            "median_pct": -0.44,
+            "win_rate": 28.9,
+            "sl_rate": 36.8,
+            "avg_hold_bd": 2.63
           },
           "after_1_2_3_5": {
             "n": 2,
@@ -33786,39 +33919,64 @@
       "expectation": {
         "spec": "対象半減・勝率3割台後半",
         "result": "外れ",
-        "detail": "本線: 残り14件(対象145件中131件除外=約90%減)・勝率14.3%・+4・6 勝率28.6%(n=14)。log限定の感度は前回値(11-30時点)を保持"
+        "detail": "本線: 残り14件(対象148件中134件除外=約91%減)・勝率14.3%・+4・6 勝率28.6%(n=14)。log限定の感度は前回値(11-30時点)を保持"
       },
       "method": "run20=close[D]/close[D-20]-1・dev25=25日線乖離(発火日)。refire=同code の直近🔔/🔔🔔からの営業日(log ∪ 日足からv4.8規則で再構成・方向問わず)。signal再判定はレコードの detectors(窓内含む)に v2.0 規則。+4・6 は記録済みの entry_date/entry_price から SL=max(発火日安値, entry×0.94) 固定・kuzure_v2(約定翌日から 終値<前日安値 or 終値<5日線→翌日始値、t10_date で終値)を日足で再走行。SLは約定日の安値も判定(trail_v1 の記録と同じ扱い・107/107 一致を確認) 【12-14】refire は各レコードの refire_days(≤20)を使用(12-11保存値の除外120/残り12を再現確認)。signal_breakdown のラベルは本日の再実装(D1∧D2∧D4 を『D3/D5を含まない複合』に分類)で 13/7/12(前回 13/5/14・合計32は一致)",
       "note": "後付け評価・断定しない。閾値はその場で変えない",
       "kuzure_v2_all": {
-        "n": 142,
-        "avg_pct": -1.84,
-        "median_pct": -2.06,
-        "win_rate": 23.2,
-        "sl_rate": 58.5,
-        "avg_hold_bd": 2.01,
-        "note": "全142件を base_day 時点で日足再走行(SL=max(発火日安値, entry×0.94)・約定日の安値もSL判定)。sl_rate は exit_reason=SL の比率。本日の実装で12-15時点(134件)を再計算すると avg/median/win/hold は保存値と一致(sl_rate は実装間で揺れがある指標)。※2026-12-18: 本日 closed 2件(4441・9211)は比較列 kuzure_v2 でもともに SL(-6.00%・-1.59%)。全件の再走行はせず n=142 時点の値を据え置き ※2026-12-21: 本日 closed 1件(9308)は比較列 kuzure_v2 でも約定日SL(-0.74%)。全件の再走行はせず n=142 時点の値を据え置き"
+        "n": 147,
+        "avg_pct": -1.86,
+        "median_pct": -2.01,
+        "win_rate": 22.4,
+        "sl_rate": 59.9,
+        "avg_hold_bd": 1.97,
+        "note": "closed 148件のうち kuzure_v2 で決済済みの147件を 2026-12-22 時点で日足再走行(未決済1件は除く)。同じ実装で前回値(n=142)の再現を確認済み"
       },
       "diff_from_prev": {
-        "prev_as_of": "2026-12-18",
-        "n": "144→145",
+        "prev_as_of": "2026-12-21",
+        "n": "145→148",
         "added_closed": [
           {
-            "id": "PL3-2026-12-18-9308",
-            "pool": "shinne_w",
-            "pnl_pct": -0.74,
-            "exit_reason": "SL",
-            "refire_days": 8,
+            "id": "PL3-2026-12-18-4431",
+            "pool": "stf_w",
+            "pnl_pct": 0.0,
+            "exit_reason": "建値",
+            "refire_days": null,
             "climax": 0,
             "excluded_by": [
-              "refire"
+              "signal"
             ],
-            "kuzure_v2_if_applied": -0.74
+            "kuzure_v2_if_applied": null
+          },
+          {
+            "id": "PL3-2026-12-18-4187",
+            "pool": "stf_w",
+            "pnl_pct": 0.0,
+            "exit_reason": "建値",
+            "refire_days": null,
+            "climax": 0,
+            "excluded_by": [
+              "signal"
+            ],
+            "kuzure_v2_if_applied": -1.93
+          },
+          {
+            "id": "PL3-2026-12-21-4187",
+            "pool": "stf_w",
+            "pnl_pct": -1.15,
+            "exit_reason": "SL",
+            "refire_days": 1,
+            "climax": 0,
+            "excluded_by": [
+              "refire",
+              "signal"
+            ],
+            "kuzure_v2_if_applied": -1.15
           }
         ],
         "remaining": "14→14",
-        "excluded_total": "130→131",
-        "method": "2026-12-21: 本日 closed 1件(PL3-2026-12-18-9308 約定日SL -0.74%)を追加。refire_days=8(≤20)で改定2により除外のため、改定1〜3・5後/＋4・6 の表と heroz は不変。改定前の列(全体・プール別)のみ再計算(前回144件の値を本日の実装で完全再現してから更新・プールは pool 文字列の先頭で帰属)。"
+        "excluded_total": "131→134",
+        "method": "2026-12-22: 表は全件を日足から再計算(前回145件の表を再現確認してから更新)。追加分は全て除外のため改定後の列と heroz は不変。signal 除外数は前回の32に追加分を加算"
       }
     }
   },

@@ -9826,7 +9826,7 @@
         "layer": "L1",
         "schedule": "平日 20:30 JST（cron 30 11 * * 1-5 UTC）＋日曜は手動実行（2026-08-30 運用変更）",
         "status": "active",
-        "version": "v1.50",
+        "version": "v1.51",
         "canon": "pcanon_night_gate_20260914_2347.md",
         "writes": [
           "night_gate",
@@ -9844,7 +9844,7 @@
           "s2_night_scan",
           "cp_watch"
         ],
-        "notes": "候補プール（first_seen+30暦日在籍）を毎晩評価し、PASS/PASS_DOJI/FAIL_UWAHIGE/FAIL_INSEN/SKIP の verdict と業績（gyoseki_spec 13点）・値頃（valuation_spec）グレードを付けて発注提案（指名鮮度 nom_age>10 は提案対象外）。v1.30 で R1 指名時点スコア凍結（gate_history.nominations）・R2 全評価銘柄の verdict＋ローソク特徴（gate_history.verdicts）・R3 東証33業種セクター付与（profile_cache.sector）を記録。v1.31（納品済み）は1年足から trend/ctx/patterns を計算し verdicts 第12要素へ凍結（判定不変）。grades.json は 250KB 上限。 v1.50（2026-12-23）で変化点の枝を停止（変化点ウォッチの発火銘柄を候補として集めない）。"
+        "notes": "候補プール（first_seen+30暦日在籍）を毎晩評価し、PASS/PASS_DOJI/FAIL_UWAHIGE/FAIL_INSEN/SKIP の verdict と業績（gyoseki_spec 13点）・値頃（valuation_spec）グレードを付けて発注提案（指名鮮度 nom_age>10 は提案対象外）。v1.30 で R1 指名時点スコア凍結（gate_history.nominations）・R2 全評価銘柄の verdict＋ローソク特徴（gate_history.verdicts）・R3 東証33業種セクター付与（profile_cache.sector）を記録。v1.31（納品済み）は1年足から trend/ctx/patterns を計算し verdicts 第12要素へ凍結（判定不変）。grades.json は 250KB 上限。 v1.50（2026-12-23）で変化点の枝を停止（変化点ウォッチの発火銘柄を候補として集めない）。 v1.51（2026-12-23）で提案に選抜の印（pick・pick_reason）を追加、選ぶ演習（PL5）の模擬テンプレの生成を停止、通知は選抜だけ。決まりの表は pick_spec.json。"
       },
       {
         "id": "watch_tracker",
@@ -9853,7 +9853,7 @@
         "layer": "L1",
         "schedule": "日曜〜金曜 21:30 JST（cron 30 12 * * 0-5 UTC・①-8 の即マージ後）",
         "status": "active",
-        "version": "v1.1",
+        "version": "v1.3",
         "canon": "pcanon_watch_tracker_20260910_0744.md",
         "writes": [
           "watchlist",
@@ -9862,7 +9862,7 @@
         "depends_on": [
           "night_gate"
         ],
-        "notes": "①-8 の提案を型で分類し数営業日にわたり日足で追跡（ma25/ma5/last_close を保持）。表示は候補ボード board.html の 👀ウォッチタブが master.json.watchlist をライブ描画（v1.1 でボードHTML生成・Drive保存を廃止）。日曜夜は翌月曜のための準備実行。"
+        "notes": "①-8 の提案を型で分類し数営業日にわたり日足で追跡（ma25/ma5/last_close を保持）。表示は候補ボード board.html の 👀ウォッチタブが master.json.watchlist をライブ描画（v1.1 でボードHTML生成・Drive保存を廃止）。日曜夜は翌月曜のための準備実行。 v1.3（2026-12-23）で新規の監視は ①-8 の選抜だけに。通知は選抜から入った銘柄だけ。"
       },
       {
         "id": "eval_update",
@@ -9887,14 +9887,14 @@
         "name": "急騰未検出ログ（週次: 急騰銘柄の in_pool / deep_dive 監査・カバレッジ改善の材料）",
         "layer": "L1",
         "schedule": "毎週土曜 13:00 JST（cron 0 4 * * 6 UTC）",
-        "status": "active",
+        "status": "retired",
         "version": "v1（復元版）",
         "canon": "pcanon_surge_log_20260909_1328.md",
         "writes": [
           "surge_log.json（master.json には書かない・読み取り専用）"
         ],
         "depends_on": [],
-        "notes": "kabutan の当日ランキング（ストップ高・値上がり率上位）を母集団に、候補プール在籍率と取りこぼし主因（overlay_eligible 等）を週次集計。統計目的で売買候補は提示しない。原プロンプトは ①-12 登録時の上書きで失われ、surge_log.json の notes から復元（正典は復元版）。発火時刻は 2026-09-15 にユーザー確認済み（土曜 13:00）。"
+        "notes": "kabutan の当日ランキング（ストップ高・値上がり率上位）を母集団に、候補プール在籍率と取りこぼし主因（overlay_eligible 等）を週次集計。統計目的で売買候補は提示しない。原プロンプトは ①-12 登録時の上書きで失われ、surge_log.json の notes から復元（正典は復元版）。発火時刻は 2026-09-15 にユーザー確認済み（土曜 13:00）。 2026-12-23 停止（Kohshi さんの決定。提案を細くする方針の下で、広く集める流れの網羅率を測る監査の役目が小さくなったため）。記録 surge_log.json は消さずに残す。"
       },
       {
         "id": "gate_track",
@@ -10085,58 +10085,6 @@
           "watch_tracker"
         ],
         "notes": "候補ボード（公開）と実弾ボード（Drive）を見て最終判断するのはユーザー。セッションは提案までで断定的推奨をしない。"
-      },
-      {
-        "id": "kenmo_momentum_night",
-        "code": "①-1",
-        "name": "Kenmoモメンタム夜間本採点（→ ①-S1 に統合）",
-        "layer": "L1",
-        "schedule": "—",
-        "status": "retired",
-        "version": "v3",
-        "canon": null,
-        "writes": [],
-        "depends_on": [],
-        "notes": "2026-08-14 に ①-S1 夜間統合スキャンへ統合。ルーティンは削除せず無効化して保持。"
-      },
-      {
-        "id": "kenmo_newhigh_night",
-        "code": "①-2",
-        "name": "Kenmo新高値 夜間採点（→ ①-S1 に統合）",
-        "layer": "L1",
-        "schedule": "—",
-        "status": "retired",
-        "version": "v2",
-        "canon": null,
-        "writes": [],
-        "depends_on": [],
-        "notes": "2026-08-14 に ①-S1 へ統合。無効化して保持。"
-      },
-      {
-        "id": "choruko_revalue",
-        "code": "①-3",
-        "name": "ちょる子値洗い（→ ①-S2 に統合）",
-        "layer": "L1",
-        "schedule": "—",
-        "status": "retired",
-        "version": "v3.1",
-        "canon": null,
-        "writes": [],
-        "depends_on": [],
-        "notes": "2026-08-14 に ①-S2 へ統合。無効化して保持。"
-      },
-      {
-        "id": "granville_night",
-        "code": "①-6",
-        "name": "グランビル3区分チャートエントリー（→ ①-S2 に統合）",
-        "layer": "L1",
-        "schedule": "—",
-        "status": "retired",
-        "version": "v3.5",
-        "canon": null,
-        "writes": [],
-        "depends_on": [],
-        "notes": "2026-08-14 に ①-S2 へ統合（theme_watch 定点観測も同時に移管）。無効化して保持。"
       },
       {
         "id": "sbi_csv_sync",

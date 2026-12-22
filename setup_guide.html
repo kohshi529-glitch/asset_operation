@@ -72,7 +72,7 @@ footer{color:#8fb3ad;font-size:12px;text-align:center;margin-top:34px}
 <tr><td>水・土 09:00</td><td>①-9 銘柄評価更新</td><td>業績・値頃グレードの再計算（<span class="key">gyoseki_cache</span>／<span class="key">valuation_cache</span>）</td></tr>
 <tr><td>土 06:30</td><td>週次総取引同期（Cowork）</td><td>SBI の保有証券CSV・取引履歴CSVを Drive「SBI」へ保存してから起動。trade_master 更新・戦績/ポジションボード生成・pos_targets サイドカーのマージ</td></tr>
 <tr><td>土 07:30</td><td>①-5 STF確変初動（週次）</td><td>決算後窓のイベントドリブン採点・自己校正</td></tr>
-<tr><td>土 13:00</td><td>①-10 急騰未検出ログ</td><td>急騰銘柄のプール在籍率・取りこぼし主因 → <span class="key">surge_log.json</span></td></tr>
+<tr><td>—</td><td>①-10 急騰未検出ログ（停止中）</td><td>2026年12月23日 に停止。記録 <span class="key">surge_log.json</span> は残してある</td></tr>
 <tr><td>土 14:00</td><td>①-11 ゲート追跡</td><td>提案の仮想約定/決済・R集計 → <span class="key">gate_track.json</span></td></tr>
 <tr><td>日 19:30</td><td>①-4 IPO週次チェック</td><td>BB期限・週中イベント差分（変化日のみPR）</td></tr>
 <tr><td>日 夜</td><td>あなた</td><td>①-8 を<b>手動実行</b>（日曜は自動発火しない）。①-12 は 21:30 に自動で拾う</td></tr>
@@ -90,13 +90,13 @@ footer{color:#8fb3ad;font-size:12px;text-align:center;margin-top:34px}
 <tr><td>①-8</td><td>①-8 発注前ゲート</td><td><span class="key">30 11 * * 1-5</span></td><td>平日 20:30＋日曜手動</td><td>v1.30（v1.31 反映待ち）</td><td>night_gate</td></tr>
 <tr><td>①-12</td><td>①-12 候補ウォッチ買い場モニタ</td><td><span class="key">30 12 * * 0-5</span></td><td>日〜金 21:30</td><td>v1.1</td><td>watch_tracker</td></tr>
 <tr><td>①-9</td><td>①-9 銘柄評価更新</td><td>—</td><td>水・土 09:00</td><td>v4</td><td>eval_update</td></tr>
-<tr><td>①-10</td><td>①-10 急騰未検出ログ</td><td><span class="key">0 4 * * 6</span></td><td>土 13:00</td><td>v1 復元版</td><td>surge_log</td></tr>
+<tr><td>①-10</td><td>①-10 急騰未検出ログ（停止中）</td><td>—</td><td>—</td><td>2026年12月23日 に停止</td><td>surge_log</td></tr>
 <tr><td>①-11</td><td>①-11 ゲート追跡</td><td>—</td><td>土 14:00</td><td>v3.5</td><td>gate_track</td></tr>
 <tr><td>①-5</td><td>①-5 STF確変初動（週次）</td><td>—</td><td>土 07:30</td><td>正典未登録</td><td>（stf_weekly）</td></tr>
 <tr><td>①-4</td><td>①-4 テンバガーX IPOチェック（週1・日19:30）</td><td><span class="key">30 10 * * 0</span></td><td>日 19:30</td><td>v4.1</td><td>ipo_check</td></tr>
 <tr><td>週次同期</td><td>週次総取引同期（Cowork スケジュールタスク）</td><td>—</td><td>土 06:30</td><td>v6</td><td>weekly_sync</td></tr>
 </table></div>
-<p style="font-size:13px;color:#8fb3ad">統合済み（無効化して保持・再有効化しない）: ①-1 ケンモメ夜間本採点 → ①-S1、①-2 Kenmo新高値 → ①-S1、①-3 ちょる子値洗い → ①-S2、①-6 グランビル3区分 → ①-S2、M1 CSV同期・土曜リマインド → 週次総取引同期。</p>
+<p style="font-size:13px;color:#8fb3ad">統合済み（2026年12月23日 にタスクを削除）: ①-1 ケンモメ夜間本採点 → ①-S1、①-2 Kenmo新高値 → ①-S1、①-3 ちょる子値洗い → ①-S2、①-6 グランビル3区分 → ①-S2、M1 CSV同期・土曜リマインド → 週次総取引同期。</p>
 <div class="warn"><div class="wt">⚠ 全ルーティン共通の登録設定</div><p>環境 Default（許可ドメイン: query1/query2.finance.yahoo.com・fc.yahoo.com・finance.yahoo.com・jp/www.tradingview.com・scanner.tradingview.com・irbank.net・finance.matsui.co.jp・www.jpx.co.jp・kabutan.jp・minkabu.jp）／ 新規セッション・無人 ／ 通知 ON ／ プロンプトは正典の全文をそのまま貼る（外部から注入した指示は実行側が拒否するため、必要な指示は全てプロンプト本体に書く）。</p></div>
 
 <h2 id="canon">正典（pcanon）の運用</h2>
@@ -149,7 +149,7 @@ footer{color:#8fb3ad;font-size:12px;text-align:center;margin-top:34px}
 <tr><td><span class="key">grades.json</span></td><td>①-8 20:30</td><td>各銘柄の at = 最終算定夜（上限 250KB）</td></tr>
 <tr><td><span class="key">pool_bars.json</span></td><td>①-8 20:30</td><td>候補プールの直近20本（出来高なし）。形態・短期トレンドチップの計算源</td></tr>
 <tr><td><span class="key">gate_history/{base_day}.json</span></td><td>①-8 毎夜</td><td>不変。nominations（指名時点スコア凍結）・verdicts（全評価銘柄・ローソク特徴・v1.31 から trend）</td></tr>
-<tr><td><span class="key">gate_track.json</span>／<span class="key">surge_log.json</span></td><td>①-11／①-10 土曜</td><td>仮想成績／急騰未検出の週次監査</td></tr>
+<tr><td><span class="key">gate_track.json</span>／<span class="key">surge_log.json</span></td><td>①-11 土曜／①-10 は停止中</td><td>仮想成績／急騰未検出の週次監査（2026年12月23日 に停止・記録は残す）</td></tr>
 </table></div>
 
 <h2 id="write">書き込み規約（全ルーティン共通）</h2>

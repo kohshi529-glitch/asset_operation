@@ -9426,15 +9426,15 @@
         ]
       },
       "watch_tracker": {
-        "generated_at": "2026-12-25T12:35:52Z",
+        "generated_at": "2026-12-27T12:35:49Z",
         "trading_day": "2026-12-25",
         "status": "done",
         "source": "watch_tracker",
-        "memo": "run_at=2026-12-25T12:35:52Z; base_day=2026-12-25(①-8追従)。v1.3 選抜10件。価格 query1 取得成功170/170。新規シード2・再点灯8・closed移動30。熟成: 新規登録0(vg true 16)・トリガー1。",
-        "seeded": 2,
-        "active": 140,
-        "ripen_active": 16,
-        "ripen_triggered": 1
+        "memo": "run_at=2026-12-27T12:35:49Z; base_day=2026-12-25(①-8追従)。v1.3 選抜10件。価格 query1 取得成功139/139銘柄。新規シード0・再点灯10・closed移動0。熟成: 新規登録1(vg true 15)・トリガー2（うち今回の実行で新たに1）。",
+        "seeded": 0,
+        "active": 141,
+        "ripen_active": 17,
+        "ripen_triggered": 2
       },
       "ai_scan": {
         "run_at": "2026-12-25T18:43:38+09:00",
@@ -255738,7 +255738,7 @@
     }
   ],
   "watchlist": {
-    "updated_at": "2026-12-25T12:35:52Z",
+    "updated_at": "2026-12-27T12:35:49Z",
     "base_day": "2026-12-25",
     "entries": [
       {
@@ -256150,7 +256150,7 @@
         "dist_to_zone_pct": null,
         "status": "watching",
         "status_reason": null,
-        "signal": "熟成監視中（窓残27営業日）",
+        "signal": "熟成監視中（窓残27営業日）・PER圧縮条件外れ1夜目",
         "vg_snapshot": {
           "per": 12.0541,
           "spm": 13.3,
@@ -256183,11 +256183,12 @@
           {
             "date": "2026-12-25",
             "close": 2287.0,
-            "note": "出来高0.79倍／熟成監視中（窓残27営業日）"
+            "note": "出来高0.79倍／熟成監視中（窓残27営業日）・PER圧縮条件外れ1夜目"
           }
         ],
-        "vg_false_nights": 0,
-        "fetch_fail_days": 0
+        "vg_false_nights": 1,
+        "fetch_fail_days": 0,
+        "vg_false_last": "2026-12-25"
       },
       {
         "code": "3222",
@@ -257638,7 +257639,7 @@
         "dist_to_zone_pct": null,
         "status": "watching",
         "status_reason": null,
-        "signal": "熟成監視中（窓残50営業日）",
+        "signal": "熟成監視中（窓残50営業日）・PER圧縮条件外れ1夜目",
         "vg_snapshot": {
           "per": 32.86630515566077,
           "spm": 38.1,
@@ -257671,11 +257672,12 @@
           {
             "date": "2026-12-25",
             "close": 133000.0,
-            "note": "出来高0.32倍／熟成監視中（窓残50営業日）"
+            "note": "出来高0.32倍／熟成監視中（窓残50営業日）・PER圧縮条件外れ1夜目"
           }
         ],
-        "vg_false_nights": 0,
-        "fetch_fail_days": 0
+        "vg_false_nights": 1,
+        "fetch_fail_days": 0,
+        "vg_false_last": "2026-12-25"
       },
       {
         "code": "6387",
@@ -258502,10 +258504,10 @@
         "seed_day": "2026-12-15",
         "seed_price": 460.79998779296875,
         "seed_grade": "業績データ取得不可(売上予想非開示)",
-        "ref_high": 493.3999938964844,
+        "ref_high": 493.4,
         "ma5": 484.42,
         "ma25": 444.98,
-        "last_close": 489.3999938964844,
+        "last_close": 489.4,
         "last_date": "2026-12-25",
         "days_watched": 8,
         "dist_to_zone_pct": 3.22,
@@ -258535,7 +258537,7 @@
           },
           {
             "date": "2026-12-25",
-            "close": 489.3999938964844,
+            "close": 489.4,
             "note": "押し目待ち中(あと3.22%)"
           }
         ],
@@ -261303,10 +261305,10 @@
         "seed_day": "2026-12-21",
         "seed_price": 896.8,
         "seed_grade": "✅順調",
-        "ref_high": 920.2000122070312,
+        "ref_high": 920.2,
         "ma5": 911.84,
         "ma25": 895.14,
-        "last_close": 920.2000122070312,
+        "last_close": 920.2,
         "last_date": "2026-12-25",
         "days_watched": 4,
         "dist_to_zone_pct": 4.0,
@@ -261336,7 +261338,7 @@
           },
           {
             "date": "2026-12-25",
-            "close": 920.2000122070312,
+            "close": 920.2,
             "note": "押し目待ち中(あと4.0%)／再加速"
           }
         ],
@@ -261617,7 +261619,7 @@
         "ref_high": null,
         "ma5": 698.42,
         "ma25": 686.24,
-        "last_close": 712.0999755859375,
+        "last_close": 712.1,
         "last_date": "2026-12-25",
         "days_watched": 3,
         "dist_to_zone_pct": null,
@@ -261642,7 +261644,7 @@
           },
           {
             "date": "2026-12-25",
-            "close": 712.0999755859375,
+            "close": 712.1,
             "note": "確認中（seed比+2.5%）"
           }
         ],
@@ -262441,10 +262443,10 @@
         "seed_day": "2026-12-24",
         "seed_price": 579.6,
         "seed_grade": "取得不可",
-        "ref_high": 582.9000244140625,
+        "ref_high": 582.9,
         "ma5": 578.64,
         "ma25": 582.37,
-        "last_close": 582.9000244140625,
+        "last_close": 582.9,
         "last_date": "2026-12-25",
         "days_watched": 1,
         "dist_to_zone_pct": 4.0,
@@ -262459,7 +262461,7 @@
           },
           {
             "date": "2026-12-25",
-            "close": 582.9000244140625,
+            "close": 582.9,
             "note": "再点灯 2026-12-25／押し目待ち中(あと4.0%)"
           }
         ],
@@ -262603,6 +262605,47 @@
         "from_pick": true,
         "pick_reason": "見ている銘柄",
         "judge_detail": "25MA乖離2.08%・5日レンジ位置100%｜⚡好調｜レンジ様子見"
+      },
+      {
+        "code": "9341",
+        "name": "GENOVA Inc.",
+        "branch": "value_gap",
+        "watch_class": "熟成",
+        "seed_day": "2026-12-25",
+        "seed_price": 590.0,
+        "seed_grade": "🔥絶好調",
+        "ref_high": null,
+        "ma5": 581.2,
+        "ma25": 561.64,
+        "last_close": 590.0,
+        "last_date": "2026-12-25",
+        "days_watched": 0,
+        "dist_to_zone_pct": null,
+        "status": "triggered",
+        "status_reason": null,
+        "signal": "🤷熟成トリガー（volume_breakout）→ ①-8 指名 2026-12-28",
+        "vg_snapshot": {
+          "per": 8.60058309037901,
+          "spm": 15.0,
+          "nc": 37.0
+        },
+        "window_end": "2027-03-29",
+        "trigger": {
+          "type": "volume_breakout",
+          "also": [],
+          "detected_on": "2026-12-25",
+          "detail": "出来高 3.61 倍・終値 590＞20日高値 588"
+        },
+        "nominate_for": "2026-12-28",
+        "history": [
+          {
+            "date": "2026-12-25",
+            "close": 590.0,
+            "note": "出来高3.61倍／🤷熟成トリガー（volume_breakout）→ ①-8 指名 2026-12-28"
+          }
+        ],
+        "vg_false_nights": 0,
+        "fetch_fail_days": 0
       }
     ],
     "closed": [

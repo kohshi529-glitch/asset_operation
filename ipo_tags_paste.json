@@ -2,9 +2,9 @@
  "meta": {
   "version": 1,
   "writer": "mentor",
-  "updated": "2026-12-22",
-  "note": "IPO 銘柄へのメンターの札の受け箱。メンターが ipo_docs.json を読んで中身を作り、資産運用側がメンテナンス PR で入れる。①-4 v4.4 が読み、11 か条のふるいの 2・6・7・10 条に使う（ルーティンは読むだけ）。札の無い銘柄はその条が「未」。model: stock（ストック型）／multi_store（多店舗展開型）／guarantee（保証）／other。top_share・founder: yes／no／unknown。note は 60 字以内。推奨・評価語は書かない。2026-12-22: 保留の 8 銘柄ぶん。メンターが ipo_docs.json の事業の内容の先頭 2,000 字と株主の状況だけを読んで付けた。読んだ範囲に根拠が無い項目は other／unknown。founder は略歴を読めていないので、親会社の 100% 子会社の 1 銘柄を除き unknown",
-  "n": 8
+  "updated": "2026-12-28",
+  "note": "IPO 銘柄へのメンターの札の受け箱。メンターが ipo_docs.json を読んで中身を作り、資産運用側がメンテナンス PR で入れる。①-4 v4.4 が読み、11 か条のふるいの 2・6・7・10 条に使う（ルーティンは読むだけ）。札の無い銘柄はその条が「未」。model: stock（ストック型）／multi_store（多店舗展開型）／guarantee（保証）／other。top_share・founder: yes／no／unknown。note は 60 字以内。推奨・評価語は書かない。2026-12-22: 保留の 8 銘柄ぶん。メンターが ipo_docs.json の事業の内容の先頭 2,000 字と株主の状況だけを読んで付けた。読んだ範囲に根拠が無い項目は other／unknown。founder は略歴を読めていないので、親会社の 100% 子会社の 1 銘柄を除き unknown。2026-12-28: 札の無かった 32 銘柄ぶんを追加し、既存 7 銘柄の founder を更新（材料に代表者の略歴・設立年月・売上の内訳・継続収入の注記が加わったため）。founder は、略歴に当社の設立または創業と代表就任がそろえば yes、入社や途中就任が読めれば no。model の stock は、継続収入の比率が読んだ範囲で 5 割を超える場合",
+  "n": 40
  },
  "tags": {
   "598A": {
@@ -12,63 +12,70 @@
    "model_note": "チャットボットと FAQ の SaaS。継続課金が売上の 97.1%（2025 年 6 月期）",
    "top_share": "unknown",
    "top_share_note": "読んだ範囲にシェアの記載なし",
-   "founder": "unknown",
+   "founder": "no",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "655A": {
    "model": "stock",
    "model_note": "EC・通販向け CRM・MA の SaaS。単一セグメントのクラウドサービス",
    "top_share": "unknown",
    "top_share_note": "読んだ範囲にシェアの記載なし",
-   "founder": "unknown",
+   "founder": "no",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "660A": {
    "model": "stock",
    "model_note": "クラウド受付・日程調整・会議室管理の SaaS",
    "top_share": "yes",
    "top_share_note": "来訪者管理システムの売上シェア 1 位（調査会社の 2024 年度調査 13.9%）。市場は 33.5 億円",
-   "founder": "unknown",
+   "founder": "yes",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "621A": {
    "model": "other",
    "model_note": "音源ライセンスの販売。定額制と単品販売と著作権収入が混在し、定額の比率は読んだ範囲に無い",
    "top_share": "unknown",
    "top_share_note": "音源 100 万点超・利用者 20 万超の記載のみ",
-   "founder": "unknown",
+   "founder": "yes",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "623A": {
    "model": "other",
    "model_note": "投資用不動産の販売が売上の 89.3%。積み上げ型の管理サービスは 10.7%",
    "top_share": "unknown",
    "top_share_note": "記載なし",
-   "founder": "unknown",
+   "founder": "yes",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "667A": {
    "model": "other",
    "model_note": "住宅の地盤調査・解析・補強工事が中心。保証サービスも持つが比率は読んだ範囲に無い",
    "top_share": "unknown",
    "top_share_note": "累計 260 万棟の実績の記載のみ。シェアの数字なし",
-   "founder": "unknown",
+   "founder": "no",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "680A": {
    "model": "other",
    "model_note": "光パターン形成の照明装置の製造・販売（売り切り）",
    "top_share": "yes",
    "top_share_note": "中核技術の特許を日米中欧で登録。市場シェアの記載はなし",
-   "founder": "unknown",
+   "founder": "yes",
    "read_on": "2026-12-22",
-   "src": "ipo_docs"
+   "src": "ipo_docs",
+   "founder_read_on": "2026-12-28"
   },
   "711A": {
    "model": "other",
@@ -77,6 +84,294 @@
    "top_share_note": "記載なし",
    "founder": "no",
    "read_on": "2026-12-22",
+   "src": "ipo_docs"
+  },
+  "622A": {
+   "model": "stock",
+   "model_note": "GPS 端末とクラウドのサービス。継続課金が売上の 59.5%（2025 年 9 月期）",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "627A": {
+   "model": "other",
+   "model_note": "駐車場の予約・貸し借りの仲介。駐車場売上が 84.6%",
+   "top_share": "unknown",
+   "top_share_note": "市場調査の注記はあるが、順位は読んだ範囲で未確認",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "634A": {
+   "model": "stock",
+   "model_note": "医療機関向けの SaaS。ストック事業が売上の 59.2%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "624A": {
+   "model": "other",
+   "model_note": "中堅・中小企業向けコンサルと、士業法人への人材派遣",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "648A": {
+   "model": "other",
+   "model_note": "建設・保育向けの写真記録の DX。ストック売上の比率は 38.2%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "9334": {
+   "model": "multi_store",
+   "model_note": "就労継続支援 B 型の事業所を多拠点で運営。売上の 90.7%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "652A": {
+   "model": "other",
+   "model_note": "不動産の開発・販売が売上の 97.6%。SaaS は 0.5%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "653A": {
+   "model": "other",
+   "model_note": "ペット用抗体医薬の研究開発。共同研究と導出の収入",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "unknown",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "656A": {
+   "model": "other",
+   "model_note": "企業向けの生成 AI ソリューション。継続課金の比率は読んだ範囲に無い",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "658A": {
+   "model": "stock",
+   "model_note": "商業用不動産のデータ基盤。継続売上が 77%（第 9 期中間）",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "unknown",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "664A": {
+   "model": "other",
+   "model_note": "経理業務の受託と AI・システム。継続課金の比率は読んだ範囲に無い",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "657A": {
+   "model": "other",
+   "model_note": "非上場企業に投資するファンドの組成。手数料と成功報酬が半々",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "669A": {
+   "model": "other",
+   "model_note": "M&A の仲介・助言。成約ごとの報酬",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "673A": {
+   "model": "other",
+   "model_note": "セカンドハウスの企画・販売・運営。販売側の事業が 87.8%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "674A": {
+   "model": "other",
+   "model_note": "AI の人材育成が 79.6%、AI 開発が 20.4%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "5840": {
+   "model": "other",
+   "model_note": "保険仲立人。保証関連のサービスは売上の 12.0%",
+   "top_share": "unknown",
+   "top_share_note": "国内の保険仲立人は 66 社との記載のみ",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "676A": {
+   "model": "other",
+   "model_note": "ニュースアプリの広告。日本の広告が 74.3%、米国が 24.9%",
+   "top_share": "yes",
+   "top_share_note": "国内ニュースアプリで利用者数と滞在時間が首位（調査会社、2026 年 9 月）",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "677A": {
+   "model": "other",
+   "model_note": "金融インフラの提供と AI 投資運用。継続収入の比率は読んだ範囲に無い",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "unknown",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "686A": {
+   "model": "other",
+   "model_note": "IT 機器・ソフトの卸とソリューション",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "unknown",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "688A": {
+   "model": "stock",
+   "model_note": "企業サイトの CMS 基盤。ストック 48.8%、継続顧客の収益 78.4%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "710A": {
+   "model": "stock",
+   "model_note": "マーケティングと顧客対応の AI。ストック型の収益が 85%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "687A": {
+   "model": "other",
+   "model_note": "製造業向けのシステム受託開発と DX 支援",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "249A": {
+   "model": "multi_store",
+   "model_note": "鍼灸接骨院の運営が売上の 98.9%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "593A": {
+   "model": "other",
+   "model_note": "自動運転のソフトと開発支援",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "603A": {
+   "model": "other",
+   "model_note": "屋根上の太陽光と電力の取引。電力取引が 62.0%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "604A": {
+   "model": "other",
+   "model_note": "原子力発電所の廃炉などの工事が 87.4%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "607A": {
+   "model": "other",
+   "model_note": "レシピ動画メディアの広告・販促支援が 74.0%",
+   "top_share": "unknown",
+   "top_share_note": "「国内最大級のレシピ動画メディア」の記載。順位の数字は無い",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "618A": {
+   "model": "other",
+   "model_note": "職場向けの置き型の食事サービスが 95.4%。継続課金の比率は読んだ範囲に無い",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "619A": {
+   "model": "other",
+   "model_note": "業務用家具と内装の設計・製造・施工",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "625A": {
+   "model": "other",
+   "model_note": "成果報酬型の広告の基盤が 96.4%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "719A": {
+   "model": "other",
+   "model_note": "セキュリティ診断が中心。ストック比率は 41.3%（2026 年 12 月期 3Q 累計）",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "yes",
+   "read_on": "2026-12-28",
+   "src": "ipo_docs"
+  },
+  "720A": {
+   "model": "stock",
+   "model_note": "オフィス向けコーヒーなどの定期サービス。継続収入が日本 98.9%、米国 100%",
+   "top_share": "unknown",
+   "top_share_note": "読んだ範囲にシェアの記載なし",
+   "founder": "no",
+   "read_on": "2026-12-28",
    "src": "ipo_docs"
   }
  }

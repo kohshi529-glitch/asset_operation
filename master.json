@@ -8774,101 +8774,7 @@
         "hist_tag": null
       }
     ],
-    "an_momentum": [
-      {
-        "code": "6701",
-        "name": "NEC",
-        "branch": "an_momentum",
-        "branch_type": "method",
-        "score": 5,
-        "signals": [
-          "M3"
-        ],
-        "sector": "l2_partner",
-        "sector_label": "🤝②提携・採用層",
-        "proc": null,
-        "wave": null,
-        "close": 5951.0,
-        "dev25": 14.6,
-        "dev75": 19.92,
-        "vol_ratio20": 0.69,
-        "rsi14": 69.45,
-        "pos52w": 97.94,
-        "ret5_pct": 10.43,
-        "ret20_pct": 27.73,
-        "perfect_order": true,
-        "scored_at": "2026-12-25T19:24:39+09:00",
-        "source": "an_scan_v1.2",
-        "stage": "🍽食べ時",
-        "stage_since": "2026-12-21",
-        "sleep_days": 0,
-        "rs20": 18.3,
-        "hist_tag": null,
-        "ret_since_ref_pct": 10.59
-      },
-      {
-        "code": "4307",
-        "name": "野村総合研究所",
-        "branch": "an_momentum",
-        "branch_type": "method",
-        "score": 5,
-        "signals": [
-          "M3"
-        ],
-        "sector": "l2_partner",
-        "sector_label": "🤝②提携・採用層",
-        "proc": null,
-        "wave": null,
-        "close": 7633.0,
-        "dev25": 8.29,
-        "dev75": 25.77,
-        "vol_ratio20": 0.5,
-        "rsi14": 55.38,
-        "pos52w": 100.0,
-        "ret5_pct": 6.87,
-        "ret20_pct": 14.08,
-        "perfect_order": true,
-        "scored_at": "2026-12-25T19:24:39+09:00",
-        "source": "an_scan_v1.2",
-        "stage": "🍽食べ時",
-        "stage_since": "2026-11-20",
-        "sleep_days": 0,
-        "rs20": 4.65,
-        "hist_tag": null,
-        "ret_since_ref_pct": 21.43
-      },
-      {
-        "code": "4704",
-        "name": "トレンドマイクロ",
-        "branch": "an_momentum",
-        "branch_type": "method",
-        "score": 5,
-        "signals": [
-          "M3"
-        ],
-        "sector": "l2_partner",
-        "sector_label": "🤝②提携・採用層",
-        "proc": null,
-        "wave": null,
-        "close": 8309.0,
-        "dev25": 4.71,
-        "dev75": 15.65,
-        "vol_ratio20": 0.35,
-        "rsi14": 39.42,
-        "pos52w": 88.83,
-        "ret5_pct": 5.93,
-        "ret20_pct": 9.43,
-        "perfect_order": true,
-        "scored_at": "2026-12-25T19:24:39+09:00",
-        "source": "an_scan_v1.2",
-        "stage": "🍽食べ時",
-        "stage_since": "2026-12-21",
-        "sleep_days": 0,
-        "rs20": 0.0,
-        "hist_tag": null,
-        "ret_since_ref_pct": 9.83
-      }
-    ],
+    "an_momentum": [],
     "an_reversal": [],
     "sr_momentum": [
       {
@@ -9995,10 +9901,10 @@
         "fetch": "yfinance 1.9.0/py3.13.18/429x0/wait0s"
       },
       "an_scan": {
-        "run_at": "2026-12-25T19:24:39+09:00",
-        "base_day": "2026-12-25",
+        "run_at": "2026-12-28T19:25:00+09:00",
+        "base_day": "2026-12-28",
         "status": "done",
-        "n_m": 3,
+        "n_m": 0,
         "n_r": 0,
         "universe_n": 15,
         "fetched_n": 15,
@@ -278383,86 +278289,86 @@
     "universe_n": 15,
     "fetched_n": 15,
     "skipped_n": 0,
-    "base_day": "2026-12-25",
+    "base_day": "2026-12-28",
     "period": {
       "start_day": "2026-11-02",
       "end_day": "2027-02-13",
-      "days_left": 31
+      "days_left": 30
     },
     "event": {
-      "base_day": "2026-12-25",
+      "base_day": "2026-12-28",
       "phase": "post",
       "ref_day": "2026-10-26",
       "layers": {
         "l1_beta": {
           "n": 4,
-          "med_since_ref": -13.12,
-          "med_ret1": -1.98,
-          "med_ret5": -7.78,
-          "med_ret20": 3.78,
-          "med_dev25": -1.89,
+          "med_since_ref": -13.78,
+          "med_ret1": -0.85,
+          "med_ret5": -7.35,
+          "med_ret20": -4.48,
+          "med_dev25": -3.15,
           "above25_pct": 25.0,
           "best": {
             "code": "9984",
             "name": "ソフトバンクグループ",
-            "ret_since_ref_pct": 4.13
+            "ret_since_ref_pct": 1.69
           },
           "worst": {
             "code": "4062",
             "name": "イビデン",
-            "ret_since_ref_pct": -33.33
+            "ret_since_ref_pct": -33.75
           }
         },
         "l2_partner": {
           "n": 10,
-          "med_since_ref": -1.93,
-          "med_ret1": -0.17,
-          "med_ret5": 4.26,
-          "med_ret20": 10.61,
-          "med_dev25": 6.04,
+          "med_since_ref": -1.31,
+          "med_ret1": -0.15,
+          "med_ret5": 0.44,
+          "med_ret20": 7.76,
+          "med_dev25": 4.12,
           "above25_pct": 60.0,
           "best": {
             "code": "4307",
             "name": "野村総合研究所",
-            "ret_since_ref_pct": 21.43
+            "ret_since_ref_pct": 18.55
           },
           "worst": {
             "code": "6752",
             "name": "パナソニックHD",
-            "ret_since_ref_pct": -18.92
+            "ret_since_ref_pct": -18.4
           }
         },
         "l3_direct": {
           "n": 1,
-          "med_since_ref": -5.27,
-          "med_ret1": -1.4,
-          "med_ret5": 0.0,
-          "med_ret20": 12.16,
-          "med_dev25": 6.42,
+          "med_since_ref": -5.08,
+          "med_ret1": 0.2,
+          "med_ret5": null,
+          "med_ret20": 9.2,
+          "med_dev25": 6.37,
           "above25_pct": 100.0,
           "best": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -5.27
+            "ret_since_ref_pct": -5.08
           },
           "worst": {
             "code": "408A",
             "name": "iシェアーズ AI グローバル・イノベーション アクティブ ETF（ベストAI）",
-            "ret_since_ref_pct": -5.27
+            "ret_since_ref_pct": -5.08
           }
         }
       },
-      "bench_1321_since_ref": -3.21,
-      "bench_1306_since_ref": -1.72,
-      "bench_1321_ret5": -0.19,
-      "bench_1321_ret20": 2.67,
-      "bench_1306_ret5": 1.71,
-      "bench_1306_ret20": 2.44,
-      "l1_vs_nk": -9.91,
-      "l2_vs_topix": -0.21,
-      "ai_med20": 8.06,
-      "ai_base_day": "2026-12-25",
-      "l1_vs_ai20": -4.28,
+      "bench_1321_since_ref": -3.61,
+      "bench_1306_since_ref": -1.41,
+      "bench_1321_ret5": null,
+      "bench_1321_ret20": 0.05,
+      "bench_1306_ret5": null,
+      "bench_1306_ret20": 1.13,
+      "l1_vs_nk": -10.17,
+      "l2_vs_topix": 0.1,
+      "ai_med20": 4.92,
+      "ai_base_day": "2026-12-28",
+      "l1_vs_ai20": -9.4,
       "ant": {
         "t": "ANT",
         "day": "2026-12-24",
@@ -278493,16 +278399,16 @@
         "Anthropic, PBC",
         "Anthropic, PBC"
       ],
-      "days_since_ref": 42,
-      "days_left": 31,
-      "us_infra_vs_l1": -3.06,
+      "days_since_ref": 43,
+      "days_left": 30,
+      "us_infra_vs_l1": -2.4,
       "us_day": "2026-12-24"
     },
     "us_summary": {
       "us_day": "2026-12-24",
       "infra_med_since_ref": -16.18,
       "investor_med_since_ref": 1.02,
-      "us_infra_vs_l1": -3.06,
+      "us_infra_vs_l1": -2.4,
       "fetched_n": 8
     },
     "ipo": {
@@ -278511,7 +278417,7 @@
         "label": "①-S5 観測終了",
         "date": "2027-02-13",
         "status": "confirmed",
-        "days_to": 31
+        "days_to": 30
       },
       "last_step": {
         "id": "post_t20",
@@ -278539,8 +278445,8 @@
         "n": 4,
         "above25_pct": 25.0,
         "above75_pct": 0.0,
-        "median_dev25": -1.89,
-        "median_ret20": 3.78,
+        "median_dev25": -3.15,
+        "median_ret20": -4.48,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": false,
@@ -278561,9 +278467,9 @@
         "n": 10,
         "above25_pct": 60.0,
         "above75_pct": 50.0,
-        "median_dev25": 6.04,
-        "median_ret20": 10.61,
-        "signals_m": 3,
+        "median_dev25": 4.12,
+        "median_ret20": 7.76,
+        "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
         "stage_counts": {
@@ -278583,8 +278489,8 @@
         "n": 1,
         "above25_pct": 100.0,
         "above75_pct": 0.0,
-        "median_dev25": 6.42,
-        "median_ret20": 12.16,
+        "median_dev25": 6.37,
+        "median_ret20": 9.2,
         "signals_m": 0,
         "signals_r": 0,
         "wave_on": true,
@@ -278601,14 +278507,6 @@
       }
     },
     "log": [
-      {
-        "base_day": "2026-11-13",
-        "n_m": 0,
-        "n_r": 1,
-        "n_ripen": 0,
-        "n_transition": 2,
-        "phase": "pre"
-      },
       {
         "base_day": "2026-11-16",
         "n_m": 0,
@@ -278840,11 +278738,19 @@
         "n_ripen": 0,
         "n_transition": 0,
         "phase": "post"
+      },
+      {
+        "base_day": "2026-12-28",
+        "n_m": 0,
+        "n_r": 0,
+        "n_ripen": 0,
+        "n_transition": 0,
+        "phase": "post"
       }
     ],
     "stage": {
       "version": "v1.2",
-      "base_day": "2026-12-25",
+      "base_day": "2026-12-28",
       "counts": {
         "🍽": 4,
         "🔥": 1,
